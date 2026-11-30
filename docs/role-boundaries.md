@@ -1,25 +1,28 @@
 # Ask Halyard role boundaries
 
 - **What this file is**: Who does the work (responsible) and who approves it (accountable) for the 5 activities in the [engagement charter](engagement-charter.md). Labels and sources are explained in [evidence-labels.md](evidence-labels.md). (*Supplied fact* | *Source*: Module 01)
-- **Job titles**: Every job title below is a placeholder invented for this file, because no course source names these roles; a made-up title is allowed, a made-up approval is not. (*Assumption* | *Owner*: Sponsor | *Source*: Module 01)
+- **Job titles**: The titles in brackets in the table show who holds each role; a made-up title is allowed, a made-up approval is not. (*Supplied fact* | *Source*: Module 01)
+  - The operations lead is Tom Reyes, the ops lead named in the course's list of Halyard people. (*Supplied fact* | *Source*: Module 02)
+  - Customer security is assumed to be the legal lead, Lena Vogel, because she sets the access and data-transfer boundary (question log row 5). (*Assumption* | *Owner*: Sponsor | *Source*: Module 02, HF-INT-01 Q4)
+  - "Head of operations", "infrastructure lead" and "senior operations coordinator" are placeholders invented for this file, because no course source names those roles. (*Assumption* | *Owner*: Sponsor | *Source*: Module 01)
 - **Approvals**: No approval below has happened, so every row is approval pending. (*Approval pending* | *Approver*: Sponsor | *Source*: Module 01)
 
 | Activity | Responsible (does the work) | Accountable (approves) | Status |
 |---|---|---|---|
 | Discovery | Embedded engineer interviews staff, keeps the question log, times the baseline and drafts the evaluation questions | Sponsor (head of operations) | Approval pending |
-| Source approval | Embedded engineer prepares the access request for each source; each source owner confirms which version is current | Customer security (IT security manager) | Approval pending |
+| Source approval | Embedded engineer prepares the access request for each source; each source owner confirms which version is current | Customer security (assumed: legal lead, Lena Vogel) | Approval pending |
 | Deployment | Embedded engineer prepares the release and its evidence; customer IT (infrastructure lead) makes the change | Customer IT (infrastructure lead), with customer security able to block on access grounds | Approval pending |
 | Incident response | Embedded engineer pauses the affected path and gathers evidence; customer IT restores infrastructure | Customer security for access-control incidents; operations lead for service incidents (one per incident, never both) | Approval pending |
-| Acceptance | Embedded engineer presents the evidence; operations SME (senior operations coordinator) scores the question set | Operations lead (operations process manager) | Approval pending |
+| Acceptance | Embedded engineer presents the evidence; operations SME (senior operations coordinator) scores the question set | Operations lead (ops lead, Tom Reyes) | Approval pending |
 
 ## Duties that remain with customer security and operations
 
 - **Customer security**: These duties stay with Halyard's security function, even where the embedded engineer could do them technically. (*Approval pending* | *Approver*: Customer security | *Source*: Module 01)
   - Granting and revoking source access. (*Supplied fact* | *Source*: Module 01)
-  - Applying the access boundary that the legal lead sets (who may see what). (*Assumption* | *Owner*: Legal lead | *Source*: Module 02, HF-INT-01 Q4)
+  - Applying the access boundary that the legal lead sets (who may see what); if the legal lead is customer security, as assumed, an independent check of that boundary is needed (question log row 5). (*Assumption* | *Owner*: Sponsor | *Source*: Module 02, HF-INT-01 Q4)
   - Leading access-control incidents. (*Approval pending* | *Approver*: Customer security | *Source*: No source)
   - Signing off that the permission tests cover every user group before each release. (*Approval pending* | *Approver*: Customer security | *Source*: No source)
-  - No course source names a security person, team or job title; "customer security" appears only as a function in module 01, so who performs these duties is not yet known (question log row 5). (*Requires customer validation* | *Owner*: Sponsor | *Source*: Module 01, Module 02)
+  - No course source names a security person, team or job title; "customer security" appears only as a function in module 01, and the legal lead is assumed to fill it until the sponsor confirms (question log row 5). (*Requires customer validation* | *Owner*: Sponsor | *Source*: Module 01, Module 02)
 - **Operations**: These duties stay with Halyard's operations function. (*Approval pending* | *Approver*: Operations lead | *Source*: Module 01)
   - Naming source owners and resolving conflicting versions; the operations lead can name the current handling SOP for the pilot, and the other policies need an owner list. (*Interview claim* | *Source*: HF-INT-01 Q3 | *Speaker*: Tom)
   - Accepting production use. (*Supplied fact* | *Source*: Module 01)
@@ -32,7 +35,7 @@
 ## Tensions
 
 - **Sponsor wants speed**: Pushes against the Evidence gate line (release before SME review and leak tests finish); customer security decides, and the permission tests are not waived. (*Assumption* | *Owner*: Sponsor | *Source*: Module 01, HF-BRIEF-01)
-- **Legal wants confidentiality**: Pushes against the First users line (keep sales off until legal documents, titles included, are proven hidden from them); the legal lead sets that boundary and customer security, which approves source access, decides. (*Assumption* | *Owner*: Legal lead | *Source*: Module 01, Module 02, HF-INT-01 Q4)
+- **Legal wants confidentiality**: Pushes against the First users line (keep sales off until legal documents, titles included, are proven hidden from them); the legal lead sets that boundary and, as the assumed customer security authority, decides. (*Assumption* | *Owner*: Legal lead | *Source*: Module 01, Module 02, HF-INT-01 Q4)
 - **Operations wants reliability**: Pushes against the Outcome line (a speed measure can reward fast but wrong answers); the operations lead decides at acceptance. (*Assumption* | *Owner*: Operations lead | *Source*: Module 01, HF-INT-01 Q8)
 
 ## Capacity reduction

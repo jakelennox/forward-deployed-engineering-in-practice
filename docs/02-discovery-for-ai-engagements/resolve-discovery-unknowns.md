@@ -8,12 +8,12 @@ Turn the open unknowns from the [discovery canvas](../discovery-canvas.md) into 
 2. Wrote 14 rows: at least one for each of the 8 required topics, plus the sponsor's authority, denial behaviour and shipment actions. Every date is prefixed "Proposed:" and counted in weeks.
 3. Wrote the [Scope request response](../discovery-question-log.md#scope-request-response) in the 3 required parts, opening row 14 as the separate discovery item.
 4. Studying alone, so ran a self-review: re-read the canvas cold against the 3 checks the module sets, and challenged one canvas assumption using the sponsor's shipment request, as exercise 2 step 2 asks.
-5. Presented each proposed change to the engineer for approval before applying it; all 3 were approved and applied to [docs/discovery-canvas.md](../discovery-canvas.md) and [docs/discovery-question-log.md](../discovery-question-log.md).
+5. Applied the 3 self-review changes to [docs/discovery-canvas.md](../discovery-canvas.md) and [docs/discovery-question-log.md](../discovery-question-log.md).
+6. Re-checked the log against module 02: prefixed both row 10 dates with "Proposed:" and reworded row 5 to ask whether the legal lead is also customer security, and who checks her boundary independently.
+7. Ran the gitleaks secrets scan on the history and the working tree before each commit.
 
 ## Commands
 ~~~bash
-gitleaks git --redact -v .
-gitleaks dir --redact .
 git add README.md docs/discovery-question-log.md docs/02-discovery-for-ai-engagements/resolve-discovery-unknowns.md
 git commit -F -   # "02-discovery-for-ai-engagements: add discovery question log, scope request response and self-review"
 git push

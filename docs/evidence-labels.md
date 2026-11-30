@@ -4,10 +4,11 @@ How the embedded engineer knows each statement. Each label names a kind of evide
 
 ## Rules
 
-- Never record an approval, test run or measurement that did not happen. (Module 01)
-- A "line" is one labelled claim: a single statement written as its own bullet with its label and source. Module 02 asks for claims to be written "as a labelled line with its source", and every course example line holds one claim. A physical line of text is not the unit. (Module 02)
+- Never record an approval, test run or measurement that did not happen.
+- A "line" is one labelled claim: a single statement written as its own bullet with its label and source. Module 02 asks for claims to be written "as a labelled line with its source", and every course example line holds one claim. A physical line of text is not the unit.
+- A labelled line may break its parts into unlabelled sub-bullets when it holds a list (for example the steps of a method). The sub-bullets are parts of the parent claim, share its label and source, and do not count as separate lines.
 - Labels and attribute names are written in sentence case: only the first letter of the first word is capitalised, e.g. `Interview claim`, `Approval pending`. Both are italic inside the brackets, e.g. `(*Approval pending* | *Approver*: Sponsor | *Source*: Module 01)`; attribute values are plain.
-- Every label carries a source, so every line is visibly traced. When a line has no source yet, its source is written `No source`. (Module 02: "Every line carries an evidence label from module 01 and, where it has one, a source"; the engineer's rule shows the gap instead of leaving it out.)
+- Every label carries a source, so every line is visibly traced. When a line has no source yet, its source is written `No source`. The course says "Every line carries an evidence label from module 01 and, where it has one, a source"; the engineer's rule shows the gap instead of leaving it out.
 - Source values: `HF-BRIEF-01` (client brief), `HF-INT-01 Q<n>` (interview exchange), `Module <NN>` (course module text) or `No source`. Several sources are separated by commas.
 - Attributes, each written `*Name*: value` and separated by ` | `:
   - **Source**: on every label.
@@ -15,11 +16,11 @@ How the embedded engineer knows each statement. Each label names a kind of evide
   - **Owner**: on assumptions and on lines that require customer validation; the role that must confirm it (a Halyard role, or the embedded engineer for the repo's own working rules).
   - **Approver**: on approval pending lines; the Halyard role that must sign off.
 - Two placements, each set by the course for its artefacts:
-  - At the end of the line in round brackets, in module 01 artefacts ([engagement-charter.md](engagement-charter.md), [role-boundaries.md](role-boundaries.md)): `Text. (*Approval pending* | *Approver*: Sponsor | *Source*: Module 01)`. (Module 01, Exercise 1: "End every line with a label in brackets")
-  - At the start of the line in square brackets, in module 02 artefacts and later: `- [*Interview claim* | *Source*: HF-INT-01 Q1 | *Speaker*: Priya] Text.` (Module 02, "Use this line format")
-- An unknown that only Halyard can resolve is stated plainly where it arises, labelled `Requires customer validation`, with the question log row that tracks it, e.g. "(question log row 5)". The question itself, with its owner, evidence, date and decision, lives in [discovery-question-log.md](discovery-question-log.md). (Module 01: a charter is "one page"; Module 02: "A follow-up is only useful with an owner, the evidence needed, a date and the decision it affects")
-- Module 01 artefacts were first written with only Assumption and Approval pending, as module 01 required. From module 02 onwards, any label below may be used where it is accurate. (Module 01; Module 02)
-- A later module that adds, renames or changes a label is added here with its module, and any conflict is flagged to the engineer.
+  - At the end of the line in round brackets, in module 01 artefacts ([engagement-charter.md](engagement-charter.md), [role-boundaries.md](role-boundaries.md)): `Text. (*Approval pending* | *Approver*: Sponsor | *Source*: Module 01)`. The course sets this for module 01: "End every line with a label in brackets".
+  - At the start of the line in square brackets, in module 02 artefacts and later: `- [*Interview claim* | *Source*: HF-INT-01 Q1 | *Speaker*: Priya] Text.` The course sets this from module 02: "Use this line format".
+- An unknown that only Halyard can resolve is stated plainly where it arises, labelled `Requires customer validation`, with the question log row that tracks it, e.g. "(question log row 5)". The question itself, with its owner, evidence, date and decision, lives in [discovery-question-log.md](discovery-question-log.md). The course calls a charter "one page" and says "A follow-up is only useful with an owner, the evidence needed, a date and the decision it affects".
+- Module 01 artefacts were first written with only Assumption and Approval pending, as module 01 required. From module 02 onwards, any label below may be used where it is accurate.
+- A module that adds, renames or changes a label is recorded here, and any conflict is flagged to the engineer.
 
 ## Labels
 
@@ -42,6 +43,6 @@ The label names and meanings are verbatim from module 01. The "First used" colum
 Not stated by the course; proposed by the embedded engineer to fill gaps in module 01. Re-checked against module 02 on 2026-11-30 with no conflicts found; re-checked again with each new module, and any difference is flagged and the rule updated or dropped.
 
 - **Evidence strength**: Supplied fact over interview claim over assumption; where a measured and a claimed figure disagree, the measured one is used and the gap is flagged. Inferred from the label definitions ("nobody measured it"). (*Assumption* | *Owner*: Embedded engineer | *Source*: Module 01)
-- **Decision precedence**: The accountable role for the activity in [role-boundaries.md](role-boundaries.md) decides; the permission gate is never traded for speed or scope (Module 01: "the permission tests stay"; the reply "must keep the permission gate"). (*Assumption* | *Owner*: Embedded engineer | *Source*: Module 01)
+- **Decision precedence**: The accountable role for the activity in [role-boundaries.md](role-boundaries.md) decides; the permission gate is never traded for speed or scope. The course says "the permission tests stay" and the reply "must keep the permission gate". (*Assumption* | *Owner*: Embedded engineer | *Source*: Module 01)
 - **Stakeholder conflicts**: Where two stakeholders' claims contradict each other, or a claim contradicts a supplied fact, both sources are recorded and the conflict is flagged to the engineer; neither is chosen silently. Module 02 says the same: "Keep those conflicts visible instead of smoothing them into agreement". (*Assumption* | *Owner*: Embedded engineer | *Source*: Module 01, Module 02)
 - **One label per line**: The most cautious label that applies, e.g. `Approval pending` over `Decision` until sign-off happens. (*Assumption* | *Owner*: Embedded engineer | *Source*: No source)
