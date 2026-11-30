@@ -17,6 +17,19 @@ Turn the open unknowns from the [discovery canvas](../discovery-canvas.md) into 
 git add README.md docs/discovery-question-log.md docs/02-discovery-for-ai-engagements/resolve-discovery-unknowns.md
 git commit -F -   # "02-discovery-for-ai-engagements: add discovery question log, scope request response and self-review"
 git push
+# re-check of both exercises against module 02
+git add CLAUDE.md README.md docs/business-context.md docs/glossary.md docs/evidence-labels.md docs/engagement-charter.md docs/role-boundaries.md docs/discovery-canvas.md docs/discovery-question-log.md docs/02-discovery-for-ai-engagements/build-the-discovery-canvas.md docs/02-discovery-for-ai-engagements/resolve-discovery-unknowns.md
+git commit -F -   # "02-discovery-for-ai-engagements: apply re-analysis of labels, owners, scope paragraphs and customer security assumption"
+git push
+git add docs/02-discovery-for-ai-engagements/resolve-discovery-unknowns.md
+git commit -m "02-discovery-for-ai-engagements: record re-analysis and tag commands in evidence"
+git push
+# end of module
+git switch main
+git merge --ff-only 02-discovery-for-ai-engagements
+git tag module-02
+git push origin main
+git push origin module-02
 ~~~
 
 ## Results
