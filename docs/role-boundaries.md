@@ -1,42 +1,55 @@
 # Ask Halyard role boundaries
 
-Who does the work (Responsible) and who approves it (Accountable) for the five activities in the [engagement charter](engagement-charter.md). Job titles are fictitious; no approval below has happened, so every row is approval pending.
+- **What this file is**: Who does the work (responsible) and who approves it (accountable) for the 5 activities in the [engagement charter](engagement-charter.md). Labels and sources are explained in [evidence-labels.md](evidence-labels.md). (*Supplied fact* | *Source*: Module 01)
+- **Job titles**: Every job title below is a placeholder invented for this file, because no course source names these roles; a made-up title is allowed, a made-up approval is not. (*Assumption* | *Owner*: Sponsor | *Source*: Module 01)
+- **Approvals**: No approval below has happened, so every row is approval pending. (*Approval pending* | *Approver*: Sponsor | *Source*: Module 01)
 
 | Activity | Responsible (does the work) | Accountable (approves) | Status |
 |---|---|---|---|
-| Discovery | Embedded engineer interviews staff, keeps the question log, times the baseline and drafts the evaluation questions | Sponsor (Head of Operations) | Approval pending |
-| Source approval | Embedded engineer prepares the access request for each source; each source owner confirms which version is current | Customer security (IT Security Manager) | Approval pending |
-| Deployment | Embedded engineer prepares the release and its evidence; customer IT (Infrastructure Lead) makes the change | Customer IT (Infrastructure Lead), with customer security able to block on access grounds | Approval pending |
+| Discovery | Embedded engineer interviews staff, keeps the question log, times the baseline and drafts the evaluation questions | Sponsor (head of operations) | Approval pending |
+| Source approval | Embedded engineer prepares the access request for each source; each source owner confirms which version is current | Customer security (IT security manager) | Approval pending |
+| Deployment | Embedded engineer prepares the release and its evidence; customer IT (infrastructure lead) makes the change | Customer IT (infrastructure lead), with customer security able to block on access grounds | Approval pending |
 | Incident response | Embedded engineer pauses the affected path and gathers evidence; customer IT restores infrastructure | Customer security for access-control incidents; operations lead for service incidents (one per incident, never both) | Approval pending |
-| Acceptance | Embedded engineer presents the evidence; operations SME (Senior Operations Coordinator) scores the question set | Operations lead (Operations Process Manager) | Approval pending |
+| Acceptance | Embedded engineer presents the evidence; operations SME (senior operations coordinator) scores the question set | Operations lead (operations process manager) | Approval pending |
 
 ## Duties that remain with customer security and operations
 
-- **Customer security**: granting and revoking source access; defining who may see what; leading access-control incidents; signing off that permission tests cover every user group before each release. (approval pending)
-- **Operations**: naming source owners and resolving conflicting versions; accepting production use; providing SME time for the question set; owning the service after handover. (approval pending)
-- **Embedded engineer, by contrast**: does the work and produces the evidence; can stop a release on a failed gate but approves none. (approval pending)
+- **Customer security**: These duties stay with Halyard's security function, even where the embedded engineer could do them technically. (*Approval pending* | *Approver*: Customer security | *Source*: Module 01)
+  - Granting and revoking source access. (*Supplied fact* | *Source*: Module 01)
+  - Applying the access boundary that the legal lead sets (who may see what). (*Assumption* | *Owner*: Legal lead | *Source*: Module 02, HF-INT-01 Q4)
+  - Leading access-control incidents. (*Approval pending* | *Approver*: Customer security | *Source*: No source)
+  - Signing off that the permission tests cover every user group before each release. (*Approval pending* | *Approver*: Customer security | *Source*: No source)
+  - No course source names a security person, team or job title; "customer security" appears only as a function in module 01, so who performs these duties is not yet known (question log row 5). (*Requires customer validation* | *Owner*: Sponsor | *Source*: Module 01, Module 02)
+- **Operations**: These duties stay with Halyard's operations function. (*Approval pending* | *Approver*: Operations lead | *Source*: Module 01)
+  - Naming source owners and resolving conflicting versions; the operations lead can name the current handling SOP for the pilot, and the other policies need an owner list. (*Interview claim* | *Source*: HF-INT-01 Q3 | *Speaker*: Tom)
+  - Accepting production use. (*Supplied fact* | *Source*: Module 01)
+  - Providing SME time for the question set. (*Approval pending* | *Approver*: Operations lead | *Source*: Module 01)
+  - Owning the service after handover is not agreed: the platform team may run it but has not agreed, and must rehearse the runbook before handover is accepted (question log row 9). (*Interview claim* | *Source*: HF-INT-01 Q10 | *Speaker*: Tom)
+- **Embedded engineer, by contrast**: Does the work and produces the evidence. (*Supplied fact* | *Source*: Module 01)
+  - Can stop a release on a failed gate. (*Approval pending* | *Approver*: Sponsor | *Source*: No source)
+  - Approves nothing on Halyard's behalf. (*Supplied fact* | *Source*: Module 01)
 
 ## Tensions
 
-- **Sponsor wants speed**: pushes against the Evidence gate line (release before SME review and leak tests finish); customer security decides, and the permission tests are not waived. (assumption)
-- **Legal wants confidentiality**: pushes against the First users line (keep sales off until legal documents, titles included, are proven hidden from them); customer security decides. (assumption)
-- **Operations wants reliability**: pushes against the Outcome line (a speed measure can reward fast but wrong answers); the operations lead decides at acceptance. (assumption)
+- **Sponsor wants speed**: Pushes against the Evidence gate line (release before SME review and leak tests finish); customer security decides, and the permission tests are not waived. (*Assumption* | *Owner*: Sponsor | *Source*: Module 01, HF-BRIEF-01)
+- **Legal wants confidentiality**: Pushes against the First users line (keep sales off until legal documents, titles included, are proven hidden from them); the legal lead sets that boundary and customer security, which approves source access, decides. (*Assumption* | *Owner*: Legal lead | *Source*: Module 01, Module 02, HF-INT-01 Q4)
+- **Operations wants reliability**: Pushes against the Outcome line (a speed measure can reward fast but wrong answers); the operations lead decides at acceptance. (*Assumption* | *Owner*: Operations lead | *Source*: Module 01, HF-INT-01 Q8)
 
 ## Capacity reduction
 
-If delivery capacity halves, the user outcome stays (a current, approved, cited answer, faster than today) for a narrower workflow. The embedded engineer stops these first, in order: (approval pending)
+If delivery capacity halves, the user outcome stays (a current, approved, cited answer, faster than today) for a narrower workflow. The embedded engineer stops these first, in order: (*Approval pending* | *Approver*: Sponsor | *Source*: Module 01)
 
-1. **Old support tickets as a source**: the most version-mixed material and the most likely to hold customer details. (approval pending)
-2. **The customer records system as a source**: the pilot answers from approved policies in shared folders only. (approval pending)
-3. **Sales staff onboarding**: operations staff pilot first; sales follow once their access rules are mapped and tested. (approval pending)
-4. **Polish**: answer formatting and usage reporting beyond what the evidence gate needs. (approval pending)
+1. **Old support tickets as a source**: The most version-mixed material and the most likely to hold customer details. (*Approval pending* | *Approver*: Sponsor | *Source*: HF-BRIEF-01)
+2. **The customer records system as a source**: The pilot answers from approved policies in shared folders only. (*Approval pending* | *Approver*: Sponsor | *Source*: HF-BRIEF-01)
+3. **Sales staff onboarding**: Operations staff pilot first; sales follow once their access rules are mapped and tested. (*Approval pending* | *Approver*: Sponsor | *Source*: No source)
+4. **Polish**: Answer formatting and usage reporting beyond what the evidence gate needs. (*Approval pending* | *Approver*: Sponsor | *Source*: No source)
 
-What stays, unchanged: (approval pending)
+What stays, unchanged: (*Approval pending* | *Approver*: Sponsor | *Source*: Module 01)
 
-- Permission tests for every user group in the pilot, including checks that legal documents and their titles stay hidden. (approval pending)
-- The SME-reviewed question set and expected behaviour. (approval pending)
-- A citation on every answer, or abstention. (approval pending)
-- The degraded-mode message with a human fallback when search is unavailable. (approval pending)
-- **The escalation line**: an access-control failure pauses the release. (approval pending)
+- Permission tests for every user group in the pilot, including checks that legal documents and their titles stay hidden. (*Approval pending* | *Approver*: Customer security | *Source*: Module 01)
+- The SME-reviewed question set and expected behaviour. (*Approval pending* | *Approver*: Operations lead | *Source*: Module 01)
+- A citation on every answer, or abstention. (*Approval pending* | *Approver*: Operations lead | *Source*: Module 01)
+- The degraded-mode message with a human fallback when search is unavailable. (*Approval pending* | *Approver*: Operations lead | *Source*: Module 01)
+- **The escalation line**: An access-control failure pauses the release. (*Approval pending* | *Approver*: Customer security | *Source*: Module 01)
 
-The reduced scope goes to the sponsor for sign-off; nothing is cut silently. If the narrower scope still cannot meet the date, the date moves, not the permission tests. (approval pending)
+The reduced scope goes to the sponsor for sign-off; nothing is cut silently. If the narrower scope still cannot meet the date, the date moves, not the permission tests. (*Approval pending* | *Approver*: Sponsor | *Source*: Module 01)

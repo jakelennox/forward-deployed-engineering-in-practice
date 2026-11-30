@@ -16,3 +16,6 @@ Thumbs.db
 
 # Course source text (local reference only; not published)
 docs/sources/
+
+# Local decision logs (private working notes; never published)
+.claude/decisions/

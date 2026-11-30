@@ -1,33 +1,47 @@
 # Evidence labels
 
-How the engineer knows each statement: each label names a kind of evidence and so the confidence a reader can place in it. Halyard is fictional and nothing is built, so every line in an artefact carries one. Label text is verbatim from module 01 of the course.
+How the embedded engineer knows each statement. Each label names a kind of evidence, and so how much a reader can trust the statement. Halyard is fictional and nothing is built, so every line in an artefact carries a label. Label names are from module 01 of the course, written in sentence case.
 
 ## Rules
 
-- Never record an approval, test run or measurement that did not happen. (module 01)
-- End a labelled line with the label in brackets, lower case, e.g. `(assumption)`, `(approval pending)`. (module 01, Exercise 1)
-- Module 01 artefacts use only Assumption and Approval pending; the other labels apply from the module that introduces them. (module 01)
+- Never record an approval, test run or measurement that did not happen. (Module 01)
+- A "line" is one labelled claim: a single statement written as its own bullet with its label and source. Module 02 asks for claims to be written "as a labelled line with its source", and every course example line holds one claim. A physical line of text is not the unit. (Module 02)
+- Labels and attribute names are written in sentence case: only the first letter of the first word is capitalised, e.g. `Interview claim`, `Approval pending`. Both are italic inside the brackets, e.g. `(*Approval pending* | *Approver*: Sponsor | *Source*: Module 01)`; attribute values are plain.
+- Every label carries a source, so every line is visibly traced. When a line has no source yet, its source is written `No source`. (Module 02: "Every line carries an evidence label from module 01 and, where it has one, a source"; the engineer's rule shows the gap instead of leaving it out.)
+- Source values: `HF-BRIEF-01` (client brief), `HF-INT-01 Q<n>` (interview exchange), `Module <NN>` (course module text) or `No source`. Several sources are separated by commas.
+- Attributes, each written `*Name*: value` and separated by ` | `:
+  - **Source**: on every label.
+  - **Speaker**: on interview claims; the person quoted.
+  - **Owner**: on assumptions and on lines that require customer validation; the role that must confirm it (a Halyard role, or the embedded engineer for the repo's own working rules).
+  - **Approver**: on approval pending lines; the Halyard role that must sign off.
+- Two placements, each set by the course for its artefacts:
+  - At the end of the line in round brackets, in module 01 artefacts ([engagement-charter.md](engagement-charter.md), [role-boundaries.md](role-boundaries.md)): `Text. (*Approval pending* | *Approver*: Sponsor | *Source*: Module 01)`. (Module 01, Exercise 1: "End every line with a label in brackets")
+  - At the start of the line in square brackets, in module 02 artefacts and later: `- [*Interview claim* | *Source*: HF-INT-01 Q1 | *Speaker*: Priya] Text.` (Module 02, "Use this line format")
+- An unknown that only Halyard can resolve is stated plainly where it arises, labelled `Requires customer validation`, with the question log row that tracks it, e.g. "(question log row 5)". The question itself, with its owner, evidence, date and decision, lives in [discovery-question-log.md](discovery-question-log.md). (Module 01: a charter is "one page"; Module 02: "A follow-up is only useful with an owner, the evidence needed, a date and the decision it affects")
+- Module 01 artefacts were first written with only Assumption and Approval pending, as module 01 required. From module 02 onwards, any label below may be used where it is accurate. (Module 01; Module 02)
 - A later module that adds, renames or changes a label is added here with its module, and any conflict is flagged to the engineer.
 
 ## Labels
 
+The label names and meanings are verbatim from module 01. The "First used" column is the embedded engineer's addition: it records the first module whose artefacts use each label. Module 01 says only that it "needs only the first two labels; come back to this table in later modules", without naming which module introduces each of the others, so a label not used in any artefact yet reads "Not used yet".
+
 | Label | Use it when | First used |
 |---|---|---|
-| Assumption | It is your working guess and needs an owner to confirm it | module 01 |
-| Approval pending | A sign-off is needed and has not happened | module 01 |
-| Supplied fact | It is stated in the brief or the module text | later module |
-| Interview claim | Someone said it in the interview; nobody measured it | later module |
-| Decision | It is a choice you recommend, with your reason | later module |
-| Planned / not verified | It is designed but not built or tested | later module |
-| Requires customer validation | Only the customer's real data or people can confirm it | later module |
-| Tabletop | You walked through it on paper with simulated numbers | later module |
-| Storyboard | It is a mock-up of a screen or response | later module |
+| Assumption | It is your working guess and needs an owner to confirm it | Module 01 |
+| Approval pending | A sign-off is needed and has not happened | Module 01 |
+| Supplied fact | It is stated in the brief or the module text | Module 02 |
+| Interview claim | Someone said it in the interview; nobody measured it | Module 02 |
+| Decision | It is a choice you recommend, with your reason | Module 02 |
+| Planned / not verified | It is designed but not built or tested | Not used yet |
+| Requires customer validation | Only the customer's real data or people can confirm it | Module 02 |
+| Tabletop | You walked through it on paper with simulated numbers | Not used yet |
+| Storyboard | It is a mock-up of a screen or response | Not used yet |
 
-## Provisional rules (pending module 02)
+## Provisional rules
 
-Not stated by the course; proposed by the embedded engineer to fill gaps in module 01. Re-checked against each new module's text; any difference is flagged and the rule updated or dropped.
+Not stated by the course; proposed by the embedded engineer to fill gaps in module 01. Re-checked against module 02 on 2026-11-30 with no conflicts found; re-checked again with each new module, and any difference is flagged and the rule updated or dropped.
 
-- **Evidence strength**: supplied fact over interview claim over assumption; where a measured and a claimed figure disagree, the measured one is used and the gap is flagged. Inferred from the label definitions ("nobody measured it"). (assumption)
-- **Decision precedence**: the Accountable role for the activity in [role-boundaries.md](role-boundaries.md) decides; the permission gate is never traded for speed or scope (module 01: "the permission tests stay"; the reply "must keep the permission gate"). (assumption)
-- **Stakeholder conflicts**: where two stakeholders' claims contradict each other, or a claim contradicts a supplied fact, both sources are recorded and the conflict is flagged to the engineer; neither is chosen silently. (assumption)
-- **One label per line**: the most cautious label that applies, e.g. `(approval pending)` over `(decision)` until sign-off happens. (assumption)
+- **Evidence strength**: Supplied fact over interview claim over assumption; where a measured and a claimed figure disagree, the measured one is used and the gap is flagged. Inferred from the label definitions ("nobody measured it"). (*Assumption* | *Owner*: Embedded engineer | *Source*: Module 01)
+- **Decision precedence**: The accountable role for the activity in [role-boundaries.md](role-boundaries.md) decides; the permission gate is never traded for speed or scope (Module 01: "the permission tests stay"; the reply "must keep the permission gate"). (*Assumption* | *Owner*: Embedded engineer | *Source*: Module 01)
+- **Stakeholder conflicts**: Where two stakeholders' claims contradict each other, or a claim contradicts a supplied fact, both sources are recorded and the conflict is flagged to the engineer; neither is chosen silently. Module 02 says the same: "Keep those conflicts visible instead of smoothing them into agreement". (*Assumption* | *Owner*: Embedded engineer | *Source*: Module 01, Module 02)
+- **One label per line**: The most cautious label that applies, e.g. `Approval pending` over `Decision` until sign-off happens. (*Assumption* | *Owner*: Embedded engineer | *Source*: No source)

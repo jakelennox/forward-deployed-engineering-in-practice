@@ -16,15 +16,32 @@ Course portfolio: the learner acts as the embedded engineer for **Halyard Freigh
   - A change the engineer requests would fail a module's expected outcome or "Done When" item; name the failing item.
 - At the start of each module & before tagging: check every committed exercise of that module against its saved source text; report failures as flags.
 
+## Chat workflow (every module)
+- **Reply style**: follow `# Dev Response Style` in `~/Dev/CLAUDE.md` (plain English, full sentences, a reason for each point); the rules below are this project's additions & apply in every module.
+- **Validity check first**: before proposing any suggestion, change or decision option, confirm no module's text prohibits it or breaks its criteria (exercise steps, Done When, expected outcome, definitions such as "a charter is one page"). Precedence when modules disagree: the active module first, then earlier modules in descending order (e.g. in module 05: 05 → 04 → 03 → 02 → 01). Offer only options that pass.
+- **Files**: every flag, decision or suggestion names the repo-relative file(s) it affects; 3+ files → the first 2 in order of first mention, then `(+N more)`.
+- **Decision IDs**: number decisions continuously through the course chat & never reuse a number; restate any unanswered decision in full as `[Pending] Decision N`.
+- **Decision cards** (decisions needing a reply):
+  - Title: `**Decision N: <plain-English question>?**`
+  - Next line: `*Problem*: <2 to 3 sentences, incl. the validity check result> | *Files*: <files>` (files always last)
+  - 1 bullet per option: `- **Na (rec)**: <what Claude will do> | *Why*: ... | *Pros*: ... | *Cons*: ...` (only the labels that add information; `(rec)` inside the bold label)
+  - 1 blank line between cards; max 6 cards per message, extras wait for the next message
+  - "approved" from the engineer accepts every `(rec)`
+- **Low stakes decisions**: listed after the cards under the header `**Low Stakes Decisions | Auto-Approved**`, as numbered cards: bold title, then `*Summary*: <the decision made> | *Pros*: ... | *Cons*: ... | *Files*: ...` (files always last). A decision left w/ only 1 option that passes the validity check goes here. The engineer can reverse any item by its number.
+- **Reviews & challenges** (self-review, peer review, consistency passes): present every proposed artefact change as a decision card for approval before applying it.
+- **Before implementing**: once every decision for the active module is made, & before implementing them, remind the engineer to rerun the analysis w/ the latest Claude environment instructions (CLAUDE.md files, rules, output style).
+- **Module end**: when a module is complete (all exercises done & every Done When item met), ask the engineer whether they want a bullet summary of the module's main deviations from the original plan & the decisions made, each w/ a 1 to 2 sentence justification.
+
 ## Reference files
-- `docs/sources/NN-module-folder-name.md`: each module's course text saved verbatim (wording unchanged; Markdown structure restored). Add one per module when the engineer supplies it. Gitignored (local reference only, never published); never link to it from committed docs. Never save quiz questions or answers.
-- `docs/evidence-labels.md`: the course's evidence labels (confidence level of each statement) & usage rules; add new or changed labels per module w/ module citation; flag conflicts. Every artefact line carries a label from the set allowed for that module, formatted `(label)` at line end.
+- `docs/sources/NN-module-folder-name.md`: each module's course text saved verbatim (wording unchanged; Markdown structure restored). Never apply the engineer's style preferences to it (sentence case, abbreviations, `&`, arrows, punctuation); mark any note that isn't course text as such. Add one per module when the engineer supplies it. Gitignored (local reference only, never published); never link to it from committed docs. Never save quiz questions or answers.
+- `docs/evidence-labels.md`: the course's evidence labels (confidence level of each statement) & usage rules; add new or changed labels per module w/ module citation; flag conflicts. Every artefact line carries a label from the set allowed for that module, in the format that file sets.
 - `docs/business-context.md`: append course-supplied facts about Halyard (company, people, systems, problem, scope), one line each w/ module citation. Duplicate or contradictory context → list under "Open conflicts" & flag; never merge silently.
 - `docs/glossary.md`: append every key term & inline definition from each module, verbatim w/ module citation. Use it as the criteria when checking later modules' questions & requests (a request using a term differently from its glossary meaning → flag). A redefined term keeps both entries & is flagged.
 
 ## Deliverables (course outcome)
 - 14 documents (module 01 table): 01 `engagement-charter.md`, `role-boundaries.md`; 02 `discovery-canvas.md`, `discovery-question-log.md`; 03 `data-inventory.md`, `decomposition-memo.md`; 04 `eval-plan.md`; 05 `production-readiness-plan.md`, `adr/0001-permission-aware-policy-pilot.md`; 06 `demo-script.md`, `limitations-statement.md`; 07 `handover-pack.md`, `runbook.md`, `expansion-recommendation.md`. Plus 1 evidence file per exercise.
 - Module 01 (reworked 2026-11-26 to current course text; committed, tagged `module-01` & pushed 2026-11-26): `docs/engagement-charter.md`, `docs/role-boundaries.md`.
+- Module 02 (in progress on branch `02-discovery-for-ai-engagements`; exercises committed & branch pushed, not yet tagged): `docs/discovery-canvas.md`, `docs/discovery-question-log.md`; charter & role boundaries revised.
 - On completion the engineer submits the repo URL.
 
 ## Repository rules (from course instructions)
@@ -47,16 +64,17 @@ Course portfolio: the learner acts as the embedded engineer for **Halyard Freigh
 - At the end of each module: tag the module's final commit `module-NN` (zero-padded, `module-01` … `module-07`) & push it: `git push origin module-NN`. Check w/ `git ls-remote --tags origin`.
 - Workflow (`~/Dev/CLAUDE.md` rule: branch before committing on the default branch): commit on a branch named after the module folder; fast-forward `main` once the module is done; tag the commit on `main`.
 - Push only w/ the engineer's explicit permission each time.
-- Run `gitleaks git . --no-banner` & `gitleaks dir . --no-banner` before every push (repo safety habit, not a module 01 requirement).
+- Secrets scan before every commit (`~/Dev/CLAUDE.md` rule): `gitleaks git --redact -v .` & `gitleaks dir --redact .`; the local `.git/hooks/pre-commit` hook also runs `gitleaks git --pre-commit --staged --redact`. No CI step (docs-only repo, no CI).
 
 ## Secrets & data (public repo)
 - Never commit secrets, tokens, `.env` files w/ real values, account identifiers, or client code/data. Use placeholders & `.env.example`.
 - All company, people & data are fictional. A fictitious title is fine; an invented approval is not.
 
 ## Content rules (from course instructions)
-- Labels: use only the evidence labels in `docs/evidence-labels.md` allowed for the current module (module 01: `(assumption)`, `(approval pending)`); supplied-vs-added origin goes in the evidence file Results.
+- Labels: follow `docs/evidence-labels.md` (sentence case; every label carries `*Source*`, written `No source` when there is none; a "line" = one labelled claim; module 01 artefacts use the end-of-line `(Label | ...)` form, module 02 onwards the start-of-line `[Label | ...]` form); supplied-vs-added origin goes in the evidence file Results.
 - Never put content from modules not yet saved in `docs/sources/` into committed files.
 - Approvals: never claim an approval that was not given; record "approval pending". Separate the person doing work (Responsible) from the person authorised to approve it (Accountable).
+- "One page" (module 01 charter, module 02 canvas): read as one file, since nothing is printed. All of the artefact's core information stays inside that file so it can be searched & summarised in one place; length isn't capped. Supporting detail may link out, but the core answer never depends on another file.
 - Evaluation is designed during discovery & runs throughout; never postpone it to launch.
 - Shrinking scope (e.g. capacity halves): keep the user outcome, narrow the workflow, never silently remove permission/leak tests; tell the sponsor what was cut.
 - Recommend a non-AI option (search, deterministic report, policy clean-up) when it solves the problem better.
@@ -65,7 +83,13 @@ Course portfolio: the learner acts as the embedded engineer for **Halyard Freigh
 - This course: Git, a Markdown editor & a browser (gitleaks as a repo habit). No npm, GPU, cloud subscription or paid model API.
 - Follow-on courses: `data-ingestion-and-etl-pipelines` (source plan → pipeline), `evaluating-and-operating-ai-systems` (implements the eval contract).
 
+## Audience for repo docs
+- Write every file for a mid-level embedded engineer who has never heard of Halyard, joins for 12 weeks & must get up to speed fast: give context before detail, define terms on first use (or link `docs/glossary.md`), split multi-point lines into sub-bullets.
+- The reader doesn't know how AI assistants (chatbots) are built: explain any technical uncertainty in plain language at the point it arises.
+- The reader doesn't know Halyard's internal structure, processes, tech stack, security (permission levels, roles, users) or what each role does: question every such unknown rigorously; state it plainly where it arises as a line labelled `Requires customer validation` (owner role + question log row), & log the question itself in `docs/discovery-question-log.md` w/ owner, evidence, date, decision & consequence if unanswered.
+
 ## Writing conventions for repo docs
 - British English; YYYY-MM-DD; no em dashes.
+- Sentence case everywhere the engineer writes (headings, labels, attribute names, list titles, exercise titles): only the first word's first letter capitalised, plus proper nouns (Halyard, Ask Halyard, the course name). Exempt: verbatim course text & glossary terms.
 - Bullet or numbered item w/ a title before a colon: format the title, colon outside the markup. Bold for field, role or item names (`- **Sponsor**: ...`, `1. **Polish**: ...`, `**Reply**: ...`); italics for note-style prefixes in Observations or asides (`- *Follow-up*: ...`, `- *Least sure line*: ...`). Exempt: verbatim course text, code blocks.
 - Markdown tables are allowed in repo artefacts (responsibility matrices, registers); the no-tables rule applies to chat replies only.

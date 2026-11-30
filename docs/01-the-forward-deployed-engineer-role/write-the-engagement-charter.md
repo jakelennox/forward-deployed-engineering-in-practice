@@ -1,4 +1,4 @@
-# Write the Engagement Charter
+# Write the engagement charter
 
 ## Goal
 Turn the sponsor's vague request for Ask Halyard into a one-page, nine-line charter with a measurable outcome, exclusions, decision rights and a stop condition, where every line is labelled as an assumption or as approval pending.
@@ -6,7 +6,7 @@ Turn the sponsor's vague request for Ask Halyard into a one-page, nine-line char
 ## Steps taken
 1. Created the public repository with a [README](../../README.md), a [.gitignore](../../.gitignore) and the [evidence template](../evidence-template.md) copied from module 01.
 2. Wrote [docs/engagement-charter.md](../engagement-charter.md) from the course starter, keeping its nine lines and rewriting all of them; Outcome now says how the reduction is measured without a number.
-3. Labelled every line `(assumption)` or `(approval pending)`, as defined in [docs/evidence-labels.md](../evidence-labels.md).
+3. Labelled every line `(Assumption)` or `(Approval pending)`, as defined in [docs/evidence-labels.md](../evidence-labels.md).
 4. Wrote one sponsor objection against a boundary and a reply that keeps the permission gate (below).
 
 ## Commands
@@ -45,7 +45,7 @@ Where each line comes from (supplied by module 01, or added by the embedded engi
 
 **Sponsor objection**: "Everyone using this works for Halyard. Showing a sales colleague that a legal document exists, just its title, does no harm. Drop the title check from the permission tests so we can release sooner."
 
-**Reply**: The title check stays. The goal the sponsor asked for says sales staff never see legal documents, not even a title, because a title alone can reveal a dispute, a customer or a contract under review (assumption). The check is part of the zero-leak evidence gate, and a failure pauses the release under the escalation line. To release sooner, the sources can narrow instead: leave legal documents out of the pilot's searchable set until title-level filtering is proven, so both sales and operations staff can still join the pilot, and the title check still runs for every user group. Pilot users do not need legal documents to answer their questions, and legal advice is already out of scope (assumption). Narrowing scope needs the sponsor's sign-off (approval pending); removing the check is not on offer.
+**Reply**: The title check stays. The goal the sponsor asked for says sales staff never see legal documents, not even a title, because a title alone can reveal a dispute, a customer or a contract under review (Assumption). The check is part of the zero-leak evidence gate, and a failure pauses the release under the escalation line. To release sooner, the sources can narrow instead: leave legal documents out of the pilot's searchable set until title-level filtering is proven, so both sales and operations staff can still join the pilot, and the title check still runs for every user group. Pilot users do not need legal documents to answer their questions, and legal advice is already out of scope (Assumption). Narrowing scope needs the sponsor's sign-off (Approval pending); removing the check is not on offer.
 
 ## Observations
 - *Least sure line*: Outcome. It assumes the time to an approved answer and the interruptions to colleagues can be measured before the pilot. The operations lead could confirm whether staff can be timed on a question set and whether interruptions can be counted.

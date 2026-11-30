@@ -12,9 +12,10 @@ Each module's documents and the evidence file for each exercise. Check out the m
 
 | Module | Exercise | Document | Evidence | Status |
 |---|---|---|---|---|
-| 01 | Write the Engagement Charter | [Engagement charter](docs/engagement-charter.md) | [write-the-engagement-charter.md](docs/01-the-forward-deployed-engineer-role/write-the-engagement-charter.md) | Draft, sponsor approval pending |
-| 01 | Map Role Boundaries | [Role boundaries](docs/role-boundaries.md) | [map-role-boundaries.md](docs/01-the-forward-deployed-engineer-role/map-role-boundaries.md) | Draft, approvals pending |
-| 02 to 07 | Not started | Discovery canvas, question log, data inventory, decomposition memo, eval plan, production readiness plan, ADR, demo script, limitations statement, handover pack, runbook, expansion recommendation | Not started | Not started |
+| 01 | Write the engagement charter | [Engagement charter](docs/engagement-charter.md) | [write-the-engagement-charter.md](docs/01-the-forward-deployed-engineer-role/write-the-engagement-charter.md) | Draft, sponsor approval pending |
+| 01 | Map role boundaries | [Role boundaries](docs/role-boundaries.md) | [map-role-boundaries.md](docs/01-the-forward-deployed-engineer-role/map-role-boundaries.md) | Draft, approvals pending |
+| 02 | Build the discovery canvas | [Discovery canvas](docs/discovery-canvas.md) | [build-the-discovery-canvas.md](docs/02-discovery-for-ai-engagements/build-the-discovery-canvas.md) | Draft, sponsor approval pending |
+| 03 to 07 | Not started | Data inventory, decomposition memo, eval plan, production readiness plan, ADR, demo script, limitations statement, handover pack, runbook, expansion recommendation | Not started | Not started |
 
 Reference documents, updated each module: [Business context](docs/business-context.md), [glossary](docs/glossary.md), [evidence labels](docs/evidence-labels.md); [evidence template](docs/evidence-template.md).
 
