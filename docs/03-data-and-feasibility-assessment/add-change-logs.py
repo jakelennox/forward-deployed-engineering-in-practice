@@ -1,4 +1,7 @@
-"""Insert a version line under the H1 and append a change log to each artefact (repo artefact versioning convention)."""
+"""Insert a version line under the H1 and append a change log to each artefact (repo artefact versioning convention).
+
+One-off: run once on 2026-12-01 to build the change logs; do not rerun, because it would duplicate them.
+"""
 import sys
 from pathlib import Path
 

@@ -25,7 +25,7 @@ Course portfolio: the learner acts as the embedded engineer for **Halyard Freigh
 - **Decision cards** (decisions needing a reply):
   - Title: `**Decision N: <plain-English question>?**`
   - Next line: `*Problem*: <2 to 3 sentences, incl. the validity check result> | *Files*: <files>` (files always last)
-  - 1 bullet per option: `- **Na (rec)**: <what Claude will do> | *Why*: ... | *Pros*: ... | *Cons*: ...` (only the labels that add information; `(rec)` inside the bold label)
+  - 1 bullet per option: `- **Na (rec)**: <what Claude will do> | *Why*: ... | *Pros*: ... | *Cons*: ...` (only the labels that add information; `(rec)` inside the bold label); an option that would run 4+ lines puts each attribute on its own indented sub-bullet instead
   - 1 blank line between cards; max 6 cards per message, extras wait for the next message
   - "approved" from the engineer accepts every `(rec)`
 - **Low stakes decisions**: listed after the cards under the header `**Low Stakes Decisions | Auto-Approved**`, as numbered cards: bold title, then `*Summary*: <the decision made> | *Pros*: ... | *Cons*: ... | *Files*: ...` (files always last). A decision left w/ only 1 option that passes the validity check goes here. The engineer can reverse any item by its number.
@@ -66,6 +66,15 @@ Course portfolio: the learner acts as the embedded engineer for **Halyard Freigh
 - 1+ commits per exercise; every message starts with the module folder name, e.g. `01-the-forward-deployed-engineer-role: add engagement charter`.
 - At the end of each module: tag the module's final commit `module-NN` (zero-padded, e.g. `module-01`) & push it: `git push origin module-NN`. Check w/ `git ls-remote --tags origin`.
 - Workflow (`~/Dev/CLAUDE.md` rule: branch before committing on the default branch): commit on a branch named after the module folder; fast-forward `main` once the module is done; tag the commit on `main`.
+- Module routine (from module 03; never squash or rebase-merge, because the evidence cites commit IDs & the course needs 1+ commits per exercise):
+  1. Branch `NN-module-folder` from `main` (= the previous module's tag).
+  2. 1+ commits per exercise; each updates its evidence file & adds a change-log row to every versioned file it changes.
+  3. Pre-tag review; fixes as new commits.
+  4. Final evidence commit: CLAUDE.md status; `gh pr create`, merge & tag commands recorded before they run.
+  5. Push the branch; open a pull request into `main` whose description summarises each exercise, new artefact versions, earlier-module files changed, the Done When checklist & a compare link from the previous module's tag. Third person; no chat decision numbers or private notes.
+  6. The engineer reviews "Files changed"; any fix is a new commit on the branch (evidence & change logs updated in the same commit).
+  7. On the engineer's "tag": `git switch main`; `git merge --ff-only NN-module-folder`; `git tag module-NN`; `git push origin main`; `git push origin module-NN`; confirm w/ `gh pr view --json state` (MERGED) & `git ls-remote --tags origin`. The pull request closes as merged through the push, never the merge button.
+- README review index "Changes" column links each module's comparison: module 01 to its tag tree, later modules to `compare/module-(NN-1)...module-NN`.
 - Push only w/ the engineer's explicit permission each time.
 - Secrets scan before every commit (`~/Dev/CLAUDE.md` rule): `gitleaks git --redact -v .` & `gitleaks dir --redact .`; the local `.git/hooks/pre-commit` hook also runs `gitleaks git --pre-commit --staged --redact`. No CI step (docs-only repo, no CI).
 
@@ -73,7 +82,7 @@ Course portfolio: the learner acts as the embedded engineer for **Halyard Freigh
 - Covered files: the 6 artefacts (charter, role boundaries, canvas, question log, data inventory, decomposition memo) & `docs/business-context.md`. Not evidence files, the glossary, evidence labels or `docs/sources/`.
 - Each carries a version line under the H1 (`**Version**: 0.N draft, YYYY-MM-DD; each change is listed in the [change log](#change-log).`, labelled in the file's own label form) & a `## Change log` section at the end: 1 labelled lead line, then a table with Version, Date, Module, Change, Based on (HF-BRIEF-01/HF-INT-01 exchanges, question log rows, course module or the rule applied) & Approval (always `Pending` until a real sign-off). The business context has no labels & no Module column (no module citations).
 - 1 row per commit that changes the file's content; bump by 0.1 per row; the version line equals the latest row; stay below 1.0 while nothing is approved. Adding or editing the change log itself is not a new version.
-- History before 2026-12-01 was rebuilt from `git log --follow`; check new rows against it before each tag.
+- History before 2026-12-01 was rebuilt from `git log --follow` by the one-off `docs/03-data-and-feasibility-assessment/add-change-logs.py` (never rerun: it inserts sections & would duplicate them). New rows are added by hand in the same commit as the change; check them against `git log --follow` before each tag.
 - README review index status shows each artefact's current version (& the business context's next to its link); update it in the same commit as the bump.
 - Earlier-module artefacts revised in a later module: bump the version, add a row citing the source, record it in that module's evidence file; the earlier `module-NN` tag keeps the original.
 
