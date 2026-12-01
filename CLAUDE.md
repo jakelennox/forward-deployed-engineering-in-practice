@@ -30,6 +30,7 @@ Course portfolio: the learner acts as the embedded engineer for **Halyard Freigh
   - "approved" from the engineer accepts every `(rec)`
 - **Low stakes decisions**: listed after the cards under the header `**Low Stakes Decisions | Auto-Approved**`, as numbered cards: bold title, then `*Summary*: <the decision made> | *Pros*: ... | *Cons*: ... | *Files*: ...` (files always last). A decision left w/ only 1 option that passes the validity check goes here. The engineer can reverse any item by its number.
 - **Reviews & challenges** (self-review, peer review, consistency passes): present every proposed artefact change as a decision card for approval before applying it.
+- **Git commands**: Claude chooses the git commands for development, checks & listings (branching, staging, commit order, verification, merge, tag & push sequence) & lists them as low stakes auto-approved decisions, unless the engineer asks for something different. Pushes still need the engineer's permission (see Commits, tags & pushes).
 - **Before implementing**: once every decision for the active module is made, & before implementing them, remind the engineer to rerun the analysis w/ the latest Claude environment instructions (CLAUDE.md files, rules, output style).
 - **Module end**: when a module is complete (all exercises done & every Done When item met), ask the engineer whether they want a bullet summary of the module's main deviations from the original plan & the decisions made, each w/ a 1 to 2 sentence justification.
 
@@ -91,6 +92,7 @@ Course portfolio: the learner acts as the embedded engineer for **Halyard Freigh
 
 ## Writing conventions for repo docs
 - British English; YYYY-MM-DD; no em dashes.
+- No gendered pronouns (he, she, his, her) for any person unless that individual's pronouns are explicitly given in the course text; use the role name (e.g. "the ops lead", "the legal lead's rules") or "they". Applies to every committed file, including evidence files.
 - Sentence case everywhere the engineer writes (headings, labels, attribute names, list titles, exercise titles): only the first word's first letter capitalised, plus proper nouns (Halyard, Ask Halyard, the course name). Exempt: verbatim course text & glossary terms.
 - Bullet or numbered item w/ a title before a colon: format the title, colon outside the markup. Bold for field, role or item names (`- **Sponsor**: ...`, `1. **Polish**: ...`, `**Reply**: ...`); italics for note-style prefixes in Observations or asides (`- *Follow-up*: ...`, `- *Least sure line*: ...`). Exempt: verbatim course text, code blocks.
 - Markdown tables are allowed in repo artefacts (responsibility matrices, registers); the no-tables rule applies to chat replies only.

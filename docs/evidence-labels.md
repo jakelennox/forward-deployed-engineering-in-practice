@@ -39,7 +39,7 @@ The label names and meanings are verbatim from module 01. The "First used" colum
 | Planned / not verified | It is designed but not built or tested | Module 03 |
 | Requires customer validation | Only the customer's real data or people can confirm it | Module 02 |
 | Tabletop | You walked through it on paper with simulated numbers | Not used yet |
-| Storyboard | It is a mock-up of a screen or response | Not used yet |
+| Storyboard | It is a mock-up of a screen or response | Module 03 |
 
 ## Provisional rules
 

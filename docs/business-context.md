@@ -68,5 +68,5 @@ Supplied facts about the fictional client, collected from the course text saved 
 
 ## Open conflicts
 
-- **Who sets the access rules**: module 01 says customer security approves source access; module 02 says the legal lead sets the access and data-transfer boundary. Both are kept. The artefacts assume the legal lead, Lena Vogel, is customer security until the sponsor confirms (question log row 5). (HF-INT-01 Q4)
-- **No named security role**: module 01 names "customer security" as a decision-maker, but no course source names a security person, team or title, and module 02's Who's Who lists none.
+- **Who sets the access rules**: the course's decision rights say customer security approves source access; the legal lead says they set the access and data-transfer boundary. Both are kept. The artefacts assume the legal lead, Lena Vogel, is customer security until the sponsor confirms (question log row 5). (HF-INT-01 Q4)
+- **No named security role**: the course names "customer security" as a decision-maker, but no course source names a security person, team or title, and the course's list of people names none.

@@ -102,21 +102,21 @@ Rows:
 | Estimated volume | [*Requires customer validation* \| *Owner*: Ops lead \| *Source*: No source] Unknown; owner: ops lead (question log row 17) |
 | Update cadence | [*Requires customer validation* \| *Owner*: Ops lead \| *Source*: HF-INT-01 Q3] Unknown; owner: ops lead, including how an old version is retired (question log rows 3, 17) |
 | Access method | [*Planned / not verified* \| *Source*: Module 03] Read-only folder listing and file fetch of the owner-approved file only, not the whole folder |
-| Sensitivity | [*Supplied fact* \| *Source*: Module 03, HF-INT-01 Q4] Sales and ops may read `ops/` ("Ops policies can be visible to sales"); the legal and finance teams are not granted `ops/` in the lab rules. Whether any single SOP is more restricted than its folder is unknown; owner: ops lead (question log row 2) |
+| Sensitivity | [*Interview claim* \| *Source*: Module 03, HF-INT-01 Q4 \| *Speaker*: Lena] Sales and ops may read `ops/` ("Ops policies can be visible to sales"); the legal and finance teams are not granted `ops/` in the lab rules. Whether any single SOP is more restricted than its folder is unknown; owner: ops lead (question log row 17) |
 | Authoritative-version rule | [*Interview claim* \| *Source*: HF-INT-01 Q3 \| *Speaker*: Tom] The named owner confirms the current file in writing. A filename ending in "v2" usually means newer, but "teams sometimes copy old files into new folders", and modification time is not approval |
 | Deletion behaviour | [*Planned / not verified* \| *Source*: Module 03, HF-INT-01 Q3] A file removed from `ops/`, or marked superseded by its owner, leaves the index at the next refresh and is never cited again; supersession matters more than deletion because old copies stay on the drive |
-| Quality concerns | [*Supplied fact* \| *Source*: HF-BRIEF-01, HF-INT-01 Q1, Q3] Superseded versions, duplicate files with identical bytes, old copies in other folders, and incident notes sitting next to SOPs in search results |
+| Quality concerns | [*Interview claim* \| *Source*: HF-BRIEF-01, HF-INT-01 Q1, Q3 \| *Speaker*: Priya, Tom] Superseded versions, duplicate files with identical bytes, old copies in other folders, and incident notes sitting next to SOPs in search results |
 | Intended use | [*Decision* \| *Source*: HF-INT-01 Q1, Q2] The pilot: "which handling policy applies to a temperature-sensitive shipment", answered with the current policy and a page reference, or a clear statement that the document does not answer it |
 | Validation status | `Requires customer validation` for the owner and the current version; `Planned / not verified` for the parse and supersession checks |
 | Sample evidence | [*Planned / not verified* \| *Source*: Module 03] The current handling SOP the ops lead names, one superseded version and one byte-identical copy under another filename (see [Sample selection](#sample-selection)) |
-| Approval dependency | [*Approval pending* \| *Approver*: Ops lead \| *Source*: HF-INT-01 Q3, HF-BRIEF-01] The ops lead approves the pilot SOP in writing (file, version, approval date) before it is indexed; real files are sampled only with his approval (question log row 1) |
+| Approval dependency | [*Approval pending* \| *Approver*: Ops lead \| *Source*: HF-INT-01 Q3, HF-BRIEF-01] The ops lead approves the pilot SOP in writing (file, version, approval date) before it is indexed; real files are sampled only with the ops lead's approval (question log row 1) |
 
 ### 5. Incident reports (shared drive)
 
 | Field | Value |
 |---|---|
 | Source owner | [*Requires customer validation* \| *Owner*: Ops lead \| *Source*: HF-BRIEF-01] Unknown; owner: ops lead (question log row 17) |
-| Format | [*Supplied fact* \| *Source*: Module 03, HF-INT-01 Q1] PDF ("an incident note" in Priya's search); one generated lab incident PDF contains prompt-injection text |
+| Format | [*Interview claim* \| *Source*: Module 03, HF-INT-01 Q1 \| *Speaker*: Priya] PDF ("an incident note" in Priya's search); one generated lab incident PDF contains prompt-injection text |
 | Estimated volume | [*Requires customer validation* \| *Owner*: Ops lead \| *Source*: No source] Unknown; owner: ops lead (question log row 17) |
 | Update cadence | [*Requires customer validation* \| *Owner*: Ops lead \| *Source*: No source] Unknown; owner: ops lead (question log row 17) |
 | Access method | [*Decision* \| *Source*: HF-INT-01 Q2] Not indexed for answers. The injection PDF is used only as a test sample |
@@ -187,7 +187,7 @@ Rows:
 
 | Field | Value |
 |---|---|
-| Source owner | [*Assumption* \| *Owner*: Sponsor \| *Source*: HF-INT-01 Q4] The legal lead sets the rules and is assumed to be Halyard's customer security, which approves source access; the sponsor must confirm, and say who checks her rules independently (question log row 5) |
+| Source owner | [*Assumption* \| *Owner*: Sponsor \| *Source*: HF-INT-01 Q4] The legal lead sets the rules and is assumed to be Halyard's customer security, which approves source access; the sponsor must confirm, and say who checks the legal lead's rules independently (question log row 5) |
 | Format | [*Supplied fact* \| *Source*: Module 03] A JSON file mapping each team to the folders it can read |
 | Estimated volume | [*Supplied fact* \| *Source*: Module 03] 4 teams and 4 folders: sales reads `sales/` and `ops/`; ops reads `ops/`; legal reads `legal/` and `finance/`; finance reads `finance/` |
 | Update cadence | [*Requires customer validation* \| *Owner*: Legal lead (assumed customer security) \| *Source*: No source] Unknown; owner: legal lead as assumed customer security. Rules change when people join, move or leave (question log row 4) |
@@ -195,7 +195,7 @@ Rows:
 | Sensitivity | [*Decision* \| *Source*: Module 03] Not secret in itself, but it is the control: an error here leaks every folder it covers. Hiding results in the user interface or telling the model not to mention them is not enough |
 | Authoritative-version rule | [*Requires customer validation* \| *Owner*: Legal lead (assumed customer security) \| *Source*: HF-BRIEF-01, Module 03] In the lab, `lab/shared-drive/acl.json`. In production, how a real user's identity and teams reach the search is unconfirmed (question log rows 4, 5) |
 | Deletion behaviour | [*Planned / not verified* \| *Source*: Module 03] A removed grant takes effect on the next query, not the next re-index; a missing or unresolved principal gets nothing back (fail closed) |
-| Quality concerns | [*Supplied fact* \| *Source*: Module 03, HF-INT-01 Q3] Rules are per team and per folder, not per person or per document. People in two teams, such as Priya (sales and ops), read the union of both. A file copied into a more open folder inherits that folder's rule, and copies happen |
+| Quality concerns | [*Interview claim* \| *Source*: Module 03, HF-INT-01 Q3 \| *Speaker*: Tom] Rules are per team and per folder, not per person or per document. People in two teams, such as Priya (sales and ops), read the union of both. A file copied into a more open folder inherits that folder's rule, and copies happen |
 | Intended use | [*Decision* \| *Source*: Module 03] The permission filter on every search, and the source of the negative test cases |
 | Validation status | `Supplied fact` for the lab rules; `Requires customer validation` for the production identity mapping |
 | Sample evidence | [*Planned / not verified* \| *Source*: Module 03] The five lab principals (Priya in sales and ops, Ana in sales, Tom in ops, Lena in legal, Omar in finance) and one missing principal |

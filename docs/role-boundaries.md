@@ -3,7 +3,7 @@
 - **What this file is**: Who does the work (responsible) and who approves it (accountable) for the 5 activities in the [engagement charter](engagement-charter.md). Labels and sources are explained in [evidence-labels.md](evidence-labels.md). (*Supplied fact* | *Source*: Module 01)
 - **Job titles**: The titles in brackets in the table show who holds each role; a made-up title is allowed, a made-up approval is not. (*Supplied fact* | *Source*: Module 01)
   - The operations lead is Tom Reyes, the ops lead named in the course's list of Halyard people. (*Supplied fact* | *Source*: Module 02)
-  - Customer security is assumed to be the legal lead, Lena Vogel, because she sets the access and data-transfer boundary (question log row 5). (*Assumption* | *Owner*: Sponsor | *Source*: Module 02, HF-INT-01 Q4)
+  - Customer security is assumed to be the legal lead, Lena Vogel, because they set the access and data-transfer boundary (question log row 5). (*Assumption* | *Owner*: Sponsor | *Source*: Module 02, HF-INT-01 Q4)
   - "Head of operations", "infrastructure lead" and "senior operations coordinator" are placeholders invented for this file, because no course source names those roles. (*Assumption* | *Owner*: Sponsor | *Source*: Module 01)
 - **Approvals**: No approval below has happened, so every row is approval pending. (*Approval pending* | *Approver*: Sponsor | *Source*: Module 01)
 

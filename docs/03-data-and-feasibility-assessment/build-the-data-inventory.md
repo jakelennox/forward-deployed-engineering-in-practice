@@ -34,6 +34,7 @@ Row count and fields per row (each row has all 13 fields):
 ~~~text
 $ grep -c '^### [0-9]' docs/data-inventory.md
 12
+$ awk '/^### [0-9]/{if(n)print h": "n; h=$0; n=0} /^\| [A-Z][a-z-]* ?[a-z -]*\| \[|^\| Validation status \|/{n++} END{print h": "n}' docs/data-inventory.md
 ### 1. CRM accounts and contacts: 13
 ### 2. CRM shipments: 13
 ### 3. CRM opportunities: 13
@@ -82,3 +83,4 @@ Origin of the content: counts, folder rules, CRM behaviour, the injection text a
 - *Label placement in tables*: each field value is one claim, so each starts with its own label, and the label separators are escaped so the tables render on GitHub. The "Validation status" field names the labels for the row as a whole, which is what the course asks that field to hold. The rule is recorded in [evidence-labels.md](../evidence-labels.md).
 - *Canvas not changed*: the question log's new rows 15 to 18 are not added to the canvas's "Questions to validate" section, which already holds the 6-line maximum set in module 02, and none of them affects the first slice.
 - *Commands as run*: the commands are copied from the terminal, with one change: the session ran some of them with a `git -C` prefix holding a local folder path, which is removed here so the commands read as run from the repository root.
+- *Secrets scan output*: the two gitleaks scans before this commit ran as listed, but their summary lines were not kept, so they are not shown under Results. The scans before the review commits and the tag are shown in the [memo evidence](write-the-decomposition-memo.md#results).

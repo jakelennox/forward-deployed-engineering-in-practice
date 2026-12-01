@@ -9,7 +9,7 @@ Turn the open unknowns from the [discovery canvas](../discovery-canvas.md) into 
 3. Wrote the [Scope request response](../discovery-question-log.md#scope-request-response) in the 3 required parts, opening row 14 as the separate discovery item.
 4. Studying alone, so ran a self-review: re-read the canvas cold against the 3 checks the module sets, and challenged one canvas assumption using the sponsor's shipment request, as exercise 2 step 2 asks.
 5. Applied the 3 self-review changes to [docs/discovery-canvas.md](../discovery-canvas.md) and [docs/discovery-question-log.md](../discovery-question-log.md).
-6. Re-checked the log against module 02: prefixed both row 10 dates with "Proposed:" and reworded row 5 to ask whether the legal lead is also customer security, and who checks her boundary independently.
+6. Re-checked the log against module 02: prefixed both row 10 dates with "Proposed:" and reworded row 5 to ask whether the legal lead is also customer security, and who checks the legal lead's boundary independently.
 7. Ran the gitleaks secrets scan on the history and the working tree before each commit.
 
 ## Commands
