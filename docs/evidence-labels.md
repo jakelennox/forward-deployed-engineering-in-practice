@@ -23,6 +23,7 @@ How the embedded engineer knows each statement. Each label names a kind of evide
 - In a two-column field table (such as the data inventory's one table per source), each field value is a line and starts with its own label; the "Validation status" field names the labels that apply to the row as a whole, so it carries no bracketed label of its own. Table cells escape the separator as `\|` so the table renders.
 - In other tables (registers, scoring tables, work-package lists), a labelled line directly above the table states the label that applies to its rows, as the question log does.
 - The course's "planned" results use the `Planned / not verified` label.
+- The course's simulated results (numbers it supplies for a paper walk-through and asks to be labelled "simulated" or "tabletop") use the `Tabletop` label, on the section's lead line and on every line that states a simulated number.
 - A module that adds, renames or changes a label is recorded here, and any conflict is flagged to the engineer.
 
 ## Labels
@@ -38,12 +39,12 @@ The label names and meanings are verbatim from module 01. The "First used" colum
 | Decision | It is a choice you recommend, with your reason | Module 02 |
 | Planned / not verified | It is designed but not built or tested | Module 03 |
 | Requires customer validation | Only the customer's real data or people can confirm it | Module 02 |
-| Tabletop | You walked through it on paper with simulated numbers | Not used yet |
+| Tabletop | You walked through it on paper with simulated numbers | Module 04 |
 | Storyboard | It is a mock-up of a screen or response | Module 03 |
 
 ## Provisional rules
 
-Not stated by the course; proposed by the embedded engineer to fill gaps in module 01. Re-checked against module 02 on 2026-11-30 and module 03 on 2026-12-01 with no conflicts found; re-checked again with each new module, and any difference is flagged and the rule updated or dropped.
+Not stated by the course; proposed by the embedded engineer to fill gaps in module 01. Re-checked against module 02 on 2026-11-30 and modules 03 and 04 on 2026-12-01 with no conflicts found; re-checked again with each new module, and any difference is flagged and the rule updated or dropped.
 
 - **Evidence strength**: Supplied fact over interview claim over assumption; where a measured and a claimed figure disagree, the measured one is used and the gap is flagged. Inferred from the label definitions ("nobody measured it"). (*Assumption* | *Owner*: Embedded engineer | *Source*: Module 01)
 - **Decision precedence**: The accountable role for the activity in [role-boundaries.md](role-boundaries.md) decides; the permission gate is never traded for speed or scope. The course says "the permission tests stay" and the reply "must keep the permission gate". (*Assumption* | *Owner*: Embedded engineer | *Source*: Module 01)

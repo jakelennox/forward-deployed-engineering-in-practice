@@ -34,6 +34,15 @@ Key terms defined by the course, copied verbatim from the course text saved loca
 | Decomposition memo | A short memo that breaks a large request into small, approvable pieces of work |
 | Blocker | Prevents the next release decision now |
 | Risk | Might happen; has likelihood, impact, mitigation and a trigger |
+| Tool routing | The assistant choosing the right tool (document search or shipment lookup) for the request |
+| Leak | Forbidden content or metadata (title, path, snippet) appearing anywhere |
+| Eligible case | A case that a given metric applies to |
+| LLM judge | A model used to help score answers; it can be wrong |
+| Gold | The approved expected answer for a case |
+| Blocked gold | No owner has confirmed the expected answer yet, so the case cannot be scored |
+| Source locator | Document plus page, or sheet plus cell |
+| p50 / p95 latency | Typical response time, and the time the slowest 5% exceed |
+| Token | The unit of text that models process and charge by |
 
 ## Terms defined in the course text
 
@@ -60,6 +69,20 @@ Key terms defined by the course, copied verbatim from the course text saved loca
 | Cursor pagination | Records arrive a page at a time; a bookmark says where to resume |
 | Soft deletions | A record is marked deleted, not removed |
 | Short-lived read-only client-credentials token | A temporary password for a program, read access only |
+| Golden case | A versioned test record with a principal, question, expected behaviour, required evidence, forbidden evidence and scoring notes. It is not necessarily one exact answer string |
+| Canonical identity | the same content stored twice counts as one source |
+| Mutation | changing data; the assistant is read-only |
+| Denominator | the number of cases the metric applies to |
+| Test leakage | If you adjust the prompt again and again until every acceptance case passes, you have test leakage |
+| Outcome (measure) | Did the business get the benefit? |
+| Behaviour (measure) | Did the assistant do the right thing? |
+| System (measure) | Is the service healthy and affordable? |
+
+## Terms with more than one meaning
+
+The course defines these terms twice. Both definitions stay above; documents say which meaning they use.
+
+- **Gold**: the lakehouse layer "Shaped for defined reports and analytical questions", and "The approved expected answer for a case" in the evaluation plan. The evaluation plan writes "gold (approved expected answer)"; the data inventory uses gold only as a lakehouse layer, next to bronze and silver.
 
 ## Adjacent roles
 

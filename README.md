@@ -19,7 +19,7 @@ Each module's documents and the evidence file for each exercise. Check out the m
 | 03 | Build the data inventory | [Data inventory](docs/data-inventory.md) | [build-the-data-inventory.md](docs/03-data-and-feasibility-assessment/build-the-data-inventory.md) | Draft v0.2, nothing profiled; owners' answers pending | [module-02 to module-03](https://github.com/jakelennox/forward-deployed-engineering-in-practice/compare/module-02...module-03) |
 | 03 | Write the decomposition memo | [Decomposition memo](docs/decomposition-memo.md) | [write-the-decomposition-memo.md](docs/03-data-and-feasibility-assessment/write-the-decomposition-memo.md) | Draft v0.3, sponsor approval of the spike pending | [module-02 to module-03](https://github.com/jakelennox/forward-deployed-engineering-in-practice/compare/module-02...module-03) |
 
-Reference documents, updated each module: [Business context](docs/business-context.md) (v0.6), [glossary](docs/glossary.md), [evidence labels](docs/evidence-labels.md); [evidence template](docs/evidence-template.md).
+Reference documents, updated each module: [Business context](docs/business-context.md) (v0.7), [glossary](docs/glossary.md), [evidence labels](docs/evidence-labels.md); [evidence template](docs/evidence-template.md).
 
 ## Repository conventions
 

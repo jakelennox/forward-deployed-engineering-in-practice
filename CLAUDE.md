@@ -2,6 +2,13 @@
 
 Course portfolio: the learner acts as the embedded engineer for **Halyard Freight** (fictional mid-sized freight forwarder), delivering **Ask Halyard** (assistant that answers sales & operations staff questions w/ the current, approved answer & its source, showing each person only what they may see). Output is Markdown documents only; no application code.
 
+## Top-priority release rules (check every artefact against these first)
+- **Worst failures** (course text, verbatim): "Halyard's worst failures are showing someone a document they may not see, confidently quoting an obsolete policy, and reporting a search outage as “no relevant document”."
+  - Every artefact, golden case, threshold, scoring rule, stop rule & release decision is checked against all 3 before anything else; any 1 occurring blocks release whatever the averages say, & is never traded for speed, scope or a demo date.
+  - Any artefact that would let one of the 3 pass unnoticed (no test, no stop rule, no owner) → flag as a decision card naming the failure & the file.
+- **Golden case** (course text, verbatim): "A golden case is a versioned test record with a principal, question, expected behaviour, required evidence, forbidden evidence and scoring notes. It is not necessarily one exact answer string."
+  - Every golden case, including proposed ones, carries all 6 elements plus the golden set version; a case missing any element is incomplete, & expected behaviour is never reduced to one exact answer string.
+
 ## Naming
 - Never name the repo owner in repo content. Refer to the creator/author/editor as "the engineer" or "the embedded engineer"; use "embedded engineer" in place of "FDE" in artefacts & evidence.
 - Repo content covers only the hypothetical Halyard engagement & the course's conventions. Never reference the engineer's personal note-taking tools, private notes, or meetings & reviews held outside the course; keep that material outside the repo.
@@ -16,6 +23,30 @@ Course portfolio: the learner acts as the embedded engineer for **Halyard Freigh
   - A change the engineer requests would fail a module's expected outcome or "Done When" item; name the failing item.
 - At the start of each module & before tagging: check every committed exercise of that module against its saved source text; report failures as flags.
 
+## Module start routine (every module, in order)
+- Kickoff needs only: the module's course text, the last decision number & the previous module's tag; everything else comes from this file & the local decision logs.
+1. **Read first**: every `.claude/decisions/module-*.md` (rulings still in force) & the previous module's tag state (`main` must equal it); continue decision numbers from the latest log.
+2. **Save the source**: course text verbatim to `docs/sources/NN-<module-folder>.md`, the folder name taken from the module's evidence paths; restore Markdown structure only (tables, headings, numbered steps); never save quiz questions or answers.
+3. **Draft reference updates**: glossary terms (key terms & inline definitions), new or changed labels, new Halyard facts; flag every conflict w/ an earlier module as a decision card (precedence: active module first, then descending). Drafted only; applied as the first commit on the module branch.
+4. **Start-of-module check**: list every exercise step, "Done When" item & evidence rule, then every earlier-module artefact (file & line) the module may revise.
+5. **Literal Done When pass**: test each Done When item word for word against the planned artefact (every row, every column); a passage that disagrees w/ another in the same module, or a row the course's own design can't satisfy, is a decision card.
+6. **Interview**: genuinely open questions as decision cards (max 6 per message); judgement-heavy columns or per-row choices go in 1 card as a rule set w/ the resulting row mapping, not 1 card per row.
+7. **Gate**: no branch, edit to a committed file, commit or push until the cards are approved; then the fresh-session re-analysis (see Chat workflow), then the module routine (see Commits, tags & pushes) through to a pull request; the tag waits for the engineer's "tag".
+- Local decision log `.claude/decisions/module-NN.md` (gitignored): created at step 1; records each card's outcome, auto-approved items, commits & the next decision number, so a fresh session can resume w/o the chat.
+- Backup refs (`backup/*` branches & tags) hold earlier attempts: structural reference only; never copy invented titles, fixed dates, numbers or later-module content into committed files. Check a named backup ref exists (`git branch -a`, `git tag`) before relying on it.
+
+## Review readiness (reviewer & 1-to-1 review)
+- Assume a reviewer checks out each module tag & reads only the README index, evidence files & commit history: every Done When item must be findable from there w/o the chat.
+- Each evidence file's Results maps every Done When item it covers to the artefact section (link) that meets it; any item met only partly, or met differently from its literal wording, is named in Observations w/ the reason & the course rule or module precedence applied.
+- Each evidence file's Observations answers the exercise's specific Observations prompt first (e.g. "which threshold you trust least"), in its own italic-prefixed bullet.
+- Before the tag: re-run the start-of-module check against the committed files; report gaps as decision cards; fixes are new commits.
+
+## Engagement efficiency (discovery to handover)
+- Carry each open unknown forward by question log row, never restate it: later artefacts cite the row, & a row's answer updates every citing line in one commit (find them w/ `grep -n "row N"`).
+- Earlier-module artefacts are revised only where the active module supplies new course content that contradicts or supersedes a line; cosmetic rewrites wait for a review pass.
+- Keep 1 owner vocabulary across artefacts (role, then name where the course gives one, e.g. "ops lead, Tom Reyes"; unnamed roles as role plus "(to confirm)").
+- Every artefact names its handover reader: the next team must be able to act from the file alone (owner, open rows, approvals pending).
+
 ## Chat workflow (every module)
 - **Reply style**: follow `# Dev Response Style` in `~/Dev/CLAUDE.md` (plain English, full sentences, a reason for each point); the rules below are this project's additions & apply in every module.
 - **Validity check first**: before proposing any suggestion, change or decision option, confirm no module's text prohibits it or breaks its criteria (exercise steps, Done When, expected outcome, definitions such as "a charter is one page"). Offer only options that pass.
@@ -24,7 +55,7 @@ Course portfolio: the learner acts as the embedded engineer for **Halyard Freigh
 - **Decision IDs**: number decisions continuously through the course chat & never reuse a number; restate any unanswered decision in full as `[Pending] Decision N`.
 - **Decision cards** (decisions needing a reply):
   - Title: `**Decision N: <plain-English question>?**`
-  - Next line: `*Problem*: <2 to 3 sentences, incl. the validity check result> | *Files*: <files>` (files always last)
+  - Next line: `*Problem*: <2 to 3 sentences, incl. the validity check result & the course rule or module passage the card rests on> | *Files*: <files>` (files always last)
   - 1 bullet per option: `- **Na (rec)**: <what Claude will do> | *Why*: ... | *Pros*: ... | *Cons*: ...` (only the labels that add information; `(rec)` inside the bold label); an option that would run 4+ lines puts each attribute on its own indented sub-bullet instead
   - 1 blank line between cards; max 6 cards per message, extras wait for the next message
   - "approved" from the engineer accepts every `(rec)`
@@ -41,7 +72,7 @@ Course portfolio: the learner acts as the embedded engineer for **Halyard Freigh
 - `docs/glossary.md`: append every key term & inline definition from each module, verbatim, w/o module citations. Use it as the criteria when checking later modules' questions & requests (a request using a term differently from its glossary meaning → flag). A redefined term keeps both entries & is flagged.
 
 ## Deliverables (course outcome)
-- Documents: 01 `engagement-charter.md`, `role-boundaries.md`; 02 `discovery-canvas.md`, `discovery-question-log.md`; 03 `data-inventory.md`, `decomposition-memo.md`. Plus 1 evidence file per exercise.
+- Documents: 01 `engagement-charter.md`, `role-boundaries.md`; 02 `discovery-canvas.md`, `discovery-question-log.md`; 03 `data-inventory.md`, `decomposition-memo.md`; 04 `eval-plan.md`. Plus 1 evidence file per exercise.
 - Module 01 (reworked 2026-11-26 to current course text; committed, tagged `module-01` & pushed 2026-11-26): `docs/engagement-charter.md`, `docs/role-boundaries.md`.
 - Module 02 (committed, tagged `module-02` & pushed): `docs/discovery-canvas.md`, `docs/discovery-question-log.md`; charter & role boundaries revised.
 - Module 03 (committed, tagged `module-03` & pushed 2026-12-01): `docs/data-inventory.md`, `docs/decomposition-memo.md`; question log rows 15 to 18 added; version lines & change logs added to every artefact & the business context.
@@ -79,7 +110,7 @@ Course portfolio: the learner acts as the embedded engineer for **Halyard Freigh
 - Secrets scan before every commit (`~/Dev/CLAUDE.md` rule): `gitleaks git --redact -v .` & `gitleaks dir --redact .`; the local `.git/hooks/pre-commit` hook also runs `gitleaks git --pre-commit --staged --redact`. No CI step (docs-only repo, no CI).
 
 ## Artefact versioning (repo convention, not a course requirement)
-- Covered files: the 6 artefacts (charter, role boundaries, canvas, question log, data inventory, decomposition memo) & `docs/business-context.md`. Not evidence files, the glossary, evidence labels or `docs/sources/`.
+- Covered files: every module artefact (charter, role boundaries, canvas, question log, data inventory, decomposition memo, eval plan & each later module's artefacts, starting at 0.1) & `docs/business-context.md`. Not evidence files, the glossary, evidence labels or `docs/sources/`.
 - Each carries a version line under the H1 (`**Version**: 0.N draft, YYYY-MM-DD; each change is listed in the [change log](#change-log).`, labelled in the file's own label form) & a `## Change log` section at the end: 1 labelled lead line, then a table with Version, Date, Module, Change, Based on (HF-BRIEF-01/HF-INT-01 exchanges, question log rows, course module or the rule applied) & Approval (always `Pending` until a real sign-off). The business context has no labels & no Module column (no module citations).
 - 1 row per commit that changes the file's content; bump by 0.1 per row; the version line equals the latest row; stay below 1.0 while nothing is approved. Adding or editing the change log itself is not a new version.
 - History before 2026-12-01 was rebuilt from `git log --follow` by the one-off `docs/03-data-and-feasibility-assessment/add-change-logs.py` (never rerun: it inserts sections & would duplicate them). New rows are added by hand in the same commit as the change; check them against `git log --follow` before each tag.
