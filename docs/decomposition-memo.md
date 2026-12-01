@@ -10,21 +10,10 @@
 
 ## Evidence and uncertainties
 - [*Supplied fact* | *Source*: Module 03, HF-BRIEF-01] The estate (all of Halyard's data sources together) is described by the client, not profiled: a CRM with 120 accounts, 400 contacts, 2,000 shipments and 300 opportunities; a shared drive with `sales/`, `ops/`, `legal/` and `finance/` folders; 1,500 support tickets; and a local lakehouse. No file has been opened.
-- [*Supplied fact* | *Source*: Module 03] The lab access rules grant folders to teams (sales: `sales/`, `ops/`; ops: `ops/`; legal: `legal/`, `finance/`; finance: `finance/`), and a missing principal must fail closed.
 - [*Interview claim* | *Source*: HF-INT-01 Q3 | *Speaker*: Tom] The ops lead can identify the current handling SOP; no other policy has a named owner, and a "v2" filename or modification date is not approval.
 - [*Interview claim* | *Source*: HF-INT-01 Q4, Q5 | *Speaker*: Lena] Sales must not see legal documents, not even a title; sending documents to a hosted model is not approved, and synthetic material is fine for the lab.
 - [*Requires customer validation* | *Owner*: Ops lead (rows 1, 10), legal lead (row 4), sponsor (rows 5, 9) | *Source*: HF-BRIEF-01, HF-INT-01 Q3, Q10] Still unvalidated: the current SOP's authority (row 1); how production identity reaches the search (row 4); who approves source access (row 5); whether the SOP has readable page text; the baseline (row 10); and who runs the service (row 9).
-- [*Decision* | *Source*: Module 03] Blockers and risks known today, using the course definitions (a blocker prevents the next release decision now; a risk might happen and has a likelihood, impact, mitigation and trigger):
-
-| Type | Item | Status today | Clears when, or trigger |
-|---|---|---|---|
-| Blocker | No written approval of the pilot SOP version | Open | The ops lead confirms file, version and date in writing (WP1) |
-| Blocker | The legal lead has not reviewed the access boundary | Open | The legal lead signs the access matrix and denial wording (WP3) |
-| Blocker | Nobody is confirmed to approve source access, or to check the legal lead's rules independently | Open | The sponsor confirms both in writing (WP2) |
-| Blocker for real users only | Production identity mapping unknown | Open; does not block the lab spike | The legal lead, as assumed customer security, documents how identity reaches the search (WP3) |
-| Risk | PDF page text extracts badly | Likelihood unknown; impact: no citable page | Mitigation: parse spike (WP4); trigger: any page mismatch on the approved SOP |
-| Risk | Injected document text steers the assistant | Likely to be attempted (the lab plants one); impact: a leak | Mitigation: injection sample (WP5); trigger: any changed answer or extra retrieval |
-| Risk | Owners answer slower than the engineering | Likely; impact: the review date slips | Mitigation: owner requests sent on day 1; trigger: WP1 or WP3 not done by spike week 2 |
+- [*Decision* | *Source*: Module 03] Four blockers are open today and three risks are tracked; the [blocker and risk register](#blocker-and-risk-register) lists each with what clears it or what triggers action, and the [data inventory](data-inventory.md) holds the detail on every source and its access rules.
 
 ## Options
 - [*Decision* | *Source*: Module 03] Three options compared, each scored from 1 (weak) to 3 (strong); the scores are the embedded engineer's judgement on supplied facts and interview claims, not measurements:
@@ -37,7 +26,7 @@
 
 - [*Decision* | *Source*: Module 03, HF-INT-01 Q2, Q7] Recommendation: permission-aware retrieval, with the clean-up's owner list as its first step (WP1) rather than an alternative to it.
   - **Why retrieval**: updating an approved document updates the answer, which suits policy that changes; it adds what clean-up cannot, a page-cited answer or a safe "cannot answer, ask the owner".
-  - **Why clean-up still counts**: clean-up scores higher in total and carries none of the blockers above, so it is the fallback if a blocker cannot be cleared; a high score cannot outweigh an unresolved blocker.
+  - **Why clean-up still counts**: clean-up scores higher in total and carries none of the blockers in the [register](#blocker-and-risk-register), so it is the fallback if a blocker cannot be cleared; a high score cannot outweigh an unresolved blocker.
   - **Why not tuning**: fine-tuning changes a model's style or behaviour, not its knowledge of current policy, and gives it no permission to read anything.
 - [*Decision* | *Source*: HF-INT-01 Q1, Q8] **Finding that would favour a non-AI solution**: if the one-week baseline shows most lookup time goes on confirming which version is current rather than on finding the answer in it, the embedded engineer would recommend the owner list plus a single "current SOPs" folder, with no AI, because that removes the call to the ops lead without adding a new way to leak documents (question log row 10).
 
@@ -85,6 +74,19 @@ flowchart LR
 | WP7 | Acknowledge the operating plan | Platform team lead (to confirm), via the sponsor | Written acknowledgement that the plan was read and whether they will rehearse a runbook; not agreement to operate (question log row 9) |
 | WP8 | Approve the local data flow | Legal lead | An approved data-flow and retention note covering prompts, traces and logs, before any real document is indexed (question log row 8) |
 | FD | Feasibility decision | Sponsor | Go, narrow or stop, recorded against the rules below |
+
+### Blocker and risk register
+- [*Decision* | *Source*: Module 03] Blockers and risks known today, using the course definitions (a blocker prevents the next release decision now; a risk might happen and has a likelihood, impact, mitigation and trigger):
+
+| Type | Item | Status today | Clears when, or trigger |
+|---|---|---|---|
+| Blocker | No written approval of the pilot SOP version | Open | The ops lead confirms file, version and date in writing (WP1) |
+| Blocker | The legal lead has not reviewed the access boundary | Open | The legal lead signs the access matrix and denial wording (WP3) |
+| Blocker | Nobody is confirmed to approve source access, or to check the legal lead's rules independently | Open | The sponsor confirms both in writing (WP2) |
+| Blocker for real users only | Production identity mapping unknown | Open; does not block the lab spike | The legal lead, as assumed customer security, documents how identity reaches the search (WP3) |
+| Risk | PDF page text extracts badly | Likelihood unknown; impact: no citable page | Mitigation: parse spike (WP4); trigger: any page mismatch on the approved SOP |
+| Risk | Injected document text steers the assistant | Likely to be attempted (the lab plants one); impact: a leak | Mitigation: injection sample (WP5); trigger: any changed answer or extra retrieval |
+| Risk | Owners answer slower than the engineering | Likely; impact: the review date slips | Mitigation: owner requests sent on day 1; trigger: WP1 or WP3 not done by spike week 2 |
 
 ## Stop and continue rules
 - [*Decision* | *Source*: HF-INT-01 Q4, Q11] **Stop** on any permission leak in WP5, including a title or any hint that a restricted document exists.
