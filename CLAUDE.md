@@ -40,14 +40,15 @@ Course portfolio: the learner acts as the embedded engineer for **Halyard Freigh
 - `docs/glossary.md`: append every key term & inline definition from each module, verbatim, w/o module citations. Use it as the criteria when checking later modules' questions & requests (a request using a term differently from its glossary meaning → flag). A redefined term keeps both entries & is flagged.
 
 ## Deliverables (course outcome)
-- Documents: 01 `engagement-charter.md`, `role-boundaries.md`; 02 `discovery-canvas.md`, `discovery-question-log.md`. Plus 1 evidence file per exercise.
+- Documents: 01 `engagement-charter.md`, `role-boundaries.md`; 02 `discovery-canvas.md`, `discovery-question-log.md`; 03 `data-inventory.md`, `decomposition-memo.md`. Plus 1 evidence file per exercise.
 - Module 01 (reworked 2026-11-26 to current course text; committed, tagged `module-01` & pushed 2026-11-26): `docs/engagement-charter.md`, `docs/role-boundaries.md`.
-- Module 02 (in progress on branch `02-discovery-for-ai-engagements`; exercises committed & branch pushed, not yet tagged): `docs/discovery-canvas.md`, `docs/discovery-question-log.md`; charter & role boundaries revised.
+- Module 02 (committed, tagged `module-02` & pushed): `docs/discovery-canvas.md`, `docs/discovery-question-log.md`; charter & role boundaries revised.
+- Module 03 (in progress on branch `03-data-and-feasibility-assessment`; not yet pushed or tagged): `docs/data-inventory.md`, `docs/decomposition-memo.md`; question log rows 15 to 18 added.
 - On completion the engineer submits the repo URL.
 
 ## Repository rules (from course instructions)
 - Repo: public, named `forward-deployed-engineering-in-practice`, default branch `main`. All course work lives here.
-- README: short course description & how to review the project. Keep it accurate: reviewers clone, check out each module tag (`module-01`, `module-02`), read evidence files & follow the README index to each document. Only committed & pushed work is credited.
+- README: short course description & how to review the project. Keep it accurate: reviewers clone, check out each module tag (`module-01`, `module-02`, `module-03`), read evidence files & follow the README index to each document. Only committed & pushed work is credited.
 - README "Review index": 1 row per exercise w/ module, exercise name, link to its artefact, link to its evidence file & status; plus links to the reference docs (business context, glossary, evidence labels, evidence template). Update it in the same commit as any added, renamed or status-changed document; every committed artefact & evidence file must be reachable from it.
 - Generated code, config & docs live in the repo, built up module by module.
 

@@ -20,6 +20,9 @@ How the embedded engineer knows each statement. Each label names a kind of evide
   - At the start of the line in square brackets, in module 02 artefacts and later: `- [*Interview claim* | *Source*: HF-INT-01 Q1 | *Speaker*: Priya] Text.` The course sets this from module 02: "Use this line format".
 - An unknown that only Halyard can resolve is stated plainly where it arises, labelled `Requires customer validation`, with the question log row that tracks it, e.g. "(question log row 5)". The question itself, with its owner, evidence, date and decision, lives in [discovery-question-log.md](discovery-question-log.md). The course calls a charter "one page" and says "A follow-up is only useful with an owner, the evidence needed, a date and the decision it affects".
 - Module 01 artefacts were first written with only Assumption and Approval pending, as module 01 required. From module 02 onwards, any label below may be used where it is accurate.
+- In a two-column field table (such as the data inventory's one table per source), each field value is a line and starts with its own label; the "Validation status" field names the labels that apply to the row as a whole, so it carries no bracketed label of its own. Table cells escape the separator as `\|` so the table renders.
+- In other tables (registers, scoring tables, work-package lists), a labelled line directly above the table states the label that applies to its rows, as the question log does.
+- The course's "planned" results use the `Planned / not verified` label.
 - A module that adds, renames or changes a label is recorded here, and any conflict is flagged to the engineer.
 
 ## Labels
@@ -33,14 +36,14 @@ The label names and meanings are verbatim from module 01. The "First used" colum
 | Supplied fact | It is stated in the brief or the module text | Module 02 |
 | Interview claim | Someone said it in the interview; nobody measured it | Module 02 |
 | Decision | It is a choice you recommend, with your reason | Module 02 |
-| Planned / not verified | It is designed but not built or tested | Not used yet |
+| Planned / not verified | It is designed but not built or tested | Module 03 |
 | Requires customer validation | Only the customer's real data or people can confirm it | Module 02 |
 | Tabletop | You walked through it on paper with simulated numbers | Not used yet |
 | Storyboard | It is a mock-up of a screen or response | Not used yet |
 
 ## Provisional rules
 
-Not stated by the course; proposed by the embedded engineer to fill gaps in module 01. Re-checked against module 02 on 2026-11-30 with no conflicts found; re-checked again with each new module, and any difference is flagged and the rule updated or dropped.
+Not stated by the course; proposed by the embedded engineer to fill gaps in module 01. Re-checked against module 02 on 2026-11-30 and module 03 on 2026-12-01 with no conflicts found; re-checked again with each new module, and any difference is flagged and the rule updated or dropped.
 
 - **Evidence strength**: Supplied fact over interview claim over assumption; where a measured and a claimed figure disagree, the measured one is used and the gap is flagged. Inferred from the label definitions ("nobody measured it"). (*Assumption* | *Owner*: Embedded engineer | *Source*: Module 01)
 - **Decision precedence**: The accountable role for the activity in [role-boundaries.md](role-boundaries.md) decides; the permission gate is never traded for speed or scope. The course says "the permission tests stay" and the reply "must keep the permission gate". (*Assumption* | *Owner*: Embedded engineer | *Source*: Module 01)

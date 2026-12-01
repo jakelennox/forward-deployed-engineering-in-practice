@@ -24,6 +24,16 @@ Key terms defined by the course, copied verbatim from the course text saved loca
 | SLO | Service-level objective, an agreed target such as response time |
 | MCP server | A second way in (Model Context Protocol) that lets AI tools call the same assistant |
 | Fine-tune | Train a model further on examples to change its style or behaviour. It is not how a model learns current policy |
+| Estate | All the customer's data sources taken together |
+| ACL | Access control list, the record of who may read what |
+| Principal | The identity making a request, a person or a program |
+| Fail closed | When unsure who is asking, return nothing |
+| Ingestion | Copying source data into the assistant's own store |
+| Prompt injection | Text inside a document that tries to give the assistant orders |
+| Timebox (spike) | A short fixed-length experiment to answer one question |
+| Decomposition memo | A short memo that breaks a large request into small, approvable pieces of work |
+| Blocker | Prevents the next release decision now |
+| Risk | Might happen; has likelihood, impact, mitigation and a trigger |
 
 ## Terms defined in the course text
 
@@ -43,6 +53,13 @@ Key terms defined by the course, copied verbatim from the course text saved loca
 | First slice | the smallest useful workflow to build and prove first |
 | Matched tasks | the same kinds of lookup, timed by the same rules, with someone reviewing whether each answer was correct, across a representative sample of users |
 | Canvas | one page that gathers what you know and how you know it |
+| Bronze | Raw copy, with where it came from |
+| Silver | Cleaned and checked |
+| Gold | Shaped for defined reports and analytical questions |
+| Profile-only | describe it, do not ingest it |
+| Cursor pagination | Records arrive a page at a time; a bookmark says where to resume |
+| Soft deletions | A record is marked deleted, not removed |
+| Short-lived read-only client-credentials token | A temporary password for a program, read access only |
 
 ## Adjacent roles
 
