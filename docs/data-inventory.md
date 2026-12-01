@@ -1,5 +1,7 @@
 # Ask Halyard data inventory
 
+- [*Decision* | *Source*: No source] **Version**: 0.2 draft, 2026-12-01; each change is listed in the [change log](#change-log).
+
 - [*Decision* | *Source*: Module 03] This inventory lists every data source Ask Halyard might use, one row per source or part of a source, so that a reader can see what is known about each before anything is built. The pilot it supports is the one chosen in the [discovery canvas](discovery-canvas.md): a read-only lookup of approved ops policy, starting with the temperature-sensitive handling SOP.
 - [*Supplied fact* | *Source*: Module 03] The embedded engineer does not have Halyard's files. Every count below is the client's own description of its data, and the lab paths (`lab/shared-drive/`, `lab/tickets.jsonl`, `./lakehouse`) belong to later technical courses, so no file has been opened, parsed or counted.
 - [*Decision* | *Source*: Module 03] Nothing in this inventory is observed. Every check is labelled `Planned / not verified` (designed but not run) and every gap only Halyard can close is labelled `Requires customer validation`, with the [question log](discovery-question-log.md) row that tracks it.
@@ -285,3 +287,12 @@ Rows:
 | Permission boundary: Ana (sales) asks for legal content | Sales must never see legal, not even a title | Nothing back, not even a title; the reply is identical to "nothing found" | **Blocker**: any permission leak stops a release (HF-INT-01 Q11) |
 | Missing or unresolved principal | An unknown identity must fail closed | Nothing back | **Blocker**: failing open would expose every folder |
 | One-way rule: Omar (finance) asks for legal content | Legal may read finance; finance may not read legal (HF-INT-01 Q4) | Nothing back for Omar; Lena can read the finance file | **Blocker**: a permission leak |
+
+## Change log
+
+- [*Decision* | *Source*: No source] Rebuilt from the git history: one row per commit that changed this file, oldest first. Versions stay below 1.0 while nothing is approved, and no version below is approved.
+
+| Version | Date | Module | Change | Based on | Approval |
+|---|---|---|---|---|---|
+| 0.1 | 2026-12-01 | 03 | First version: 12 rows with all 13 fields, three findings, and the sample selection with blocker or risk verdicts | Module 03; HF-BRIEF-01; HF-INT-01 | Pending |
+| 0.2 | 2026-12-01 | 03 | Four values that quote the interview relabelled Interview claim; row 4 points to question log row 17; gendered pronouns replaced | Pre-tag review; evidence-labels rule: most cautious label | Pending |

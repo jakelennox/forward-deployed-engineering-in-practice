@@ -12,20 +12,21 @@ Each module's documents and the evidence file for each exercise. Check out the m
 
 | Module | Exercise | Document | Evidence | Status |
 |---|---|---|---|---|
-| 01 | Write the engagement charter | [Engagement charter](docs/engagement-charter.md) | [write-the-engagement-charter.md](docs/01-the-forward-deployed-engineer-role/write-the-engagement-charter.md) | Draft, sponsor approval pending |
-| 01 | Map role boundaries | [Role boundaries](docs/role-boundaries.md) | [map-role-boundaries.md](docs/01-the-forward-deployed-engineer-role/map-role-boundaries.md) | Draft, approvals pending |
-| 02 | Build the discovery canvas | [Discovery canvas](docs/discovery-canvas.md) | [build-the-discovery-canvas.md](docs/02-discovery-for-ai-engagements/build-the-discovery-canvas.md) | Draft, sponsor approval pending |
-| 02 | Resolve discovery unknowns | [Discovery question log](docs/discovery-question-log.md) | [resolve-discovery-unknowns.md](docs/02-discovery-for-ai-engagements/resolve-discovery-unknowns.md) | Draft, owners' answers pending |
-| 03 | Build the data inventory | [Data inventory](docs/data-inventory.md) | [build-the-data-inventory.md](docs/03-data-and-feasibility-assessment/build-the-data-inventory.md) | Draft, nothing profiled; owners' answers pending |
-| 03 | Write the decomposition memo | [Decomposition memo](docs/decomposition-memo.md) | [write-the-decomposition-memo.md](docs/03-data-and-feasibility-assessment/write-the-decomposition-memo.md) | Draft, sponsor approval of the spike pending |
+| 01 | Write the engagement charter | [Engagement charter](docs/engagement-charter.md) | [write-the-engagement-charter.md](docs/01-the-forward-deployed-engineer-role/write-the-engagement-charter.md) | Draft v0.7, sponsor approval pending |
+| 01 | Map role boundaries | [Role boundaries](docs/role-boundaries.md) | [map-role-boundaries.md](docs/01-the-forward-deployed-engineer-role/map-role-boundaries.md) | Draft v0.7, approvals pending |
+| 02 | Build the discovery canvas | [Discovery canvas](docs/discovery-canvas.md) | [build-the-discovery-canvas.md](docs/02-discovery-for-ai-engagements/build-the-discovery-canvas.md) | Draft v0.3, sponsor approval pending |
+| 02 | Resolve discovery unknowns | [Discovery question log](docs/discovery-question-log.md) | [resolve-discovery-unknowns.md](docs/02-discovery-for-ai-engagements/resolve-discovery-unknowns.md) | Draft v0.4, owners' answers pending |
+| 03 | Build the data inventory | [Data inventory](docs/data-inventory.md) | [build-the-data-inventory.md](docs/03-data-and-feasibility-assessment/build-the-data-inventory.md) | Draft v0.2, nothing profiled; owners' answers pending |
+| 03 | Write the decomposition memo | [Decomposition memo](docs/decomposition-memo.md) | [write-the-decomposition-memo.md](docs/03-data-and-feasibility-assessment/write-the-decomposition-memo.md) | Draft v0.3, sponsor approval of the spike pending |
 
-Reference documents, updated each module: [Business context](docs/business-context.md), [glossary](docs/glossary.md), [evidence labels](docs/evidence-labels.md); [evidence template](docs/evidence-template.md).
+Reference documents, updated each module: [Business context](docs/business-context.md) (v0.6), [glossary](docs/glossary.md), [evidence labels](docs/evidence-labels.md); [evidence template](docs/evidence-template.md).
 
 ## Repository conventions
 
 - **Evidence for each exercise**: `docs/NN-module-name/exercise-name.md`, started from [docs/evidence-template.md](docs/evidence-template.md) (Goal, Steps taken, Commands, Results, Observations).
 - **Commits**: one or more per exercise; messages start with the module folder name, e.g. `01-the-forward-deployed-engineer-role: ...`.
 - **Module snapshots**: git tag `module-NN` on the last commit of each module.
+- **Versions**: each document and the business context carry a version line and a change log at the end, one row per commit that changed the file, with the date, the module (not in the business context, which carries no module citations), what changed and what it was based on. Versions stay below 1.0 while nothing is approved. `git log --follow -p docs/<file>.md` shows the exact edits.
 
 ## Running the project
 

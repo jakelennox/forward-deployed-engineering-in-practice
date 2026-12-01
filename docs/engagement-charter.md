@@ -1,5 +1,6 @@
 # Ask Halyard engagement charter
 
+- **Version**: 0.7 draft, 2026-12-01; each change is listed in the [change log](#change-log). (*Decision* | *Source*: No source)
 - **Context**: Halyard Freight is a fictional freight forwarder with about 600 staff and offices in Rotterdam, Felixstowe and Singapore. Its guidance is spread across a shared drive, the customer records system (CRM) and old support tickets, and the sponsor has asked for Ask Halyard, an assistant that answers staff questions. (*Supplied fact* | *Source*: Module 01, HF-BRIEF-01)
 - **How to read this charter**: Each line ends with an evidence label and its source ([evidence-labels.md](evidence-labels.md)); terms are in the [glossary](glossary.md), and open questions are tracked by row number in the [question log](discovery-question-log.md). (*Decision* | *Source*: Module 01, Module 02)
 - **Sponsor**: The person at Halyard who requested Ask Halyard and approves its scope. (*Supplied fact* | *Source*: Module 01, Module 02)
@@ -42,3 +43,17 @@
 - **Open assumption**: Every current policy has a named owner who can say which version is approved; a policy without one stays out of the pilot. (*Assumption* | *Owner*: Operations lead | *Source*: Module 01)
   - Confirmed for 1 document only: the operations lead can name the current handling SOP for the first pilot. (*Interview claim* | *Source*: HF-INT-01 Q3 | *Speaker*: Tom)
   - Not confirmed for any other policy; filenames and modification dates prove nothing, because teams sometimes copy old files into new folders (question log row 2). (*Interview claim* | *Source*: HF-INT-01 Q3 | *Speaker*: Tom)
+
+## Change log
+
+- **How to read it**: Rebuilt from the git history: one row per commit that changed this file, oldest first. Versions stay below 1.0 while nothing is approved, and no version below is approved. (*Decision* | *Source*: No source)
+
+| Version | Date | Module | Change | Based on | Approval |
+|---|---|---|---|---|---|
+| 0.1 | 2026-11-24 | 01 | First draft: labelled charter lines, stakeholder tensions and the sponsor boundary challenge | Module 01; HF-BRIEF-01 | Pending |
+| 0.2 | 2026-11-24 | 01 | Added the "If delivery capacity halves" section | Module 01 capacity exercise | Pending |
+| 0.3 | 2026-11-26 | 01 | Rewritten to the current module 01 starter: nine labelled lines and a measurable outcome with no invented number; later-module content removed | Module 01 | Pending |
+| 0.4 | 2026-11-26 | 01 | Line titles formatted in bold | Repo writing rules | Pending |
+| 0.5 | 2026-11-30 | 02 | Revised from discovery: decision rights (a named owner confirms the current version; the legal lead sets the access and data-transfer boundary); outcome measured on matched tasks; evidence gate adds the legal boundary review; open assumption narrowed to the handling SOP; not-in-scope, escalation and first-user additions | HF-BRIEF-01; HF-INT-01 Q1, Q3, Q4, Q5, Q7, Q8, Q9, Q11 | Pending |
+| 0.6 | 2026-11-30 | 02 | Customer security assumed to be the legal lead, with an independent check asked for | HF-INT-01 Q4; question log row 5 | Pending |
+| 0.7 | 2026-12-01 | 03 | Gendered pronouns replaced with role names | Repo writing rule: no gendered pronouns unless the course states them | Pending |

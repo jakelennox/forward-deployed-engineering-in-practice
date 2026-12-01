@@ -1,5 +1,7 @@
 # Ask Halyard discovery canvas
 
+- [*Decision* | *Source*: No source] **Version**: 0.3 draft, 2026-12-01; each change is listed in the [change log](#change-log).
+
 - [*Decision* | *Source*: Module 02] This canvas gathers, on one page, what discovery found about Halyard's problem and how each point is known. Every line starts with an evidence label and its source ([evidence-labels.md](evidence-labels.md)); "Conflict" lines show where two sources disagree and are kept visible on purpose. Terms are in the [glossary](glossary.md), and open questions are tracked by row number in the [question log](discovery-question-log.md).
 
 ## Users and jobs
@@ -78,3 +80,13 @@
 - [*Requires customer validation* | *Owner*: Legal lead (row 8), sponsor (row 9) | *Source*: HF-INT-01 Q5, Q10] Retention and operational ownership: what may be stored and who runs the service decide the logging design and whether handover can be planned (question log rows 8, 9).
 - [*Requires customer validation* | *Owner*: Operations lead (rows 10, 11) | *Source*: HF-INT-01 Q1, Q8, Q11] Baseline and acceptance: the matched tasks and the pass thresholds decide whether any saving can be claimed and whether the pilot goes ahead (question log rows 10, 11).
 - [*Requires customer validation* | *Owner*: Sponsor (rows 12, 14), legal lead and operations lead (row 13) | *Source*: HF-BRIEF-01, Module 02] Scope: the sponsor's authority, the denial wording and any future shipment changes decide release timing, the reply wording and whether a write capability is ever assessed (question log rows 12 to 14).
+
+## Change log
+
+- [*Decision* | *Source*: No source] Rebuilt from the git history: one row per commit that changed this file, oldest first. Versions stay below 1.0 while nothing is approved, and no version below is approved.
+
+| Version | Date | Module | Change | Based on | Approval |
+|---|---|---|---|---|---|
+| 0.1 | 2026-11-30 | 02 | First version: eight labelled and sourced sections, scope recommendation paragraphs, first slice and exclusions | HF-BRIEF-01; HF-INT-01; Module 02 | Pending |
+| 0.2 | 2026-11-30 | 02 | Re-analysis: success hypothesis relabelled; owners named per question log row; multi-point lines split into sub-bullets; scope paragraphs in plain sentences; legal lead assumed to be customer security | HF-INT-01 Q4; question log rows 1 to 14 | Pending |
+| 0.3 | 2026-12-01 | 03 | Gendered pronouns replaced with role names; first slice unchanged by the decomposition memo | Repo writing rule; decomposition memo | Pending |

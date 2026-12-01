@@ -1,5 +1,7 @@
 # Ask Halyard discovery question log
 
+- [*Decision* | *Source*: No source] **Version**: 0.4 draft, 2026-12-01; each change is listed in the [change log](#change-log).
+
 - [*Decision* | *Source*: Module 02] This log lists what discovery has not yet established about Halyard. Each row says who at Halyard can answer it, what evidence would settle it, when the embedded engineer proposes to have it, which decision changes when the answer arrives, and what happens if it is never answered. The [discovery canvas](discovery-canvas.md) summarises rows 1 to 14 under "Questions to validate"; rows 15 to 18 came from the [data inventory](data-inventory.md), which cites each of them; terms are in the [glossary](glossary.md).
 - [*Decision* | *Source*: Module 02] Every date is the embedded engineer's proposal, counted in weeks from the start of discovery; none has been agreed with Halyard. An owner marked "(to confirm)" is a role the sources do not name, so the role itself is part of the question.
 
@@ -33,3 +35,14 @@
 1. [*Decision* | *Source*: Module 02] **The value of the request**: A coordinator who finds the right handling policy often has to act on a shipment next, so removing that second step could be worth more than speeding up the first. The request deserves a proper assessment, not a quick yes or no.
 2. [*Decision* | *Source*: HF-INT-01 Q9, HF-BRIEF-01] **The read-only boundary and why it exists**: The pilot stays read-only. The ops lead was explicit: "No. Read-only initially. Escalation to a person is part of the workflow, not a failure to hide.", and the brief puts changing shipments out of scope for the first concept. A wrong answer can be checked against its citation before anyone acts on it, but a wrong shipment change has already happened; a write needs its own authorisation rules, audit trail, rollback and approvals, none of which exist yet.
 3. [*Decision* | *Source*: Module 02, HF-INT-01 Q9] **A separate discovery item**: Shipment changes are opened as their own question, row 14 above, and assessed on their own rather than added to the pilot. Until that work reports, when an answer implies an action, the assistant says so and the person makes the change in the existing system. If the assessment shows value and a safe design, it returns to the sponsor as its own scope proposal, with its own evaluation and security approval.
+
+## Change log
+
+- [*Decision* | *Source*: No source] Rebuilt from the git history: one row per commit that changed this file, oldest first. Versions stay below 1.0 while nothing is approved, and no version below is approved.
+
+| Version | Date | Module | Change | Based on | Approval |
+|---|---|---|---|---|---|
+| 0.1 | 2026-11-30 | 02 | First version: rows 1 to 14 and the scope request response | HF-BRIEF-01; HF-INT-01; Module 02 | Pending |
+| 0.2 | 2026-11-30 | 02 | Row 5 asks whether the legal lead is customer security and who checks that boundary independently; row 10 dates prefixed "Proposed:" | HF-INT-01 Q4 | Pending |
+| 0.3 | 2026-12-01 | 03 | Rows 15 to 18 added for the data inventory's unknowns: CRM ownership, the ticket export, folder volumes and formats, the lakehouse's purpose | Module 03; data inventory | Pending |
+| 0.4 | 2026-12-01 | 03 | Introduction says the canvas summarises rows 1 to 14; row 17 also asks whether any file is more restricted than its folder; gendered pronouns replaced | Pre-tag review; data inventory row 4 | Pending |

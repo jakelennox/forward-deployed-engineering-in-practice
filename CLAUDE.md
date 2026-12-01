@@ -69,6 +69,14 @@ Course portfolio: the learner acts as the embedded engineer for **Halyard Freigh
 - Push only w/ the engineer's explicit permission each time.
 - Secrets scan before every commit (`~/Dev/CLAUDE.md` rule): `gitleaks git --redact -v .` & `gitleaks dir --redact .`; the local `.git/hooks/pre-commit` hook also runs `gitleaks git --pre-commit --staged --redact`. No CI step (docs-only repo, no CI).
 
+## Artefact versioning (repo convention, not a course requirement)
+- Covered files: the 6 artefacts (charter, role boundaries, canvas, question log, data inventory, decomposition memo) & `docs/business-context.md`. Not evidence files, the glossary, evidence labels or `docs/sources/`.
+- Each carries a version line under the H1 (`**Version**: 0.N draft, YYYY-MM-DD; each change is listed in the [change log](#change-log).`, labelled in the file's own label form) & a `## Change log` section at the end: 1 labelled lead line, then a table with Version, Date, Module, Change, Based on (HF-BRIEF-01/HF-INT-01 exchanges, question log rows, course module or the rule applied) & Approval (always `Pending` until a real sign-off). The business context has no labels & no Module column (no module citations).
+- 1 row per commit that changes the file's content; bump by 0.1 per row; the version line equals the latest row; stay below 1.0 while nothing is approved. Adding or editing the change log itself is not a new version.
+- History before 2026-12-01 was rebuilt from `git log --follow`; check new rows against it before each tag.
+- README review index status shows each artefact's current version (& the business context's next to its link); update it in the same commit as the bump.
+- Earlier-module artefacts revised in a later module: bump the version, add a row citing the source, record it in that module's evidence file; the earlier `module-NN` tag keeps the original.
+
 ## Secrets & data (public repo)
 - Never commit secrets, tokens, `.env` files w/ real values, account identifiers, or client code/data. Use placeholders & `.env.example`.
 - All company, people & data are fictional. A fictitious title is fine; an invented approval is not.

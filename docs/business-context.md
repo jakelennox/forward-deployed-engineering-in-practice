@@ -1,5 +1,7 @@
 # Halyard Freight business context
 
+**Version**: 0.6 draft, 2026-12-01; each change is listed in the [change log](#change-log).
+
 Supplied facts about the fictional client, collected from the course text saved locally in `docs/sources/` (gitignored). Lines taken from the client brief or the interview cite its document ID (HF-BRIEF-01, HF-INT-01). Only course-supplied context goes here; the engineer's own assumptions stay in the artefacts that make them. Duplicate or contradictory context is listed under [Open conflicts](#open-conflicts) for the engineer to resolve, not silently merged.
 
 ## Company
@@ -70,3 +72,16 @@ Supplied facts about the fictional client, collected from the course text saved 
 
 - **Who sets the access rules**: the course's decision rights say customer security approves source access; the legal lead says they set the access and data-transfer boundary. Both are kept. The artefacts assume the legal lead, Lena Vogel, is customer security until the sponsor confirms (question log row 5). (HF-INT-01 Q4)
 - **No named security role**: the course names "customer security" as a decision-maker, but no course source names a security person, team or title, and the course's list of people names none.
+
+## Change log
+
+Rebuilt from the git history: one row per commit that changed this file, oldest first. Versions stay below 1.0 while nothing is approved, and no version below is approved.
+
+| Version | Date | Change | Based on | Approval |
+|---|---|---|---|---|
+| 0.1 | 2026-11-26 | First version: company, problem, request, goal, users, scope, intended design and decision rights | Course text | Pending |
+| 0.2 | 2026-11-26 | Item titles formatted in bold | Repo writing rules | Pending |
+| 0.3 | 2026-11-30 | Brief and interview facts added: people and groups, systems and sources, open conflicts | HF-BRIEF-01; HF-INT-01 | Pending |
+| 0.4 | 2026-11-30 | Course-module citations and references to later course material removed | Repo rule for reference documents | Pending |
+| 0.5 | 2026-12-01 | Data estate added: client counts, lab access rules, CRM behaviour, injection sample, where data lives, source authority and file size limits | Course text | Pending |
+| 0.6 | 2026-12-01 | Open conflicts reworded without module citations; gendered pronouns replaced | Pre-tag review | Pending |

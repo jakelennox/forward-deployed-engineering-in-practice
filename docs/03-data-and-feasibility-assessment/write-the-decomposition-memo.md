@@ -19,6 +19,7 @@ Recommend a bounded experiment rather than the sponsor's full north-star product
 13. Applied the review to the memo: the clean-up option now shares only the SOP-approval blocker (WP1) rather than "none of the blockers"; the work-package table separates who does the work from who approves it, under an `Approval pending` line; the register says a risk whose trigger fires falls to the stop rules; the Friday items carry their own labels (`Storyboard` for the synthetic answer flow, `Planned / not verified` for the permission checks); the sponsor message is in the third person; the page-text unknown names its owner and question log row 17.
 14. Applied the review to the inventory and question log: four values that quote the interview are relabelled `Interview claim` with their speakers; row 17 now also asks whether any file is more restricted than its folder, and inventory row 4 points to it; the question log introduction says the canvas summarises rows 1 to 14 and the inventory cites rows 15 to 18; the inventory evidence shows the `awk` command above its output.
 15. Replaced gendered pronouns with role names or "they" in every committed file, because the course never states anyone's pronouns, and recorded the rule in CLAUDE.md; reworded the business context's open conflicts without module citations; marked `Storyboard` as first used in module 03 in [evidence-labels.md](../evidence-labels.md).
+16. Added a version line and a change log to the six artefacts and the business context, so a reviewer can see when each file changed, how many times, and what each change was based on. The rows were rebuilt from `git log --follow` for every commit since module 01 and written by [add-change-logs.py](add-change-logs.py); the README review index now shows each version, and the convention is recorded in CLAUDE.md.
 
 ## Commands
 First commit (the memo):
@@ -77,6 +78,31 @@ gitleaks git --redact -v . 2>&1 | tail -3
 gitleaks dir --redact . 2>&1 | tail -3
 git add -u
 git commit -q -m "03-data-and-feasibility-assessment: apply pre-tag review of labels, owners, pronouns and evidence" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+~~~
+
+Fourth commit (version lines and change logs):
+
+~~~bash
+for f in docs/engagement-charter.md docs/role-boundaries.md docs/discovery-canvas.md docs/discovery-question-log.md docs/data-inventory.md docs/decomposition-memo.md docs/business-context.md docs/glossary.md docs/evidence-labels.md; do echo "== $f ($(git log --follow --oneline 999965c -- $f | wc -l | tr -d ' ') commits)"; git log --follow --format='%ad %h %s' --date=short 999965c -- $f | sed 's/: .*//' ; done
+for c in 39989a0 5251300 d8e1b4e 16322cc 7c713c3 9698ee9 297d7df b6c32e7 9419116; do echo "##### $c"; git show -s --format='%ad %s%n%b' --date=short $c | grep -v Co-Authored; git show --stat --format= $c | grep -E "charter|role-bound|canvas|question-log|business-context" ; done
+git show 297d7df:docs/02-discovery-for-ai-engagements/build-the-discovery-canvas.md | sed -n '38,48p' | cut -c1-260
+git show 9419116 -- docs/engagement-charter.md docs/role-boundaries.md | grep '^[-+]' | grep -v '^+++\|^---' | cut -c1-200
+git show 9698ee9 -- docs/engagement-charter.md docs/role-boundaries.md docs/business-context.md | grep '^[-+]' | grep -v '^+++\|^---' | cut -c1-140 | head -40
+sed -i '' '/^RULE = /d' add_change_logs.py
+python3 -I docs/03-data-and-feasibility-assessment/add-change-logs.py .
+perl -pi -e 's/\| Draft, sponsor approval pending \|$/| Draft v0.7, sponsor approval pending |/ if /Engagement charter/; s/\| Draft, approvals pending \|$/| Draft v0.7, approvals pending |/ if /Role boundaries/; s/\| Draft, sponsor approval pending \|$/| Draft v0.3, sponsor approval pending |/ if /Discovery canvas/; s/\| Draft, owners\x27 answers pending \|$/| Draft v0.4, owners\x27 answers pending |/ if /Discovery question log/; s/\| Draft, nothing profiled/| Draft v0.2, nothing profiled/ if /Data inventory/; s/\| Draft, sponsor approval of the spike pending \|$/| Draft v0.3, sponsor approval of the spike pending |/ if /Decomposition memo/; s/^Reference documents, updated each module: \[Business context\]\(docs\/business-context.md\)/Reference documents, updated each module: [Business context](docs\/business-context.md) (v0.6)/' README.md
+perl -pi -e 's/^- \*\*Module snapshots\*\*: git tag `module-NN` on the last commit of each module\.$/- **Module snapshots**: git tag `module-NN` on the last commit of each module.\n- **Versions**: each document and the business context carry a version line and a change log at the end, one row per commit that changed the file, with the date, module, what changed and what it was based on. Versions stay below 1.0 while nothing is approved. `git log --follow -p docs\/<file>.md` shows the exact edits./' README.md
+git diff README.md | grep '^[-+]' | cut -c1-170
+grep -o 'Draft v[0-9.]*[^|]*|$' README.md
+for f in engagement-charter role-boundaries discovery-canvas discovery-question-log data-inventory decomposition-memo business-context; do printf '%s: %s commits, %s rows, %s\n' $f "$(git log --follow --oneline 1cf5c8d -- docs/$f.md | wc -l | tr -d ' ')" "$(awk '/^## Change log/{f=1} f && /^\| 0\.[0-9]/{n++} END{print n}' docs/$f.md)" "$(grep -o -m1 '\*\*Version\*\*: [0-9.]* draft' docs/$f.md)"; done
+perl -CSD -ne 'print "$ARGV:$.: em dash\n" if /\x{2014}/; close ARGV if eof' $(git diff --name-only)
+cp add_change_logs.py docs/03-data-and-feasibility-assessment/add-change-logs.py
+perl -pi -e 's/ \(Decision 87a\)\./ (repo artefact versioning convention)./' docs/03-data-and-feasibility-assessment/add-change-logs.py
+gitleaks git --redact -v . 2>&1 | tail -3
+gitleaks dir --redact . 2>&1 | tail -3
+git add -u
+git add docs/03-data-and-feasibility-assessment/add-change-logs.py
+git commit -q -m "03-data-and-feasibility-assessment: add version lines and change logs rebuilt from git history" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ~~~
 
 ## Results
@@ -158,6 +184,43 @@ INF scanned ~243653 bytes (243.65 KB) in 15.1ms
 INF no leaks found
 ~~~
 
+Version lines and change logs (fourth commit): each file's change-log rows equal its number of commits in the git history, and its version line equals the latest row:
+
+~~~text
+$ python3 -I docs/03-data-and-feasibility-assessment/add-change-logs.py .
+engagement-charter: v0.7, 7 rows
+role-boundaries: v0.7, 7 rows
+discovery-canvas: v0.3, 3 rows
+discovery-question-log: v0.4, 4 rows
+data-inventory: v0.2, 2 rows
+decomposition-memo: v0.3, 3 rows
+business-context: v0.6, 6 rows
+$ grep -o 'Draft v[0-9.]*[^|]*|$' README.md
+Draft v0.7, sponsor approval pending |
+Draft v0.7, approvals pending |
+Draft v0.3, sponsor approval pending |
+Draft v0.4, owners' answers pending |
+Draft v0.2, nothing profiled; owners' answers pending |
+Draft v0.3, sponsor approval of the spike pending |
+$ for f in engagement-charter role-boundaries discovery-canvas discovery-question-log data-inventory decomposition-memo business-context; do printf '%s: %s commits, %s rows, %s\n' $f "$(git log --follow --oneline 1cf5c8d -- docs/$f.md | wc -l | tr -d ' ')" "$(awk '/^## Change log/{f=1} f && /^\| 0\.[0-9]/{n++} END{print n}' docs/$f.md)" "$(grep -o -m1 '\*\*Version\*\*: [0-9.]* draft' docs/$f.md)"; done
+engagement-charter: 7 commits, 7 rows, **Version**: 0.7 draft
+role-boundaries: 7 commits, 7 rows, **Version**: 0.7 draft
+discovery-canvas: 3 commits, 3 rows, **Version**: 0.3 draft
+discovery-question-log: 4 commits, 4 rows, **Version**: 0.4 draft
+data-inventory: 2 commits, 2 rows, **Version**: 0.2 draft
+decomposition-memo: 3 commits, 3 rows, **Version**: 0.3 draft
+business-context: 6 commits, 6 rows, **Version**: 0.6 draft
+$ perl -CSD -ne 'print "$ARGV:$.: em dash\n" if /\x{2014}/; close ARGV if eof' $(git diff --name-only) docs/03-data-and-feasibility-assessment/add-change-logs.py
+$ gitleaks git --redact -v . 2>&1 | tail -3 | sed 's/\x1b\[[0-9;]*m//g'
+11:04AM INF 40 commits scanned.
+11:04AM INF scanned ~699721 bytes (699.72 KB) in 172ms
+11:04AM INF no leaks found
+$ gitleaks dir --redact . 2>&1 | tail -3 | sed 's/\x1b\[[0-9;]*m//g'
+
+11:04AM INF scanned ~276837 bytes (276.84 KB) in 16.3ms
+11:04AM INF no leaks found
+~~~
+
 Option scores (1 weak, 3 strong; evidence, safety, integration effort, operational load, measurable value):
 
 - **Permission-aware retrieval**: 2, 2, 2, 2, 3 (the course's row, kept).
@@ -177,4 +240,5 @@ Friday demo decision: a feasibility readout showing a labelled storyboard on a s
 - *Label placement in tables*: a table row is not a separate line of prose, so each table here is introduced by one labelled line that covers all its rows, as the question log does. The data inventory is different: each field value is its own claim, so each carries its own label.
 - *Commands as run*: the commands are copied from the terminal, apart from a `git -C` prefix holding a local folder path, which is removed so they read as run from the repository root. The first commit's secrets scan ran without `-v`, so it printed only the summary line. The third commit's commands also had a local folder path in front of each file, removed in the same way; one check was first run chained after a change of directory, shown here as the commands it ran. The scan summaries for the first two commits were not kept, so Results shows scan output from the third commit onwards; gitleaks timestamps and colour codes are trimmed to the message.
 - *Earlier modules changed in module 03*: the pronoun change touches the module 01 charter and role boundaries, the module 02 canvas and question log, and both module 02 evidence files, and the business context's open conflicts lost their module citations. Module 03 does not override any earlier rule here; the changes apply the repo's own writing rules, and the `module-01` and `module-02` tags keep the originals.
+- *Versioning is a repo convention*: no module asks for version numbers or change logs; they were added so a reviewer can check when a document changed and what the change rested on without reading the git history. Every row's approval reads "Pending" because nothing has been signed off. The python run above is shown with the script at its committed path; it was first run from a scratch folder with the repository path as its argument. The history commands were run before this file's third commit, so they count commits up to `999965c`, and the final check counts up to the third commit, `1cf5c8d`.
 - *Friday labels*: the module asks for every line to carry a module 01 label, and module 01 defines `Storyboard` as "a mock-up of a screen or response", which is what the synthetic answer flow is. `Tabletop` was not used, because it needs simulated numbers and the Friday walk-through has none.

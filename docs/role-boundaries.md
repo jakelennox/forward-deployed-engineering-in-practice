@@ -1,5 +1,6 @@
 # Ask Halyard role boundaries
 
+- **Version**: 0.7 draft, 2026-12-01; each change is listed in the [change log](#change-log). (*Decision* | *Source*: No source)
 - **What this file is**: Who does the work (responsible) and who approves it (accountable) for the 5 activities in the [engagement charter](engagement-charter.md). Labels and sources are explained in [evidence-labels.md](evidence-labels.md). (*Supplied fact* | *Source*: Module 01)
 - **Job titles**: The titles in brackets in the table show who holds each role; a made-up title is allowed, a made-up approval is not. (*Supplied fact* | *Source*: Module 01)
   - The operations lead is Tom Reyes, the ops lead named in the course's list of Halyard people. (*Supplied fact* | *Source*: Module 02)
@@ -56,3 +57,17 @@ What stays, unchanged: (*Approval pending* | *Approver*: Sponsor | *Source*: Mod
 - **The escalation line**: An access-control failure pauses the release. (*Approval pending* | *Approver*: Customer security | *Source*: Module 01)
 
 The reduced scope goes to the sponsor for sign-off; nothing is cut silently. If the narrower scope still cannot meet the date, the date moves, not the permission tests. (*Approval pending* | *Approver*: Sponsor | *Source*: Module 01)
+
+## Change log
+
+- **How to read it**: Rebuilt from the git history: one row per commit that changed this file, oldest first. Versions stay below 1.0 while nothing is approved, and no version below is approved. (*Decision* | *Source*: No source)
+
+| Version | Date | Module | Change | Based on | Approval |
+|---|---|---|---|---|---|
+| 0.1 | 2026-11-24 | 01 | First draft: responsibility matrix for five activities, duties kept by customer security and operations, approvals register (all pending) and the capacity-halving decision | Module 01 | Pending |
+| 0.2 | 2026-11-24 | 01 | Capacity reduction list expanded with the outcome link, cost, risk and ordering reason for each item | Module 01 capacity exercise | Pending |
+| 0.3 | 2026-11-26 | 01 | Reworked to the current module 01 text: responsible and accountable table, retained duties, tensions and capacity reduction, every line labelled | Module 01 | Pending |
+| 0.4 | 2026-11-26 | 01 | Line titles formatted in bold | Repo writing rules | Pending |
+| 0.5 | 2026-11-30 | 02 | Brought to the module 02 label rules: duties split into labelled sub-lines; the legal lead sets the access boundary; post-handover owner not agreed; job titles in sentence case | HF-INT-01 Q4, Q10; question log row 9 | Pending |
+| 0.6 | 2026-11-30 | 02 | Customer security assumed to be the legal lead; the operations lead named as Tom Reyes; independent check asked for | HF-INT-01 Q4; Module 02 list of people; question log row 5 | Pending |
+| 0.7 | 2026-12-01 | 03 | Gendered pronouns replaced with role names | Repo writing rule: no gendered pronouns unless the course states them | Pending |

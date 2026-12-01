@@ -1,5 +1,7 @@
 # Ask Halyard decomposition memo
 
+- [*Decision* | *Source*: No source] **Version**: 0.3 draft, 2026-12-01; each change is listed in the [change log](#change-log).
+
 - [*Decision* | *Source*: Module 03] This memo breaks the sponsor's large request (an assistant, an HTTP API, an MCP server and a later ticket summariser) into small pieces of work that can each be approved, and asks for one approval now. Detail on every data source is in the [data inventory](data-inventory.md); open questions are tracked by row number in the [question log](discovery-question-log.md); terms are in the [glossary](glossary.md).
 - [*Approval pending* | *Approver*: Sponsor | *Source*: HF-BRIEF-01] Nothing in this memo is approved. Approving the spike approves no pilot, production date, budget or service-level objective.
 
@@ -126,3 +128,13 @@ flowchart LR
   - A manually transcribed copy of the SOP presented as the approved text: without the ops lead nobody can confirm the transcription matches, so showing it as approved would invent an approval.
   - Any statement that the ops lead approved anything this week.
 - [*Decision* | *Source*: HF-BRIEF-01, HF-INT-01 Q6] **Message to the sponsor (draft)**: "Friday will show the answer flow on a labelled synthetic SOP and the permission tests planned on lab data. The approved SOP's page text does not extract reliably and the ops lead is away, so no answer from it will be shown. Please approve the spike, including a fix for that SOP, with the ops lead's sign-off as its first step."
+
+## Change log
+
+- [*Decision* | *Source*: No source] Rebuilt from the git history: one row per commit that changed this file, oldest first. Versions stay below 1.0 while nothing is approved, and no version below is approved.
+
+| Version | Date | Module | Change | Based on | Approval |
+|---|---|---|---|---|---|
+| 0.1 | 2026-12-01 | 03 | First version: eight headings, option scores, dependency graph, work packages, stop and continue rules, estimate and Friday demo decision | Module 03; data inventory; HF-INT-01 | Pending |
+| 0.2 | 2026-12-01 | 03 | First page shortened: the blocker and risk register moved under Dependencies and owners | Module 03: keep the first page short | Pending |
+| 0.3 | 2026-12-01 | 03 | Clean-up shares only the SOP-approval blocker; work packages show who does the work and who approves; Friday items labelled Storyboard and Planned / not verified; fired risks point to the stop rules; page-text unknown linked to row 17; third person throughout | Pre-tag review; Module 01 labels; Module 03 exercise 2 step 4 | Pending |
