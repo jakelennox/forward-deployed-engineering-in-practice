@@ -1,6 +1,6 @@
 # Halyard Freight business context
 
-**Version**: 0.7 draft, 2026-12-01; each change is listed in the [change log](#change-log).
+**Version**: 0.8 draft, 2026-12-01; each change is listed in the [change log](#change-log).
 
 Supplied facts about the fictional client, collected from the course text saved locally in `docs/sources/` (gitignored). Lines taken from the client brief or the interview cite its document ID (HF-BRIEF-01, HF-INT-01). Only course-supplied context goes here; the engineer's own assumptions stay in the artefacts that make them. Duplicate or contradictory context is listed under [Open conflicts](#open-conflicts) for the engineer to resolve, not silently merged.
 
@@ -26,9 +26,7 @@ Supplied facts about the fictional client, collected from the course text saved 
 - **With its source**: every answer shows the document and page it came from.
 - **Only what they may see**: sales staff never see legal documents, not even a title.
 - **Honest when it cannot answer**: it says "I cannot answer from your sources" instead of guessing.
-
-## Worst failures
-- Halyard's worst failures are showing someone a document they may not see, confidently quoting an obsolete policy, and reporting a search outage as "no relevant document".
+- **Worst failures**: showing someone a document they may not see, confidently quoting an obsolete policy, and reporting a search outage as "no relevant document".
 
 ## Users
 - Sales and operations staff.
@@ -92,3 +90,4 @@ Rebuilt from the git history: one row per commit that changed this file, oldest 
 | 0.5 | 2026-12-01 | Data estate added: client counts, lab access rules, CRM behaviour, injection sample, where data lives, source authority and file size limits | Course text | Pending |
 | 0.6 | 2026-12-01 | Open conflicts reworded without module citations; gendered pronouns replaced | Pre-tag review | Pending |
 | 0.7 | 2026-12-01 | Worst failures, lab test identities, named lab files and records, and the assistant's tools added | Course text | Pending |
+| 0.8 | 2026-12-01 | Worst failures moved into Goal as one line, next to the properties they break | Pull request review | Pending |

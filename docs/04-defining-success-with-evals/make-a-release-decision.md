@@ -49,6 +49,17 @@ git commit -q -m "04-defining-success-with-evals: add pilot acceptance and data 
 git push origin 04-defining-success-with-evals
 ~~~
 
+Second pull request review fix (worst failures moved into the business context's Goal section; CLAUDE.md release rules folded into existing sections). Both files were edited with short Python scripts that replace the lines shown in the diff:
+
+~~~bash
+git diff --stat
+gitleaks git --redact -v . 2>&1 | tail -3 | sed 's/\x1b\[[0-9;]*m//g'
+gitleaks dir --redact . 2>&1 | tail -3 | sed 's/\x1b\[[0-9;]*m//g'
+git add -u
+git commit -q -m "04-defining-success-with-evals: move worst failures into business context goal; fold release rules into CLAUDE.md sections" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+git push origin 04-defining-success-with-evals
+~~~
+
 Pre-tag checks, final commit, push, pull request and end of module:
 
 ~~~bash

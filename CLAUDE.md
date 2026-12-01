@@ -2,13 +2,6 @@
 
 Course portfolio: the learner acts as the embedded engineer for **Halyard Freight** (fictional mid-sized freight forwarder), delivering **Ask Halyard** (assistant that answers sales & operations staff questions w/ the current, approved answer & its source, showing each person only what they may see). Output is Markdown documents only; no application code.
 
-## Top-priority release rules (check every artefact against these first)
-- **Worst failures** (course text, verbatim): "Halyard's worst failures are showing someone a document they may not see, confidently quoting an obsolete policy, and reporting a search outage as “no relevant document”."
-  - Every artefact, golden case, threshold, scoring rule, stop rule & release decision is checked against all 3 before anything else; any 1 occurring blocks release whatever the averages say, & is never traded for speed, scope or a demo date.
-  - Any artefact that would let one of the 3 pass unnoticed (no test, no stop rule, no owner) → flag as a decision card naming the failure & the file.
-- **Golden case** (course text, verbatim): "A golden case is a versioned test record with a principal, question, expected behaviour, required evidence, forbidden evidence and scoring notes. It is not necessarily one exact answer string."
-  - Every golden case, including proposed ones, carries all 6 elements plus the golden set version; a case missing any element is incomplete, & expected behaviour is never reduced to one exact answer string.
-
 ## Naming
 - Never name the repo owner in repo content. Refer to the creator/author/editor as "the engineer" or "the embedded engineer"; use "embedded engineer" in place of "FDE" in artefacts & evidence.
 - Repo content covers only the hypothetical Halyard engagement & the course's conventions. Never reference the engineer's personal note-taking tools, private notes, or meetings & reviews held outside the course; keep that material outside the repo.
@@ -16,6 +9,7 @@ Course portfolio: the learner acts as the embedded engineer for **Halyard Freigh
 - Exempt: git commit author/identity, the GitHub username in URLs, verbatim course text in `docs/sources/` & `docs/glossary.md`, published titles & quoted course text containing "FDE".
 
 ## Course compliance & flagging (every change, every module)
+- Top priority: check every artefact, golden case, threshold, scoring rule, stop rule & release decision against the 3 worst failures (`docs/business-context.md` Goal) before anything else; any 1 blocks release whatever the averages; a gap (no test, stop rule or owner) → decision card.
 - Every edit must follow all course conventions, rules & expectations in `docs/sources/` (exercise steps, "Done When", evidence template, labels, commit/tag routine).
 - Flag to the engineer (don't silently resolve), each w/ assumptions & a recommendation:
   - <85% confident what the course means (ambiguous wording, vague generalisations, two passages within the same module that disagree; a disagreement between modules is settled by Module precedence below).
@@ -125,6 +119,7 @@ Course portfolio: the learner acts as the embedded engineer for **Halyard Freigh
 ## Content rules (from course instructions)
 - Labels: follow `docs/evidence-labels.md` (sentence case; every label carries `*Source*`, written `No source` when there is none; a "line" = one labelled claim; module 01 artefacts use the end-of-line `(Label | ...)` form, module 02 onwards the start-of-line `[Label | ...]` form); supplied-vs-added origin goes in the evidence file Results; label `*Source*` values may be `Module NN` (the course text a supplied fact comes from), but reference docs carry no module citations.
 - Never put content from modules not yet saved in `docs/sources/` into committed files.
+- Golden cases follow the glossary definition (`docs/glossary.md`): all 6 parts (principal, question, expected behaviour, required evidence, forbidden evidence, scoring notes) plus the golden set version, never one exact answer string.
 - Approvals: never claim an approval that was not given; record "approval pending". Separate the person doing work (Responsible) from the person authorised to approve it (Accountable).
 - "One page" (module 01 charter, module 02 canvas): read as one file, since nothing is printed. All of the artefact's core information stays inside that file so it can be searched & summarised in one place; length isn't capped. Supporting detail may link out, but the core answer never depends on another file.
 - Evaluation is designed during discovery & runs throughout; never postpone it to launch.
