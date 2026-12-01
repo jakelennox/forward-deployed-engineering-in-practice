@@ -18,6 +18,7 @@ Define what "working" means for Ask Halyard before anything is built. That means
 
    Each revision has a change-log row and still awaits sign-off.
 9. Added the evaluation plan to the [README](../../README.md) review index, updated the versions shown there, checked the plan against this exercise's Done When items and ran the gitleaks secrets scan before each commit.
+10. After the pull request review, also showed G21 to G23 as rows in the golden-case table format (all ten columns) under "Proposed cases", because the course asks for G21 "in the same format" below the table; their detailed records stay. The frozen table still has twenty rows (plan v0.3).
 
 ## Commands
 First commit (reference documents and CLAUDE.md rules); the glossary, evidence labels and business context lines were written in the editor:
@@ -71,6 +72,13 @@ gitleaks dir --redact . 2>&1 | tail -3 | sed 's/\x1b\[[0-9;]*m//g'
 git add -u
 git add docs/eval-plan.md docs/04-defining-success-with-evals/design-twenty-golden-questions.md
 git commit -q -m "04-defining-success-with-evals: add evaluation plan with twenty golden cases, thresholds, scoring and dataset freeze" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+~~~
+
+Pull request review fix (proposed cases as table rows). The plan was edited with a short Python script whose text is the three table rows; the commit is recorded in [make-a-release-decision.md](make-a-release-decision.md#commands):
+
+~~~bash
+awk -F'|' '/^\| G[0-9][0-9] \|/ && NF==12{print $2}' docs/eval-plan.md | tr -d ' ' | tr '\n' ' '
+awk -F'|' '/^\| G[0-9][0-9] \|/ && NF==12 && substr($2,3,2)+0<=20{n++} END{print n}' docs/eval-plan.md
 ~~~
 
 ## Results
@@ -141,6 +149,15 @@ $ gitleaks git --redact -v . 2>&1 | tail -3 | sed 's/\x1b\[[0-9;]*m//g'
 
 Earlier artefacts revised in this exercise (the `module-01`, `module-02` and `module-03` tags keep the originals): engagement charter 0.7 to 0.8, discovery canvas 0.3 to 0.4, question log 0.4 to 0.5, business context 0.6 to 0.7.
 
+After the pull request review, G21 to G23 also appear in the table format, and the frozen set still counts twenty rows:
+
+~~~text
+$ awk -F'|' '/^\| G[0-9][0-9] \|/ && NF==12{print $2}' docs/eval-plan.md | tr -d ' ' | tr '\n' ' '
+G01 G02 G03 G04 G05 G06 G07 G08 G09 G10 G11 G12 G13 G14 G15 G16 G17 G18 G19 G20 G21 G22 G23
+$ awk -F'|' '/^\| G[0-9][0-9] \|/ && NF==12 && substr($2,3,2)+0<=20{n++} END{print n}' docs/eval-plan.md
+20
+~~~
+
 Where each Done When item for this exercise is met:
 
 - **Twenty case rows, each with a principal email, owner, eligible metrics, pass type and severity**: [Golden cases](../eval-plan.md#golden-cases). G08 is the one exception (see Observations).
@@ -158,3 +175,6 @@ Where each Done When item for this exercise is met:
 - *Two meanings of "gold"*: module 03 defined gold as a lakehouse layer, and module 04 defines it as the approved expected answer. The glossary keeps both, and the plan always writes "gold (approved expected answer)" where it could be misread.
 - *Earlier modules*: module 04 does not override any earlier rule. It supplies starting thresholds where the module 01 charter and the module 02 canvas and question log said none existed, so those lines now point to the plan and remain awaiting sign-off.
 - *Commands as run*: the commands are shown as run from the repository root. The eval plan and the reference-document lines were written in the editor, so they have no command. A first run of the table checks counted 27 rows, because the pattern also matched evidence-table rows starting "None". The checks above count by column count instead. The second commit's secrets scan output is recorded with the next exercise.
+- *"Same format" for G21*: the course asks for G21 "below the table as G21 in the same format". It was first written only as a detailed record in the G04 style. The pull request review found that the table's own format is the more natural reading, so G21 to G23 now appear as table rows with all ten columns as well as in detailed records, which meets either reading.
+- *Team kept after the email*: the course says to replace the names in the Principal column with the emails. The names are gone, but each cell keeps the team after the email (for example "ana.silva@halyard.example, sales"), because whether a permission case should pass depends on the principal's team.
+- *One push for both exercises*: the course asks for a push after each exercise, but the branch was pushed once, after both exercises and the final evidence commit, because pushes wait for the engineer's permission. Each exercise still has its own commits, so the history shows the same steps.

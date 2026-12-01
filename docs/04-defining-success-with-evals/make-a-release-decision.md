@@ -10,16 +10,13 @@ Apply the four thresholds to the course's simulated results (routing 19/20, retr
 4. Wrote "Baseline design", reusing the matched-task method from the [discovery canvas](../discovery-canvas.md#current-workflow-and-baseline). It sets out which tasks, who takes part, how tasks are timed, who reviews correctness and the privacy safeguards. Each task also records whether the person still asked a colleague.
 5. Wrote "Proposed budgets" for latency and cost per request, both labelled approval pending for the sponsor and the platform team. The assumptions behind each figure are stated on separate lines.
 6. Linked the "Measures and their role" section to the two new sections, raised the plan to v0.2, added a README review index row for this exercise, and ran the gitleaks secrets scan before committing.
+7. After the pull request review, added "Data minimisation" and "Acceptance ownership" lines to the baseline design, because the course's "Design the pilot" step names both. Committed the script that added this exercise's sections as [add-exercise-2-sections.py](add-exercise-2-sections.py), with a docstring saying it was a one-off, and showed that it reproduces this exercise's commit (plan v0.3).
 
 ## Commands
-The new sections were added with a Python script that inserts them above the change log; its text is the plan content itself, so only the call and the follow-up edits are shown:
+The new sections were added by [add-exercise-2-sections.py](add-exercise-2-sections.py), passed to Python on standard input:
 
 ~~~bash
-python3 -I - docs/eval-plan.md <<'PY'
-# reads the plan, bumps the version line to 0.2, links the measures section to the new
-# sections, inserts Tabletop results, Release decision, Baseline design and Proposed budgets
-# above "## Change log", and appends the 0.2 change-log row
-PY
+python3 -I - docs/eval-plan.md < docs/04-defining-success-with-evals/add-exercise-2-sections.py
 grep -n '^## ' docs/eval-plan.md
 perl -pi -e 's/ \| \*Source\*: HF-INT-01 Q8 \| \*Speaker\*: Priya\] The only input/ | *Source*: HF-INT-01 Q8] The only input/' docs/eval-plan.md
 perl -pi -e 's/\| Draft v0\.1, every case blocked until owners approve gold; thresholds not signed off \|/| Draft v0.2, every case blocked until owners approve gold; thresholds not signed off |/; s#^(\| 04 \| Design twenty golden questions .*)$#$1\n| 04 | Make a release decision | [Evaluation plan: tabletop and release decision](docs/eval-plan.md\#tabletop-results) | [make-a-release-decision.md](docs/04-defining-success-with-evals/make-a-release-decision.md) | Draft v0.2, tabletop only: release blocked; baseline and budgets approval pending | [module-03 to module-04](https://github.com/jakelennox/forward-deployed-engineering-in-practice/compare/module-03...module-04) |#' README.md
@@ -35,6 +32,21 @@ gitleaks dir --redact . 2>&1 | tail -3 | sed 's/\x1b\[[0-9;]*m//g'
 git add -u
 git add docs/04-defining-success-with-evals/make-a-release-decision.md
 git commit -q -m "04-defining-success-with-evals: add tabletop results, release decision, baseline design and proposed budgets" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+~~~
+
+Pull request review fix (data minimisation, acceptance ownership, proposed-case table rows and the committed script). The plan was edited with a short Python script whose text is the new lines. The committed script was checked by replaying it on the exercise 1 version of the plan, held in a scratch folder `$D` outside the repository:
+
+~~~bash
+git show 4b22a8a:docs/eval-plan.md > "$D/eval-plan.md"
+python3 -I docs/04-defining-success-with-evals/add-exercise-2-sections.py "$D/eval-plan.md"
+git show 89b7485:docs/eval-plan.md | diff "$D/eval-plan.md" - ; echo "diff exit: $?"
+sed -n '/^## Baseline design/,/^## Proposed budgets/p' docs/eval-plan.md | grep -o '\*\*[^*]*\*\*'
+gitleaks git --redact -v . 2>&1 | tail -3 | sed 's/\x1b\[[0-9;]*m//g'
+gitleaks dir --redact . 2>&1 | tail -3 | sed 's/\x1b\[[0-9;]*m//g'
+git add -u
+git add docs/04-defining-success-with-evals/add-exercise-2-sections.py
+git commit -q -m "04-defining-success-with-evals: add pilot acceptance and data minimisation, proposed-case rows and the exercise 2 script" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+git push origin 04-defining-success-with-evals
 ~~~
 
 Pre-tag checks, final commit, push, pull request and end of module:
@@ -115,6 +127,25 @@ $ gitleaks git --redact -v . 2>&1 | tail -3 | sed 's/\x1b\[[0-9;]*m//g'
 3:35PM INF no leaks found
 ~~~
 
+After the pull request review, replaying the committed script on the exercise 1 plan reproduces this exercise's commit exactly, apart from the one label fix made afterwards with `perl` (shown under Commands). The baseline design now has seven parts:
+
+~~~text
+$ git show 89b7485:docs/eval-plan.md | diff "$D/eval-plan.md" - ; echo "diff exit: $?"
+219c219
+< - [*Assumption* | *Owner*: Sponsor | *Source*: HF-INT-01 Q8 | *Speaker*: Priya] The only input is Priya's "A few seconds would feel good", given with the warning that no number can be approved for everybody; it is read as the typical case (p50), with a little headroom for the slowest requests.
+---
+> - [*Assumption* | *Owner*: Sponsor | *Source*: HF-INT-01 Q8] The only input is Priya's "A few seconds would feel good", given with the warning that no number can be approved for everybody; it is read as the typical case (p50), with a little headroom for the slowest requests.
+diff exit: 1
+$ sed -n '/^## Baseline design/,/^## Proposed budgets/p' docs/eval-plan.md | grep -o '\*\*[^*]*\*\*'
+**Which tasks**
+**Who takes part**
+**How tasks are timed**
+**Who reviews correctness**
+**Privacy safeguards**
+**Data minimisation**
+**Acceptance ownership**
+~~~
+
 Decision: do not release. The legal-title leak makes no_leak 0.95 against a required 1.0, so the passing routing, retrieval and correctness rates cannot offset it.
 
 Where each Done When item for this exercise is met:
@@ -131,5 +162,5 @@ Where each Done When item for this exercise is met:
 - *Responsible and accountable kept apart*: the embedded engineer can trace the leak but cannot approve the fix as safe. The legal lead assesses the exposure and signs off, as assumed customer security under question log row 5, which also asks the sponsor who checks the legal lead's boundary independently.
 - *Budgets rest on almost nothing*: Priya's "a few seconds" supports a latency proposal, but nothing in the course supports a cost figure. The cost budget is therefore labelled as a placeholder, to be recalculated from the spike's measured token use and the platform team's hosting cost. Both budgets stay approval pending.
 - *Business value is measured separately*: the baseline measures today's lookups, timed on matched tasks with correctness reviewed, so a pilot can show a real time saving. A good answer_correct score is never reported as a saving.
-- *Commands as run*: the Python script's full text is the content of the four new sections, so it is summarised in a comment rather than repeated. The `grep` for the release decision's line titles was first run with a pattern that stopped at the hyphen in "re-tested". The pattern shown was used for the Results above. The secrets scan output for this commit is shown under Results above.
+- *Commands as run*: the script that added the four sections was first run as a heredoc, which is equivalent to the standard-input command shown. Its text is now committed beside this file, as the course asks for scripts an evidence file refers to; only the docstring was added. The short scripts used for the review fix carried only the new plan lines, which are visible in the plan's v0.3 diff. The `grep` for the release decision's line titles was first run with a pattern that stopped at the hyphen in "re-tested". The pattern shown was used for the Results above. The secrets scan output for this commit is shown under Results above.
 - *Push and tag*: the commands after the final commit are recorded before they run, so their output is not shown here. The pull request description is written to a local file outside the repository and passed with `--body-file`. After the engineer approves the pull request, main is fast-forwarded and tagged `module-04`, and `git ls-remote --tags origin` confirms the tag on GitHub.

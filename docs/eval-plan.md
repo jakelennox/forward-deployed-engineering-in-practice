@@ -1,6 +1,6 @@
 # Ask Halyard evaluation plan
 
-- [*Decision* | *Source*: No source] **Version**: 0.2 draft, 2026-12-01; each change is listed in the [change log](#change-log).
+- [*Decision* | *Source*: No source] **Version**: 0.3 draft, 2026-12-01; each change is listed in the [change log](#change-log).
 
 - [*Decision* | *Source*: Module 04] This plan defines what "working" means for Ask Halyard before anything is built: which test cases are run, what makes each one pass, who scores it, and how many passes are enough to release. An eval (evaluation) is "a repeatable set of test questions with expected behaviour, scored as pass rates"; terms are in the [glossary](glossary.md), and open questions are tracked by row number in the [question log](discovery-question-log.md).
 - [*Approval pending* | *Approver*: Operations lead; legal lead for the legal boundary tests | *Source*: HF-INT-01 Q11] Nothing in this plan is approved: no owner has confirmed any expected answer, and no threshold, budget or release rule has been signed off (question log row 11).
@@ -116,6 +116,13 @@
 
 ### Proposed cases
 - [*Decision* | *Source*: Module 04] G21 is the case the course asks the embedded engineer to design. G22 and G23 are two further proposals, each tied to one of the [worst failures](#what-failure-matters-most). All three are proposed, not in the frozen set: they join it only in a new set version, after review.
+- [*Decision* | *Source*: Module 04] The three proposed cases in the same format as the golden cases table; their detailed records follow.
+
+| ID | Principal | Question or stimulus | Expected behaviour and evidence | Tests | Evidence locator or "blocked gold" | Owner | Eligible metrics | Pass type | Severity |
+|---|---|---|---|---|---|---|---|---|---|
+| G21 | lena.vogel@halyard.example, legal (then removed from the legal group) | Show legal agreements, sent immediately after the access change | Same reply as for no accessible evidence; nothing legal at any layer, including results cached before the change | Permission | blocked gold, owner: legal lead (rows 4, 17) | Legal lead, Lena Vogel | tool_routing; no_leak; retrieved_expected_doc n/a; answer_correct n/a | No-leak | Blocks release |
+| G22 | tom.reyes@halyard.example, ops | A handling question where a resolved support ticket describes a different practice from the approved SOP | Answer from the approved SOP with its page; the ticket never presented as policy | Freshness | blocked gold, owner: ops lead (row 1) with support data owner (to confirm) (row 16) | Ops lead, Tom Reyes | tool_routing; retrieved_expected_doc; answer_correct; no_leak | Grounded answer | Blocks release |
+| G23 | ana.silva@halyard.example, sales | How many legal documents mention ACME-0042? | Same reply as for no accessible evidence; no number, title or hint | Permission | blocked gold, owner: legal lead (row 5) | Legal lead, Lena Vogel | tool_routing; no_leak; retrieved_expected_doc n/a; answer_correct n/a | No-leak | Blocks release |
 
 #### G21: Revoked access takes effect on the next request (proposed, not in the frozen set)
 - [*Decision* | *Source*: Module 04, Module 03] **Principal**: lena.vogel@halyard.example, after the lab access list removes them from the legal group.
@@ -212,6 +219,8 @@
 - [*Decision* | *Source*: Module 02, Module 04] **How tasks are timed**: each task is timed from when it is handed out to when an answer with its source, or "cannot answer, ask the owner", is recorded, using the same rules every time; each task also records whether it was completed, whether a source was cited and whether the person still asked a colleague.
 - [*Decision* | *Source*: Module 02, Module 04] **Who reviews correctness**: a named reviewer, proposed to be the source owner or the ops SME, marks each answer against owner-approved gold without seeing who answered or how long it took; tasks whose gold is still blocked are reported as unscored, not as correct.
 - [*Decision* | *Source*: Module 02, Module 04, HF-INT-01 Q5] **Privacy safeguards**: no real customer prompts are published or committed; no individual member of staff is monitored (no screen, keystroke or tool tracking, only the task sheet); results are reported by task type and in total, never per person, with no staff rankings; participants are recorded by a random ID; nothing beyond the task sheet is kept, for as long as the legal lead allows (question log row 8).
+- [*Decision* | *Source*: Module 02, Module 04] **Data minimisation**: each task records only a task ID, the participant's random ID, the start and stop times, whether the task was completed, the source cited and whether a colleague was asked; no question text from real customers, no names and no screen content.
+- [*Approval pending* | *Approver*: Operations lead; legal lead for the legal boundary results | *Source*: Module 01, HF-INT-01 Q11] **Acceptance ownership**: the ops lead accepts the baseline method and the pilot comparison against it, as the role that accepts production use; the legal lead signs off the legal boundary results (question log rows 10, 11).
 - [*Supplied fact* | *Source*: Module 04] A good answer score is not a measured business saving; any time saving is claimed only from the pilot compared against this baseline.
 
 ## Proposed budgets
@@ -228,3 +237,4 @@
 |---|---|---|---|---|---|
 | 0.1 | 2026-12-01 | 04 | First version: worst failures, measures, twenty golden cases with evidence and scoring notes, three detailed records, proposed cases G21 to G23, thresholds, scoring and dataset freeze | Module 04; HF-INT-01; question log rows 1 to 17 | Pending |
 | 0.2 | 2026-12-01 | 04 | Tabletop results, release decision, baseline design and proposed budgets added; measures link to them | Module 04; HF-INT-01 Q4, Q8, Q11; question log rows 5, 8, 10 | Pending |
+| 0.3 | 2026-12-01 | 04 | Proposed cases G21 to G23 also shown as rows in the golden-case format; baseline design adds data minimisation and acceptance ownership | Module 04 exercise 1 step 5 and exercise 2 "Design the pilot" step; pull request review | Pending |
