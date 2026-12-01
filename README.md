@@ -17,6 +17,7 @@ Each module's documents and the evidence file for each exercise. Check out the m
 | 02 | Build the discovery canvas | [Discovery canvas](docs/discovery-canvas.md) | [build-the-discovery-canvas.md](docs/02-discovery-for-ai-engagements/build-the-discovery-canvas.md) | Draft, sponsor approval pending |
 | 02 | Resolve discovery unknowns | [Discovery question log](docs/discovery-question-log.md) | [resolve-discovery-unknowns.md](docs/02-discovery-for-ai-engagements/resolve-discovery-unknowns.md) | Draft, owners' answers pending |
 | 03 | Build the data inventory | [Data inventory](docs/data-inventory.md) | [build-the-data-inventory.md](docs/03-data-and-feasibility-assessment/build-the-data-inventory.md) | Draft, nothing profiled; owners' answers pending |
+| 03 | Write the decomposition memo | [Decomposition memo](docs/decomposition-memo.md) | [write-the-decomposition-memo.md](docs/03-data-and-feasibility-assessment/write-the-decomposition-memo.md) | Draft, sponsor approval of the spike pending |
 
 Reference documents, updated each module: [Business context](docs/business-context.md), [glossary](docs/glossary.md), [evidence labels](docs/evidence-labels.md); [evidence template](docs/evidence-template.md).
 
