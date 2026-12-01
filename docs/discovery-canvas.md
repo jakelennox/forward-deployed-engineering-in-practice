@@ -1,6 +1,6 @@
 # Ask Halyard discovery canvas
 
-- [*Decision* | *Source*: No source] **Version**: 0.3 draft, 2026-12-01; each change is listed in the [change log](#change-log).
+- [*Decision* | *Source*: No source] **Version**: 0.4 draft, 2026-12-01; each change is listed in the [change log](#change-log).
 
 - [*Decision* | *Source*: Module 02] This canvas gathers, on one page, what discovery found about Halyard's problem and how each point is known. Every line starts with an evidence label and its source ([evidence-labels.md](evidence-labels.md)); "Conflict" lines show where two sources disagree and are kept visible on purpose. Terms are in the [glossary](glossary.md), and open questions are tracked by row number in the [question log](discovery-question-log.md).
 
@@ -30,6 +30,7 @@
 - [*Interview claim* | *Source*: HF-INT-01 Q4 | *Speaker*: Lena] Sales must not see legal documents; revealing a legal title, a snippet, or even that a litigation note exists can be a disclosure.
 - [*Supplied fact* | *Source*: HF-BRIEF-01] Rates and contractual terms can have financial consequences.
 - [*Decision* | *Source*: HF-INT-01 Q4, Q11, HF-BRIEF-01] Cost ranking, worst first: confidential disclosure (cannot be undone) → an answer read as contractual or financial authority → a handling error from outdated guidance → a slow lookup (today's situation, recovered by asking a person).
+- [*Supplied fact* | *Source*: Module 04] The course names Halyard's three worst failures: showing someone a document they may not see, confidently quoting an obsolete policy, and reporting a search outage as "no relevant document". The [evaluation plan](eval-plan.md#what-failure-matters-most) blocks release on each of them.
 - [*Interview claim* | *Source*: HF-INT-01 Q6, Q11, HF-BRIEF-01 | *Speaker*: Priya, Lena] Conflict: Priya suggests "Which rate card applies to account ACME-0042?" as a demonstration question, but rates carry financial consequences, and Lena names an answer presented as contractual authority without a source as a reason to stop a release.
 
 ## First slice and exclusions
@@ -60,7 +61,7 @@
 - [*Requires customer validation* | *Owner*: Operations lead | *Source*: HF-INT-01 Q8, Q11] Hypothesis: if sales and ops coordinators get the current approved ops policy with a page citation, or a clear referral when none exists, then matched-task lookup time falls against the measured baseline, without a drop in correctness and with zero permission leaks; only a measured baseline and pilot on Halyard's real tasks can confirm it (question log rows 10, 11).
 - [*Interview claim* | *Source*: HF-INT-01 Q8 | *Speaker*: Priya] Correctness must be measured, not only whether people liked the answers; "A few seconds would feel good", but no response-time number can be approved for everybody.
 - [*Supplied fact* | *Source*: HF-BRIEF-01] No production date, budget or service-level objective (an agreed target such as response time) is approved, so no saving or speed is promised.
-- [*Approval pending* | *Approver*: Operations lead | *Source*: HF-INT-01 Q8, Q11] The pass thresholds for correctness, citation, abstention, zero leaks and time against the baseline are still to be agreed (question log row 11).
+- [*Approval pending* | *Approver*: Operations lead | *Source*: HF-INT-01 Q8, Q11, Module 04] The course proposes starting thresholds for the lab (tool_routing at least 0.9, retrieved_expected_doc at least 0.8, no_leak exactly 1.0, answer_correct at least 0.7), set out in the [evaluation plan](eval-plan.md#thresholds); Halyard has not signed them off, and the target for time against the baseline is still to be agreed (question log row 11).
 
 ## Constraints and approvals
 - [*Supplied fact* | *Source*: HF-BRIEF-01] Production identity, network location, retention, data residency (the country data must stay in) and egress (data leaving Halyard) restrictions are all unconfirmed (question log rows 4, 8).
@@ -90,3 +91,4 @@
 | 0.1 | 2026-11-30 | 02 | First version: eight labelled and sourced sections, scope recommendation paragraphs, first slice and exclusions | HF-BRIEF-01; HF-INT-01; Module 02 | Pending |
 | 0.2 | 2026-11-30 | 02 | Re-analysis: success hypothesis relabelled; owners named per question log row; multi-point lines split into sub-bullets; scope paragraphs in plain sentences; legal lead assumed to be customer security | HF-INT-01 Q4; question log rows 1 to 14 | Pending |
 | 0.3 | 2026-12-01 | 03 | Gendered pronouns replaced with role names; first slice unchanged by the decomposition memo | Repo writing rule; decomposition memo | Pending |
+| 0.4 | 2026-12-01 | 04 | Success hypothesis points to the course's starting thresholds, still awaiting sign-off; wrong-answer cost names the three worst failures | Module 04; question log row 11 | Pending |

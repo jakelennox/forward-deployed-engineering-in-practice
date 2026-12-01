@@ -1,6 +1,6 @@
 # Ask Halyard engagement charter
 
-- **Version**: 0.7 draft, 2026-12-01; each change is listed in the [change log](#change-log). (*Decision* | *Source*: No source)
+- **Version**: 0.8 draft, 2026-12-01; each change is listed in the [change log](#change-log). (*Decision* | *Source*: No source)
 - **Context**: Halyard Freight is a fictional freight forwarder with about 600 staff and offices in Rotterdam, Felixstowe and Singapore. Its guidance is spread across a shared drive, the customer records system (CRM) and old support tickets, and the sponsor has asked for Ask Halyard, an assistant that answers staff questions. (*Supplied fact* | *Source*: Module 01, HF-BRIEF-01)
 - **How to read this charter**: Each line ends with an evidence label and its source ([evidence-labels.md](evidence-labels.md)); terms are in the [glossary](glossary.md), and open questions are tracked by row number in the [question log](discovery-question-log.md). (*Decision* | *Source*: Module 01, Module 02)
 - **Sponsor**: The person at Halyard who requested Ask Halyard and approves its scope. (*Supplied fact* | *Source*: Module 01, Module 02)
@@ -35,9 +35,10 @@
   - Every answer cites its document and page, or abstains (says it cannot answer from the sources the user can access). (*Approval pending* | *Approver*: Operations lead | *Source*: Module 01)
   - Permission tests show zero leaks for every pilot user group, including document titles and any hint that a restricted document exists. (*Approval pending* | *Approver*: Customer security | *Source*: Module 01, HF-INT-01 Q4)
   - The legal lead has reviewed the legal boundary tests; model benchmark scores are not accepted in their place. (*Interview claim* | *Source*: HF-INT-01 Q11 | *Speaker*: Lena)
-  - The pass thresholds, and who signs them off besides the operations lead, are not yet agreed (question log row 11). (*Requires customer validation* | *Owner*: Operations lead | *Source*: Module 01)
+  - The course proposes starting thresholds for the lab in the [evaluation plan](eval-plan.md#thresholds) (tool_routing at least 0.9, retrieved_expected_doc at least 0.8, no_leak exactly 1.0, answer_correct at least 0.7); Halyard has not signed them off, and who signs besides the operations lead is not agreed (question log row 11). (*Requires customer validation* | *Owner*: Operations lead | *Source*: Module 01, Module 04)
 - **Escalation**: An access-control failure pauses the release immediately (stop condition). (*Approval pending* | *Approver*: Customer security | *Source*: Module 01)
   - An unapproved data transfer outside Halyard, or an answer presented as contractual authority without a source, also pauses the release. (*Interview claim* | *Source*: HF-INT-01 Q11 | *Speaker*: Lena)
+  - Confidently quoting an obsolete policy, or reporting a search outage as "no relevant document", also pauses the release; with a permission leak, these are the course's three worst failures for Halyard, and the [evaluation plan](eval-plan.md#what-failure-matters-most) tests each one. (*Approval pending* | *Approver*: Operations lead | *Source*: Module 04)
   - Customer security signs off an access-control fix before the release resumes. (*Approval pending* | *Approver*: Customer security | *Source*: No source)
   - Scope conflicts go to the sponsor. (*Approval pending* | *Approver*: Sponsor | *Source*: No source)
 - **Open assumption**: Every current policy has a named owner who can say which version is approved; a policy without one stays out of the pilot. (*Assumption* | *Owner*: Operations lead | *Source*: Module 01)
@@ -57,3 +58,4 @@
 | 0.5 | 2026-11-30 | 02 | Revised from discovery: decision rights (a named owner confirms the current version; the legal lead sets the access and data-transfer boundary); outcome measured on matched tasks; evidence gate adds the legal boundary review; open assumption narrowed to the handling SOP; not-in-scope, escalation and first-user additions | HF-BRIEF-01; HF-INT-01 Q1, Q3, Q4, Q5, Q7, Q8, Q9, Q11 | Pending |
 | 0.6 | 2026-11-30 | 02 | Customer security assumed to be the legal lead, with an independent check asked for | HF-INT-01 Q4; question log row 5 | Pending |
 | 0.7 | 2026-12-01 | 03 | Gendered pronouns replaced with role names | Repo writing rule: no gendered pronouns unless the course states them | Pending |
+| 0.8 | 2026-12-01 | 04 | Evidence gate points to the course's starting thresholds in the evaluation plan, still awaiting sign-off; escalation adds an obsolete policy and an outage reported as "no relevant document" | Module 04; question log row 11 | Pending |
