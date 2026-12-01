@@ -20,6 +20,7 @@ Recommend a bounded experiment rather than the sponsor's full north-star product
 14. Applied the review to the inventory and question log: four values that quote the interview are relabelled `Interview claim` with their speakers; row 17 now also asks whether any file is more restricted than its folder, and inventory row 4 points to it; the question log introduction says the canvas summarises rows 1 to 14 and the inventory cites rows 15 to 18; the inventory evidence shows the `awk` command above its output.
 15. Replaced gendered pronouns with role names or "they" in every committed file, because the course never states anyone's pronouns, and recorded the rule in CLAUDE.md; reworded the business context's open conflicts without module citations; marked `Storyboard` as first used in module 03 in [evidence-labels.md](../evidence-labels.md).
 16. Added a version line and a change log to the six artefacts and the business context, so a reviewer can see when each file changed, how many times, and what each change was based on. The rows were rebuilt from `git log --follow` for every commit since module 01 and written by [add-change-logs.py](add-change-logs.py); the README review index now shows each version, and the convention is recorded in CLAUDE.md.
+17. Pushed the branch, confirmed on GitHub that the dependency graph renders, then made the final commit: the CLAUDE.md status, the push record in both evidence files and a corrected command list for the fourth commit. Main is then fast-forwarded to the branch, and the final commit is tagged `module-03` on main and pushed with the tag.
 
 ## Commands
 First commit (the memo):
@@ -98,11 +99,32 @@ for f in engagement-charter role-boundaries discovery-canvas discovery-question-
 perl -CSD -ne 'print "$ARGV:$.: em dash\n" if /\x{2014}/; close ARGV if eof' $(git diff --name-only)
 cp add_change_logs.py docs/03-data-and-feasibility-assessment/add-change-logs.py
 perl -pi -e 's/ \(Decision 87a\)\./ (repo artefact versioning convention)./' docs/03-data-and-feasibility-assessment/add-change-logs.py
-gitleaks git --redact -v . 2>&1 | tail -3
-gitleaks dir --redact . 2>&1 | tail -3
+perl -CSD -ne 'print "$ARGV:$.: em dash\n" if /\x{2014}/; close ARGV if eof' $(git diff --name-only) docs/03-data-and-feasibility-assessment/add-change-logs.py
+gitleaks git --redact -v . 2>&1 | tail -3 | sed 's/\x1b\[[0-9;]*m//g'
+gitleaks dir --redact . 2>&1 | tail -3 | sed 's/\x1b\[[0-9;]*m//g'
 git add -u
 git add docs/03-data-and-feasibility-assessment/add-change-logs.py
 git commit -q -m "03-data-and-feasibility-assessment: add version lines and change logs rebuilt from git history" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+~~~
+
+Push, final commit and end of module:
+
+~~~bash
+git push origin 03-data-and-feasibility-assessment 2>&1 | tail -3
+git ls-remote origin refs/heads/03-data-and-feasibility-assessment
+git rev-parse HEAD
+gitleaks git --redact -v . 2>&1 | tail -3 | sed 's/\x1b\[[0-9;]*m//g'
+gitleaks dir --redact . 2>&1 | tail -3 | sed 's/\x1b\[[0-9;]*m//g'
+git add -u
+git commit -q -m "03-data-and-feasibility-assessment: record push, merge and tag commands; update CLAUDE.md status" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+git push origin 03-data-and-feasibility-assessment
+# end of module
+git switch main
+git merge --ff-only 03-data-and-feasibility-assessment
+git tag module-03
+git push origin main
+git push origin module-03
+git ls-remote --tags origin
 ~~~
 
 ## Results
@@ -221,6 +243,26 @@ $ gitleaks dir --redact . 2>&1 | tail -3 | sed 's/\x1b\[[0-9;]*m//g'
 11:04AM INF no leaks found
 ~~~
 
+Branch push after the fourth commit; the remote branch matches the local commit:
+
+~~~text
+$ git push origin 03-data-and-feasibility-assessment 2>&1 | tail -3
+To https://github.com/jakelennox/forward-deployed-engineering-in-practice.git
+   999965c..5743c23  03-data-and-feasibility-assessment -> 03-data-and-feasibility-assessment
+$ git ls-remote origin refs/heads/03-data-and-feasibility-assessment
+5743c23f4f92b20569acf3ddbe0b992347269962	refs/heads/03-data-and-feasibility-assessment
+$ git rev-parse HEAD
+5743c23f4f92b20569acf3ddbe0b992347269962
+$ gitleaks git --redact -v . 2>&1 | tail -3 | sed 's/\x1b\[[0-9;]*m//g'
+11:49AM INF 41 commits scanned.
+11:49AM INF scanned ~727556 bytes (727.56 KB) in 671ms
+11:49AM INF no leaks found
+$ gitleaks dir --redact . 2>&1 | tail -3 | sed 's/\x1b\[[0-9;]*m//g'
+
+11:49AM INF scanned ~280994 bytes (280.99 KB) in 22.3ms
+11:49AM INF no leaks found
+~~~
+
 Option scores (1 weak, 3 strong; evidence, safety, integration effort, operational load, measurable value):
 
 - **Permission-aware retrieval**: 2, 2, 2, 2, 3 (the course's row, kept).
@@ -238,7 +280,9 @@ Friday demo decision: a feasibility readout showing a labelled storyboard on a s
 - *Friday without the owner*: the course allows manually reviewed material if it is labelled, but a manual transcription of the approved SOP was ruled out, because nobody but the absent owner can confirm it matches the approved text; showing it would imply an approval that was not given.
 - *Nothing is built in this course*: every result, test and demo item is planned, so the Friday items are labelled as a storyboard and planned tests rather than a live system.
 - *Label placement in tables*: a table row is not a separate line of prose, so each table here is introduced by one labelled line that covers all its rows, as the question log does. The data inventory is different: each field value is its own claim, so each carries its own label.
-- *Commands as run*: the commands are copied from the terminal, apart from a `git -C` prefix holding a local folder path, which is removed so they read as run from the repository root. The first commit's secrets scan ran without `-v`, so it printed only the summary line. The third commit's commands also had a local folder path in front of each file, removed in the same way; one check was first run chained after a change of directory, shown here as the commands it ran. The scan summaries for the first two commits were not kept, so Results shows scan output from the third commit onwards; gitleaks timestamps and colour codes are trimmed to the message.
+- *Commands as run*: the commands are copied from the terminal, apart from a `git -C` prefix holding a local folder path, which is removed so they read as run from the repository root. The first commit's secrets scan ran without `-v`, so it printed only the summary line. The third commit's commands also had a local folder path in front of each file, removed in the same way; one check was first run chained after a change of directory, shown here as the commands it ran. The scan summaries for the first two commits were not kept, so Results shows scan output from the third commit onwards; colour codes are removed, and in the third commit's output the timestamps are also trimmed. The fourth commit's command list was corrected in the final commit: it was first committed without the colour-stripping `sed` on the two gitleaks lines and without the second em dash check, although the output shown came from those commands.
+- *Pushes*: the branch was first pushed after `999965c` in an earlier session, and that push's output was not kept; the push shown under Results carries every later commit. The commands after "end of module" are recorded in the final commit before they run, so their output is not shown here; `git ls-remote --tags origin` afterwards confirms `module-03` on GitHub.
+- *Dependency graph*: after the push, the engineer opened the memo on GitHub and confirmed the Mermaid graph renders as a diagram, with the authority branch (WP1, WP4, WP6), the permission branch (WP2, WP3, WP5) and WP7 feeding the feasibility decision, and WP8 after a "go".
 - *Earlier modules changed in module 03*: the pronoun change touches the module 01 charter and role boundaries, the module 02 canvas and question log, and both module 02 evidence files, and the business context's open conflicts lost their module citations. Module 03 does not override any earlier rule here; the changes apply the repo's own writing rules, and the `module-01` and `module-02` tags keep the originals.
 - *Versioning is a repo convention*: no module asks for version numbers or change logs; they were added so a reviewer can check when a document changed and what the change rested on without reading the git history. Every row's approval reads "Pending" because nothing has been signed off. The python run above is shown with the script at its committed path; it was first run from a scratch folder with the repository path as its argument. The history commands were run before this file's third commit, so they count commits up to `999965c`, and the final check counts up to the third commit, `1cf5c8d`.
 - *Friday labels*: the module asks for every line to carry a module 01 label, and module 01 defines `Storyboard` as "a mock-up of a screen or response", which is what the synthetic answer flow is. `Tabletop` was not used, because it needs simulated numbers and the Friday walk-through has none.

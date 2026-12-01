@@ -44,7 +44,7 @@ Course portfolio: the learner acts as the embedded engineer for **Halyard Freigh
 - Documents: 01 `engagement-charter.md`, `role-boundaries.md`; 02 `discovery-canvas.md`, `discovery-question-log.md`; 03 `data-inventory.md`, `decomposition-memo.md`. Plus 1 evidence file per exercise.
 - Module 01 (reworked 2026-11-26 to current course text; committed, tagged `module-01` & pushed 2026-11-26): `docs/engagement-charter.md`, `docs/role-boundaries.md`.
 - Module 02 (committed, tagged `module-02` & pushed): `docs/discovery-canvas.md`, `docs/discovery-question-log.md`; charter & role boundaries revised.
-- Module 03 (in progress on branch `03-data-and-feasibility-assessment`; not yet pushed or tagged): `docs/data-inventory.md`, `docs/decomposition-memo.md`; question log rows 15 to 18 added.
+- Module 03 (committed, tagged `module-03` & pushed 2026-12-01): `docs/data-inventory.md`, `docs/decomposition-memo.md`; question log rows 15 to 18 added; version lines & change logs added to every artefact & the business context.
 - On completion the engineer submits the repo URL.
 
 ## Repository rules (from course instructions)
