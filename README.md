@@ -8,7 +8,7 @@ This course produces Markdown documents only; there is no application code.
 
 ## Review index
 
-Each module's documents and the evidence file for each exercise. Check out the matching tag (`module-01`, `module-02`, `module-03`) to review a module as submitted.
+Each module's documents and the evidence file for each exercise. Check out the matching tag (`module-01`, `module-02`, `module-03`, `module-04`) to review a module as submitted.
 
 | Module | Exercise | Document | Evidence | Status | Changes |
 |---|---|---|---|---|---|

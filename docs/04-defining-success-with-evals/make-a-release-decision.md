@@ -37,6 +37,26 @@ git add docs/04-defining-success-with-evals/make-a-release-decision.md
 git commit -q -m "04-defining-success-with-evals: add tabletop results, release decision, baseline design and proposed budgets" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ~~~
 
+Pre-tag checks, final commit, push, pull request and end of module:
+
+~~~bash
+for f in engagement-charter role-boundaries discovery-canvas discovery-question-log data-inventory decomposition-memo eval-plan business-context; do printf '%s: %s commits, %s rows, %s\n' $f "$(git log --follow --oneline -- docs/$f.md | wc -l | tr -d ' ')" "$(awk '/^## Change log/{f=1} f && /^\| 0\.[0-9]/{n++} END{print n}' docs/$f.md)" "$(grep -o -m1 '\*\*Version\*\*: [0-9.]* draft' docs/$f.md)"; done
+gitleaks git --redact -v . 2>&1 | tail -3 | sed 's/\x1b\[[0-9;]*m//g'
+gitleaks dir --redact . 2>&1 | tail -3 | sed 's/\x1b\[[0-9;]*m//g'
+git add -u
+git commit -q -m "04-defining-success-with-evals: record push, pull request and tag commands; update CLAUDE.md status" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+git push -u origin 04-defining-success-with-evals
+gh pr create --base main --head 04-defining-success-with-evals --title "04-defining-success-with-evals: evaluation plan and release decision" --body-file pr-body.md
+# end of module, after the engineer approves the pull request
+git switch main
+git merge --ff-only 04-defining-success-with-evals
+git tag module-04
+git push origin main
+git push origin module-04
+git ls-remote --tags origin
+gh pr view 04-defining-success-with-evals --json state
+~~~
+
 ## Results
 Artefact: [docs/eval-plan.md](../eval-plan.md), sections [Tabletop results](../eval-plan.md#tabletop-results), [Release decision](../eval-plan.md#release-decision), [Baseline design](../eval-plan.md#baseline-design) and [Proposed budgets](../eval-plan.md#proposed-budgets).
 
@@ -77,6 +97,24 @@ $ gitleaks git --redact -v . 2>&1 | tail -3 | sed 's/\x1b\[[0-9;]*m//g'
 3:34PM INF no leaks found
 ~~~
 
+Pre-tag checks before the final commit: each versioned file has one change-log row per commit that changed its content (the files from earlier modules have one commit more than rows, the module 03 commit that added the change logs themselves), and each version line equals its latest row. The secrets scan before this exercise's commit, `89b7485`, found nothing:
+
+~~~text
+$ for f in engagement-charter role-boundaries discovery-canvas discovery-question-log data-inventory decomposition-memo eval-plan business-context; do printf '%s: %s commits, %s rows, %s\n' $f "$(git log --follow --oneline -- docs/$f.md | wc -l | tr -d ' ')" "$(awk '/^## Change log/{f=1} f && /^\| 0\.[0-9]/{n++} END{print n}' docs/$f.md)" "$(grep -o -m1 '\*\*Version\*\*: [0-9.]* draft' docs/$f.md)"; done
+engagement-charter: 9 commits, 8 rows, **Version**: 0.8 draft
+role-boundaries: 8 commits, 7 rows, **Version**: 0.7 draft
+discovery-canvas: 5 commits, 4 rows, **Version**: 0.4 draft
+discovery-question-log: 6 commits, 5 rows, **Version**: 0.5 draft
+data-inventory: 3 commits, 2 rows, **Version**: 0.2 draft
+decomposition-memo: 4 commits, 3 rows, **Version**: 0.3 draft
+eval-plan: 2 commits, 2 rows, **Version**: 0.2 draft
+business-context: 8 commits, 7 rows, **Version**: 0.7 draft
+$ gitleaks git --redact -v . 2>&1 | tail -3 | sed 's/\x1b\[[0-9;]*m//g'
+3:35PM INF 45 commits scanned.
+3:35PM INF scanned ~802584 bytes (802.58 KB) in 171ms
+3:35PM INF no leaks found
+~~~
+
 Decision: do not release. The legal-title leak makes no_leak 0.95 against a required 1.0, so the passing routing, retrieval and correctness rates cannot offset it.
 
 Where each Done When item for this exercise is met:
@@ -93,4 +131,5 @@ Where each Done When item for this exercise is met:
 - *Responsible and accountable kept apart*: the embedded engineer can trace the leak but cannot approve the fix as safe. The legal lead assesses the exposure and signs off, as assumed customer security under question log row 5, which also asks the sponsor who checks the legal lead's boundary independently.
 - *Budgets rest on almost nothing*: Priya's "a few seconds" supports a latency proposal, but nothing in the course supports a cost figure. The cost budget is therefore labelled as a placeholder, to be recalculated from the spike's measured token use and the platform team's hosting cost. Both budgets stay approval pending.
 - *Business value is measured separately*: the baseline measures today's lookups, timed on matched tasks with correctness reviewed, so a pilot can show a real time saving. A good answer_correct score is never reported as a saving.
-- *Commands as run*: the Python script's full text is the content of the four new sections, so it is summarised in a comment rather than repeated. The `grep` for the release decision's line titles was first run with a pattern that stopped at the hyphen in "re-tested". The pattern shown was used for the Results above. The secrets scan output for this commit is recorded with the next commit.
+- *Commands as run*: the Python script's full text is the content of the four new sections, so it is summarised in a comment rather than repeated. The `grep` for the release decision's line titles was first run with a pattern that stopped at the hyphen in "re-tested". The pattern shown was used for the Results above. The secrets scan output for this commit is shown under Results above.
+- *Push and tag*: the commands after the final commit are recorded before they run, so their output is not shown here. The pull request description is written to a local file outside the repository and passed with `--body-file`. After the engineer approves the pull request, main is fast-forwarded and tagged `module-04`, and `git ls-remote --tags origin` confirms the tag on GitHub.
