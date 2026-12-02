@@ -1,19 +1,20 @@
 # Ask Halyard role boundaries
 
-- **Version**: 0.7 draft, 2026-12-01; each change is listed in the [change log](#change-log). (*Decision* | *Source*: No source)
+- **Version**: 0.8 draft, 2026-12-02; each change is listed in the [change log](#change-log). (*Decision* | *Source*: No source)
 - **What this file is**: Who does the work (responsible) and who approves it (accountable) for the 5 activities in the [engagement charter](engagement-charter.md). Labels and sources are explained in [evidence-labels.md](evidence-labels.md). (*Supplied fact* | *Source*: Module 01)
 - **Job titles**: The titles in brackets in the table show who holds each role; a made-up title is allowed, a made-up approval is not. (*Supplied fact* | *Source*: Module 01)
   - The operations lead is Tom Reyes, the ops lead named in the course's list of Halyard people. (*Supplied fact* | *Source*: Module 02)
   - Customer security is assumed to be the legal lead, Lena Vogel, because they set the access and data-transfer boundary (question log row 5). (*Assumption* | *Owner*: Sponsor | *Source*: Module 02, HF-INT-01 Q4)
-  - "Head of operations", "infrastructure lead" and "senior operations coordinator" are placeholders invented for this file, because no course source names those roles. (*Assumption* | *Owner*: Sponsor | *Source*: Module 01)
+  - "Head of operations" and "senior operations coordinator" are placeholders invented for this file, because no course source names those roles. (*Assumption* | *Owner*: Sponsor | *Source*: Module 01)
+  - Customer IT, which makes deployment changes and restores infrastructure, is assumed to be the platform team that may operate the service after handover; the course names the platform team but no separate IT group (question log row 20). (*Assumption* | *Owner*: Sponsor | *Source*: Module 01, HF-INT-01 Q10)
 - **Approvals**: No approval below has happened, so every row is approval pending. (*Approval pending* | *Approver*: Sponsor | *Source*: Module 01)
 
 | Activity | Responsible (does the work) | Accountable (approves) | Status |
 |---|---|---|---|
 | Discovery | Embedded engineer interviews staff, keeps the question log, times the baseline and drafts the evaluation questions | Sponsor (head of operations) | Approval pending |
-| Source approval | Embedded engineer prepares the access request for each source; each source owner confirms which version is current | Customer security (assumed: legal lead, Lena Vogel) | Approval pending |
-| Deployment | Embedded engineer prepares the release and its evidence; customer IT (infrastructure lead) makes the change | Customer IT (infrastructure lead), with customer security able to block on access grounds | Approval pending |
-| Incident response | Embedded engineer pauses the affected path and gathers evidence; customer IT restores infrastructure | Customer security for access-control incidents; operations lead for service incidents (one per incident, never both) | Approval pending |
+| Source approval (access) | Embedded engineer prepares the access request for each source; each source owner confirms which version is current | Customer security (assumed: legal lead, Lena Vogel) | Approval pending |
+| Deployment | Embedded engineer prepares the release and its evidence; customer IT (assumed: platform team; question log row 20) makes the change | Customer IT (assumed: platform team; question log row 20), with customer security able to block on access grounds | Approval pending |
+| Incident response | Embedded engineer pauses the affected path and gathers evidence; customer IT (assumed: platform team) restores infrastructure | Customer security for access-control incidents; operations lead for service incidents (one per incident, never both) | Approval pending |
 | Acceptance | Embedded engineer presents the evidence; operations SME (senior operations coordinator) scores the question set | Operations lead (ops lead, Tom Reyes) | Approval pending |
 
 ## Duties that remain with customer security and operations
@@ -71,3 +72,4 @@ The reduced scope goes to the sponsor for sign-off; nothing is cut silently. If 
 | 0.5 | 2026-11-30 | 02 | Brought to the module 02 label rules: duties split into labelled sub-lines; the legal lead sets the access boundary; post-handover owner not agreed; job titles in sentence case | HF-INT-01 Q4, Q10; question log row 9 | Pending |
 | 0.6 | 2026-11-30 | 02 | Customer security assumed to be the legal lead; the operations lead named as Tom Reyes; independent check asked for | HF-INT-01 Q4; Module 02 list of people; question log row 5 | Pending |
 | 0.7 | 2026-12-01 | 03 | Gendered pronouns replaced with role names | Repo writing rule: no gendered pronouns unless the course states them | Pending |
+| 0.8 | 2026-12-02 | 05 | Customer IT assumed to be the platform team (Deployment and Incident response rows); "Source approval" renamed "Source approval (access)" to separate it from the readiness plan's version approval | Module 05 readiness plan and ADR; HF-INT-01 Q10; question log row 20; pull request review | Pending |

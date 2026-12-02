@@ -1,6 +1,6 @@
 # Ask Halyard engagement charter
 
-- **Version**: 0.8 draft, 2026-12-01; each change is listed in the [change log](#change-log). (*Decision* | *Source*: No source)
+- **Version**: 0.9 draft, 2026-12-02; each change is listed in the [change log](#change-log). (*Decision* | *Source*: No source)
 - **Context**: Halyard Freight is a fictional freight forwarder with about 600 staff and offices in Rotterdam, Felixstowe and Singapore. Its guidance is spread across a shared drive, the customer records system (CRM) and old support tickets, and the sponsor has asked for Ask Halyard, an assistant that answers staff questions. (*Supplied fact* | *Source*: Module 01, HF-BRIEF-01)
 - **How to read this charter**: Each line ends with an evidence label and its source ([evidence-labels.md](evidence-labels.md)); terms are in the [glossary](glossary.md), and open questions are tracked by row number in the [question log](discovery-question-log.md). (*Decision* | *Source*: Module 01, Module 02)
 - **Sponsor**: The person at Halyard who requested Ask Halyard and approves its scope. (*Supplied fact* | *Source*: Module 01, Module 02)
@@ -13,7 +13,7 @@
   - Measure: the median time from asking a question to holding the approved, cited answer, on matched tasks before and during the pilot; the method is in the [discovery canvas](discovery-canvas.md). (*Decision* | *Source*: Module 02, HF-INT-01 Q8)
   - The only figure today, "perhaps fifteen minutes" for one lookup, was not timed, so it is neither a baseline nor a saving. (*Interview claim* | *Source*: HF-INT-01 Q1 | *Speaker*: Priya)
   - Also counted: interruptions to colleagues asking which policy version is current. (*Assumption* | *Owner*: Operations lead | *Source*: Module 01)
-  - Target: set with the sponsor once the baseline exists; no number is set before then (question log rows 10, 11). (*Approval pending* | *Approver*: Sponsor | *Source*: HF-BRIEF-01)
+  - Target: approved by the operations lead as part of pilot acceptance, and set with the sponsor once the baseline exists; no number is set before then (question log rows 10, 11). (*Approval pending* | *Approver*: Operations lead | *Source*: HF-BRIEF-01, Module 01)
 - **First users**: Sales and operations staff who today interrupt a colleague to find out which version of a policy is current. (*Approval pending* | *Approver*: Sponsor | *Source*: Module 01)
   - Ops policies can be visible to sales, so both groups can use a pilot built on ops policies. (*Interview claim* | *Source*: HF-INT-01 Q4 | *Speaker*: Lena)
 - **Not in scope**: The first release answers questions and changes nothing. (*Supplied fact* | *Source*: Module 01)
@@ -59,3 +59,4 @@
 | 0.6 | 2026-11-30 | 02 | Customer security assumed to be the legal lead, with an independent check asked for | HF-INT-01 Q4; question log row 5 | Pending |
 | 0.7 | 2026-12-01 | 03 | Gendered pronouns replaced with role names | Repo writing rule: no gendered pronouns unless the course states them | Pending |
 | 0.8 | 2026-12-01 | 04 | Evidence gate points to the course's starting thresholds in the evaluation plan, still awaiting sign-off; escalation adds an obsolete policy and an outage reported as "no relevant document" | Module 04; question log row 11 | Pending |
+| 0.9 | 2026-12-02 | 05 | Time target approved by the operations lead as part of pilot acceptance, matching question log row 11 and the readiness plan's stage 3 exit | Module 01 (operations lead accepts production use); Module 05 staged release; question log row 11; pull request review | Pending |

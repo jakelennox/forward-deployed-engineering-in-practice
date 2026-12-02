@@ -1,6 +1,6 @@
 # Ask Halyard discovery canvas
 
-- [*Decision* | *Source*: No source] **Version**: 0.4 draft, 2026-12-01; each change is listed in the [change log](#change-log).
+- [*Decision* | *Source*: No source] **Version**: 0.5 draft, 2026-12-02; each change is listed in the [change log](#change-log).
 
 - [*Decision* | *Source*: Module 02] This canvas gathers, on one page, what discovery found about Halyard's problem and how each point is known. Every line starts with an evidence label and its source ([evidence-labels.md](evidence-labels.md)); "Conflict" lines show where two sources disagree and are kept visible on purpose. Terms are in the [glossary](glossary.md), and open questions are tracked by row number in the [question log](discovery-question-log.md).
 
@@ -10,7 +10,7 @@
 - [*Interview claim* | *Source*: HF-INT-01 Q2 | *Speaker*: Tom] A useful answer gives the current approved policy and a page reference, and says clearly when the available document does not answer the question.
 - [*Interview claim* | *Source*: HF-INT-01 Q9 | *Speaker*: Tom] Passing a question to a person is a normal part of the workflow, not a failure to hide.
 - [*Decision* | *Source*: HF-INT-01 Q1, Q9] In the pilot, the coordinator's job ends at a cited policy or a named owner; any shipment change that follows is made by a person in the existing system, not by the assistant.
-- [*Requires customer validation* | *Owner*: Legal lead (row 4), operations lead (row 10) | *Source*: HF-BRIEF-01] How many sales and ops staff there are, how the two teams are organised and how often each team asks these questions is not known (question log rows 4, 10).
+- [*Requires customer validation* | *Owner*: Legal lead (row 4), sponsor (row 21) | *Source*: HF-BRIEF-01] How many sales and ops staff there are, how the two teams are organised and how often each team asks these questions is not known (question log rows 4, 21).
 
 ## Current workflow and baseline
 - [*Interview claim* | *Source*: HF-INT-01 Q1 | *Speaker*: Priya] Today the coordinator searches the shared drive, finds several candidates (two SOP PDFs and an incident note in the example), then asks the ops lead which one is current.
@@ -92,3 +92,4 @@
 | 0.2 | 2026-11-30 | 02 | Re-analysis: success hypothesis relabelled; owners named per question log row; multi-point lines split into sub-bullets; scope paragraphs in plain sentences; legal lead assumed to be customer security | HF-INT-01 Q4; question log rows 1 to 14 | Pending |
 | 0.3 | 2026-12-01 | 03 | Gendered pronouns replaced with role names; first slice unchanged by the decomposition memo | Repo writing rule; decomposition memo | Pending |
 | 0.4 | 2026-12-01 | 04 | Success hypothesis points to the course's starting thresholds, still awaiting sign-off; wrong-answer cost names the three worst failures | Module 04; question log row 11 | Pending |
+| 0.5 | 2026-12-02 | 05 | Staff numbers and question volume cite question log rows 4 and 21 instead of rows 4 and 10 | Module 05 (backpressure and cost depend on volume); question log row 21; pull request review | Pending |
