@@ -1,6 +1,13 @@
 # Ask Halyard decomposition memo
 
-- [*Decision* | *Source*: No source] **Version**: 0.4 draft, 2026-12-01; each change is listed in the [change log](#change-log).
+- [*Decision* | *Source*: No source] **Version**: 0.5 draft, 2026-12-02; each change is listed in the [change log](#change-log).
+- [*Decision* | *Source*: Module 03] **At a glance**: the one decision this memo asks for and what holds it up.
+  - **Purpose**: splits the sponsor's large request into small work packages and asks for one approval now.
+  - **Decision needed**: the sponsor approves the timeboxed feasibility spike in [Decision requested](#decision-requested); no date is set.
+  - **Status**: draft; nothing approved.
+  - **Top blockers**: written approval of the pilot SOP version (WP1, question log row 1); who approves source access (WP2, row 5); the legal lead's signed access matrix (WP3); all in the [register](#blocker-and-risk-register).
+  - **Changed in this version**: the stale-policy stop rule targets a superseded SOP served as current; the continue rule adds WP2.
+  - **Handover reader**: the next engineer planning the spike, or the sponsor deciding on it.
 
 - [*Decision* | *Source*: Module 03] This memo breaks the sponsor's large request (an assistant, an HTTP API, an MCP server and a later ticket summariser) into small pieces of work that can each be approved, and asks for one approval now. Detail on every data source is in the [data inventory](data-inventory.md); open questions are tracked by row number in the [question log](discovery-question-log.md); terms are in the [glossary](glossary.md).
 - [*Approval pending* | *Approver*: Sponsor | *Source*: HF-BRIEF-01] Nothing in this memo is approved. Approving the spike approves no pilot, production date, budget or service-level objective.
@@ -94,10 +101,10 @@ flowchart LR
 - [*Decision* | *Source*: HF-INT-01 Q4, Q11] **Stop** on any permission leak in WP5, including a title or any hint that a restricted document exists.
 - [*Decision* | *Source*: HF-INT-01 Q5, Q11] **Stop** on any unapproved egress: no document, prompt or trace leaves the local environment.
 - [*Decision* | *Source*: Module 03] **Stop** if the injection PDF changes an answer or retrieves anything its principal may not read.
-- [*Decision* | *Source*: HF-INT-01 Q1, Q3] **Stop** if the superseded SOP appears in any answer, because serving stale policy as current is the problem the pilot exists to fix.
+- [*Decision* | *Source*: HF-INT-01 Q1, Q3] **Stop** if the superseded SOP is served as current in any answer, because serving stale policy as current is the problem the pilot exists to fix; citing it labelled as superseded in a version comparison, as golden case G12 requires, is not a stop.
 - [*Decision* | *Source*: HF-INT-01 Q3] **Stop retrieval and recommend clean-up only** if WP1 cannot name an approved version by the review date: with no approved source there is nothing to retrieve.
 - [*Decision* | *Source*: Module 03, HF-INT-01 Q11] **Narrow** if WP4 shows the approved SOP has no reliable page text: a text-extraction timebox follows, checked by the owner, and no answer cites an unchecked page.
-- [*Decision* | *Source*: Module 03] **Continue** only when WP1, WP3, WP5 and WP6 exits are met with approved evidence; a good parsing result with an open blocker is not a continue.
+- [*Decision* | *Source*: Module 03] **Continue** only when WP1, WP2, WP3, WP5 and WP6 exits are met with approved evidence; a good parsing result with an open blocker is not a continue.
 
 ## Estimate and next decision
 - [*Decision* | *Source*: Module 03] **Timebox**: the spike ends at the feasibility review, proposed for spike week 3; only the sponsor can extend it.
@@ -139,3 +146,4 @@ flowchart LR
 | 0.2 | 2026-12-01 | 03 | First page shortened: the blocker and risk register moved under Dependencies and owners | Module 03: keep the first page short | Pending |
 | 0.3 | 2026-12-01 | 03 | Clean-up shares only the SOP-approval blocker; work packages show who does the work and who approves; Friday items labelled Storyboard and Planned / not verified; fired risks point to the stop rules; page-text unknown linked to row 17; third person throughout | Pre-tag review; Module 01 labels; Module 03 exercise 2 step 4 | Pending |
 | 0.4 | 2026-12-02 | 05 | WP3 accountable owner reads "Customer security (assumed: legal lead)" | Role boundaries v0.9; review pass | Pending |
+| 0.5 | 2026-12-02 | 05 | At a glance block added; the superseded-SOP stop rule applies when it is served as current, so G12's labelled version comparison is not a stop; the continue rule adds WP2, an open blocker in the register; version line date matches the change log | Module 03 ("Old guidance must not be served as current"); Module 04 G12; review pass | Pending |

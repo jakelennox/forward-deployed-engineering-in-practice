@@ -72,6 +72,10 @@ def main():
             fail(f"{p.relative_to(root)}: no version line"); continue
         if not rows or rows[-1] != v.group(1):
             fail(f"{p.relative_to(root)}: version {v.group(1)} != last change-log row {rows[-1] if rows else 'none'}")
+        vdate = re.search(r"\*\*Version\*\*: 0\.\d+ draft, (\d{4}-\d{2}-\d{2})", t)
+        dates = re.findall(r"(?m)^\| 0\.\d+ \| (\d{4}-\d{2}-\d{2})", t)
+        if vdate and dates and vdate.group(1) != dates[-1]:
+            fail(f"{p.relative_to(root)}: version date {vdate.group(1)} != last change-log date {dates[-1]}")
         key = lambda r: tuple(int(x) for x in r.split("."))  # 0.10 follows 0.9
         if rows != sorted(rows, key=key):
             fail(f"{p.relative_to(root)}: change-log rows out of order")
