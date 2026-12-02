@@ -1,6 +1,13 @@
 # 0001: Permission-aware policy pilot
 
-- [*Decision* | *Source*: No source] **Version**: 0.3 draft, 2026-12-02; each change is listed in the [change log](#change-log).
+- [*Decision* | *Source*: No source] **Version**: 0.4 draft, 2026-12-02; each change is listed in the [change log](#change-log).
+- [*Decision* | *Source*: Module 05] **At a glance**: what this record decides and what would reopen it.
+  - **Purpose**: records why the pilot recommends the local PostgreSQL-first slice with hybrid search, and the observable triggers that would reopen the choice.
+  - **Decision needed**: the sponsor approves the scope, the legal lead, Lena Vogel, the data flow, and the platform team lead (to confirm) the operation (question log rows 8, 9, 12); no date is set.
+  - **Status**: proposed; approval pending.
+  - **Top blockers**: no company login connected (row 4); data flow not approved (row 8); no team has agreed to operate the service (row 9).
+  - **Changed in this version**: the retrieval probe set is defined in the evaluation plan and linked from here.
+  - **Handover reader**: the next engineer or operating team deciding whether to change the search method or the deployment.
 - [*Approval pending* | *Approver*: Sponsor for scope; legal lead for the data flow; platform team lead (to confirm) for operation | *Source*: Module 05, HF-INT-01 Q5, Q10] Status: Proposed; approval pending (question log rows 8, 9, 12).
 - [*Decision* | *Source*: Module 05] An architecture decision record (ADR) is a short note of one decision, its alternatives and when to revisit it. This one is written for a reader who was not in the room: the next engineer or operating team, who needs to know why the pilot is built this way and what would reopen the choice. Terms are in the [glossary](../glossary.md); open questions are tracked by row in the [question log](../discovery-question-log.md).
 
@@ -27,10 +34,9 @@
 - [*Approval pending* | *Approver*: Sponsor | *Source*: Module 03, Module 05] Recommend the local PostgreSQL-first slice for the lab, because it keeps the permission check inside the search and every document in Halyard, and still gives a cited answer rather than a list of documents. The [decomposition memo](../decomposition-memo.md) already recommends this route for the spike.
 - [*Requires customer validation* | *Owner*: Sponsor | *Source*: Module 05, HF-INT-01 Q3, Q4] Production promotion requires identity and source-owner approval: a verified company login (row 4) and the ops lead's written approval of the pilot SOP version (row 1).
 - [*Decision* | *Source*: Module 05] **Search method**: hybrid search (by meaning plus exact keywords), using pgvector and PostgreSQL's own keyword search. The expected effect is that lookups naming an exact SOP title, version or section (such as the version identifier the ops lead records for the handling SOP) find the right document more often than meaning-only search would. Reranking (a second pass that reorders results) is deferred, because it adds another model pass on constrained local inference.
-- [*Planned / not verified* | *Source*: Module 04, Module 05] **Evidence that would change the search method**: dense and hybrid search are compared on a 30-question synthetic retrieval probe set; if hybrid does not beat dense, dense is used; if retrieved_expected_doc on the probe set stays below 0.8, reranking is tested within the latency budget.
+- [*Planned / not verified* | *Source*: Module 04, Module 05] **Evidence that would change the search method**: dense and hybrid search are compared on the synthetic [retrieval probe set](../eval-plan.md#held-out-and-development-sets); if hybrid does not beat dense, dense is used; if retrieved_expected_doc on the probe set stays below 0.8, reranking is tested within the latency budget.
   - The probe set is development cases only, never the held-out acceptance set, so the comparison cannot tune the search to the release test ([dataset freeze](../eval-plan.md#dataset-freeze)).
-  - It mixes exact lookups (SOP title, version and section) with paraphrased questions, because hybrid search is expected to help the first kind and not the second.
-  - Thirty questions, not the [pilot release set](../eval-plan.md#pilot-release-set)'s 5 retrieval cases, because on 5 cases one miss moves the rate by 0.2.
+  - Its mix of exact lookups and paraphrased questions matters here, because hybrid search is expected to help the first kind and not the second; its size and owner are in the evaluation plan.
 - [*Decision* | *Source*: Module 03, Module 05] **Not yet covered**: production identity, operation after handover, CRM tools, ticket summaries, the MCP server and the HTTP API. If the spike's stop rule fires, non-generative source search over approved versions is the fallback, and any reply served by plain search during a model outage carries an explicit degraded flag, so a temporary failure is never mistaken for a deliberately simpler design.
 
 ## Consequences
@@ -48,7 +54,7 @@
 ## Revisit triggers
 - [*Decision* | *Source*: Module 04, Module 05] Each trigger is observable, and any one reopens this decision:
   - **Latency budget missed**: p95 above the proposed 5 seconds over any pilot week.
-  - **Retrieval below threshold**: retrieved_expected_doc below 0.8 on the 30-question retrieval probe set after the hybrid and reranking comparison.
+  - **Retrieval below threshold**: retrieved_expected_doc below 0.8 on the retrieval probe set after the hybrid and reranking comparison.
   - **Indexing limit**: a full re-index cannot finish within the maximum delay the ops lead agrees for retiring an old policy version (row 3).
   - **Deployment constraint changed**: the legal lead approves a hosted data flow (row 8), or the platform team declines to operate the service (row 9).
   - **Cache crosses a boundary**: any cached citation served to a principal other than the one it was saved for, in a test or in use.
@@ -62,3 +68,4 @@
 | 0.1 | 2026-12-02 | 05 | First version: context, three options with constraint-tied advantages and drawbacks, decision and search method, consequences, verification and observable revisit triggers; cache design added after the citation cache leak tabletop | Module 05; HF-INT-01 Q1 to Q5, Q7, Q8, Q10; question log rows 1, 3, 4, 8, 9, 12, 19 | Pending |
 | 0.2 | 2026-12-02 | 05 | Dense and hybrid compared on a stated 30-question synthetic retrieval probe set (development cases only), which also carries the 0.8 revisit trigger; hybrid example names an SOP version identifier, not the injection file; verification cites the pilot release set; ops lead approves each stage, customer IT (assumed: platform team) makes the change | Module 04 dataset freeze; evaluation plan v0.4; question log row 20; pull request review | Pending |
 | 0.3 | 2026-12-02 | 05 | Owner strings follow the owner vocabulary in role boundaries v0.9 ("Ops lead", "Customer security (assumed: legal lead)", "platform team lead (to confirm)") | Role boundaries v0.9; review pass | Pending |
+| 0.4 | 2026-12-02 | 05 | At a glance block added; the retrieval probe set's size, owner and mix move to the evaluation plan, their single home, and are linked from here | Evaluation plan v0.7; review pass | Pending |
