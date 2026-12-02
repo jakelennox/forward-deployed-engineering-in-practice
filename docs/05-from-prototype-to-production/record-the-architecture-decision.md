@@ -29,6 +29,26 @@ git add README.md docs/production-readiness-plan.md docs/adr/0001-permission-awa
 git commit -q -m "05-from-prototype-to-production: add ADR 0001 and citation cache leak tabletop" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ~~~
 
+Pre-tag check, final commit, push, pull request and end of module:
+
+~~~bash
+for f in production-readiness-plan adr/0001-permission-aware-policy-pilot discovery-question-log business-context; do printf '%s: %s commits, %s rows, %s\n' $f "$(git log --follow --oneline -- docs/$f.md | wc -l | tr -d ' ')" "$(awk '/^## Change log/{f=1} f && /^\| 0\.[0-9]/{n++} END{print n}' docs/$f.md)" "$(grep -o -m1 '\*\*Version\*\*: [0-9.]* draft' docs/$f.md)"; done
+gitleaks git --redact -v . 2>&1 | tail -3 | sed 's/\x1b\[[0-9;]*m//g'
+gitleaks dir --redact . 2>&1 | tail -1 | sed 's/\x1b\[[0-9;]*m//g'
+git add -u
+git commit -q -m "05-from-prototype-to-production: record push, pull request and tag commands; update CLAUDE.md status" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+git push -u origin 05-from-prototype-to-production
+gh pr create --base main --head 05-from-prototype-to-production --title "05-from-prototype-to-production: production readiness plan and architecture decision" --body-file pr-body.md
+# end of module, after the engineer approves the pull request
+git switch main
+git merge --ff-only 05-from-prototype-to-production
+git tag module-05
+git push origin main
+git push origin module-05
+git ls-remote --tags origin
+gh pr view 05-from-prototype-to-production --json state
+~~~
+
 ## Results
 Artefacts: [docs/adr/0001-permission-aware-policy-pilot.md](../adr/0001-permission-aware-policy-pilot.md) v0.1 and the [tabletop section](../production-readiness-plan.md#tabletop-citation-cache-leak) of the readiness plan v0.2.
 
@@ -88,6 +108,15 @@ $ gitleaks dir --redact . 2>&1 | tail -1 | sed 's/\x1b\[[0-9;]*m//g'
 9:51AM INF no leaks found
 ~~~
 
+Pre-tag check: each versioned file changed in this module has one change-log row per commit that changed its content (the older files have one commit more than rows, the module 03 commit that added the change logs), and each version line equals its latest row:
+
+~~~text
+production-readiness-plan: 2 commits, 2 rows, **Version**: 0.2 draft
+adr/0001-permission-aware-policy-pilot: 1 commits, 1 rows, **Version**: 0.1 draft
+discovery-question-log: 7 commits, 6 rows, **Version**: 0.6 draft
+business-context: 10 commits, 9 rows, **Version**: 0.9 draft
+~~~
+
 Decision: no-go. The legal filename shown from the cache is a leak, so the better average correctness after the upgrade cannot offset it.
 
 Where each Done When item for this exercise is met:
@@ -103,4 +132,4 @@ Where each Done When item for this exercise is met:
 - *Why a row was added*: the ACLs row already asks for caches to follow the permission rules, so it would have caught the flaw at the first release. It is checked once at a stage gate, and no row tied a model, prompt or index change to cache invalidation and a re-run, so the change control row fills that gap. The fix also stops a cache from serving a superseded policy version after an update, Halyard's second worst failure.
 - *"Ends in no-go"*: the course's step lists Decision first among the six lines, while Done When says the section "ends in no-go". The Decision line comes first and a closing Outcome line repeats the no-go, so the section meets both readings.
 - *Search method*: hybrid search is the embedded engineer's expectation, not a measured result; the ADR names the comparison on the frozen golden set that would replace it.
-- *Push and tag*: the exercise says to commit, push and then tag. The branch is pushed once both exercises are committed and reviewed as a pull request into main; the tag `module-05` follows the engineer's approval, as the repository's module routine requires.
+- *Push and tag*: the commands after the final commit are recorded before they run, so their output is not shown here; the pull request description is passed from a local file outside the repository. The exercise says to commit, push and then tag. The branch is pushed once both exercises are committed and reviewed as a pull request into main; the tag `module-05` follows the engineer's approval, as the repository's module routine requires.

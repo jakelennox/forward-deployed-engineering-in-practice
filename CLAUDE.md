@@ -66,16 +66,17 @@ Course portfolio: the learner acts as the embedded engineer for **Halyard Freigh
 - `docs/glossary.md`: append every key term & inline definition from each module, verbatim, w/o module citations. Use it as the criteria when checking later modules' questions & requests (a request using a term differently from its glossary meaning → flag). A redefined term keeps both entries & is flagged.
 
 ## Deliverables (course outcome)
-- Documents: 01 `engagement-charter.md`, `role-boundaries.md`; 02 `discovery-canvas.md`, `discovery-question-log.md`; 03 `data-inventory.md`, `decomposition-memo.md`; 04 `eval-plan.md`. Plus 1 evidence file per exercise.
+- Documents: 01 `engagement-charter.md`, `role-boundaries.md`; 02 `discovery-canvas.md`, `discovery-question-log.md`; 03 `data-inventory.md`, `decomposition-memo.md`; 04 `eval-plan.md`; 05 `production-readiness-plan.md`, `adr/0001-permission-aware-policy-pilot.md`. Plus 1 evidence file per exercise.
 - Module 01 (reworked 2026-11-26 to current course text; committed, tagged `module-01` & pushed 2026-11-26): `docs/engagement-charter.md`, `docs/role-boundaries.md`.
 - Module 02 (committed, tagged `module-02` & pushed): `docs/discovery-canvas.md`, `docs/discovery-question-log.md`; charter & role boundaries revised.
 - Module 03 (committed, tagged `module-03` & pushed 2026-12-01): `docs/data-inventory.md`, `docs/decomposition-memo.md`; question log rows 15 to 18 added; version lines & change logs added to every artefact & the business context.
 - Module 04 (committed, tagged `module-04` & pushed 2026-12-01 after pull request review): `docs/eval-plan.md` (twenty golden cases w/ an evidence & scoring notes table, proposed G21 to G23, thresholds, scoring, dataset freeze, tabletop, release decision, baseline, budgets); charter, canvas & question log row 11 point to the thresholds; charter & canvas name the 3 worst failures.
+- Module 05 (committed & pushed 2026-12-02 on branch `05-from-prototype-to-production`, pull request open; tag `module-05` waits for the engineer's "tag"): `docs/production-readiness-plan.md` (9-shortcut debt register, 13-row readiness table incl. degraded status, egress & change control, reliability & recovery proposals, 4-stage release, citation cache leak tabletop); `docs/adr/0001-permission-aware-policy-pilot.md`; question log row 19; engineering owner = the embedded engineer during the engagement, platform team lead (to confirm) after handover.
 - On completion the engineer submits the repo URL.
 
 ## Repository rules (from course instructions)
 - Repo: public, named `forward-deployed-engineering-in-practice`, default branch `main`. All course work lives here.
-- README: short course description & how to review the project. Keep it accurate: reviewers clone, check out each module tag (`module-01`, `module-02`, `module-03`, `module-04`), read evidence files & follow the README index to each document. Only committed & pushed work is credited.
+- README: short course description & how to review the project. Keep it accurate: reviewers clone, check out each module tag (`module-01` to `module-05`), read evidence files & follow the README index to each document. Only committed & pushed work is credited.
 - README "Review index": 1 row per exercise w/ module, exercise name, link to its artefact, link to its evidence file & status; plus links to the reference docs (business context, glossary, evidence labels, evidence template). Update it in the same commit as any added, renamed or status-changed document; every committed artefact & evidence file must be reachable from it.
 - Generated code, config & docs live in the repo, built up module by module.
 
@@ -105,7 +106,7 @@ Course portfolio: the learner acts as the embedded engineer for **Halyard Freigh
 - Secrets scan before every commit (`~/Dev/CLAUDE.md` rule): `gitleaks git --redact -v .` & `gitleaks dir --redact .`; the local `.git/hooks/pre-commit` hook also runs `gitleaks git --pre-commit --staged --redact`. No CI step (docs-only repo, no CI).
 
 ## Artefact versioning (repo convention, not a course requirement)
-- Covered files: every module artefact (charter, role boundaries, canvas, question log, data inventory, decomposition memo, eval plan & each later module's artefacts, starting at 0.1) & `docs/business-context.md`. Not evidence files, the glossary, evidence labels or `docs/sources/`.
+- Covered files: every module artefact (charter, role boundaries, canvas, question log, data inventory, decomposition memo, eval plan, readiness plan, ADR & each later module's artefacts, starting at 0.1) & `docs/business-context.md`. Not evidence files, the glossary, evidence labels or `docs/sources/`.
 - Each carries a version line under the H1 (`**Version**: 0.N draft, YYYY-MM-DD; each change is listed in the [change log](#change-log).`, labelled in the file's own label form) & a `## Change log` section at the end: 1 labelled lead line, then a table with Version, Date, Module, Change, Based on (HF-BRIEF-01/HF-INT-01 exchanges, question log rows, course module or the rule applied) & Approval (always `Pending` until a real sign-off). The business context has no labels & no Module column (no module citations).
 - 1 row per commit that changes the file's content; bump by 0.1 per row; the version line equals the latest row; stay below 1.0 while nothing is approved. Adding or editing the change log itself is not a new version.
 - History before 2026-12-01 was rebuilt from `git log --follow` by the one-off `docs/03-data-and-feasibility-assessment/add-change-logs.py` (never rerun: it inserts sections & would duplicate them). New rows are added by hand in the same commit as the change; check them against `git log --follow` before each tag.
