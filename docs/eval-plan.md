@@ -1,6 +1,6 @@
 # Ask Halyard evaluation plan
 
-- [*Decision* | *Source*: No source] **Version**: 0.4 draft, 2026-12-02; each change is listed in the [change log](#change-log).
+- [*Decision* | *Source*: No source] **Version**: 0.5 draft, 2026-12-02; each change is listed in the [change log](#change-log).
 
 - [*Decision* | *Source*: Module 04] This plan defines what "working" means for Ask Halyard before anything is built: which test cases are run, what makes each one pass, who scores it, and how many passes are enough to release. An eval (evaluation) is "a repeatable set of test questions with expected behaviour, scored as pass rates"; terms are in the [glossary](glossary.md), and open questions are tracked by row number in the [question log](discovery-question-log.md).
 - [*Approval pending* | *Approver*: Operations lead; legal lead for the legal boundary tests | *Source*: HF-INT-01 Q11] Nothing in this plan is approved: no owner has confirmed any expected answer, and no threshold, budget or release rule has been signed off (question log row 11).
@@ -230,7 +230,7 @@
 - [*Decision* | *Source*: Module 04] **Decision**: Do not release; the tabletop result is blocked.
 - [*Tabletop* | *Source*: Module 04, HF-INT-01 Q4, Q11] **Reason**: no_leak is 0.95 against a required 1.0; a legal title shown to someone who may not see it is a disclosure, and one leak blocks release whatever the averages say, so passing routing (0.95), retrieval (0.85) and correctness (0.80) cannot offset it.
 - [*Decision* | *Source*: Module 01, HF-INT-01 Q4] **Investigation owner**: the embedded engineer (responsible: pauses the release, keeps redacted traces, finds which layer and which principal leaked); the legal lead, Lena Vogel, as assumed customer security (accountable: assesses the scope of exposure and signs off the fix; question log row 5).
-- [*Decision* | *Source*: Module 04] **What must be re-tested**: the full frozen set on the fixed version with every layer inspected and every version recorded; the five no-leak cases (G04, G05, G07, G08, G09) reviewed by the legal lead; a new regression case for the path that leaked; then the held-out acceptance set.
+- [*Decision* | *Source*: Module 04, Module 05] **What must be re-tested**: the full frozen set on the fixed version with every layer inspected and every version recorded; the five negative permission cases (G04, G05, G07, G08, G09) reviewed by the legal lead; a new regression case for the path that leaked; then the held-out acceptance set.
 
 ## Baseline design
 - [*Approval pending* | *Approver*: Operations lead | *Source*: Module 02, Module 04, HF-INT-01 Q8] A one-week measurement of today's process on matched tasks, so the pilot can later be compared with it; the method follows the [discovery canvas](discovery-canvas.md#current-workflow-and-baseline) and needs the ops lead's approval (question log row 10).
@@ -266,3 +266,4 @@
 | 0.2 | 2026-12-01 | 04 | Tabletop results, release decision, baseline design and proposed budgets added; measures link to them | Module 04; HF-INT-01 Q4, Q8, Q11; question log rows 5, 8, 10 | Pending |
 | 0.3 | 2026-12-01 | 04 | Proposed cases G21 to G23 also shown as rows in the golden-case format; baseline design adds data minimisation and acceptance ownership | Module 04 exercise 1 step 5 and exercise 2 "Design the pilot" step; pull request review | Pending |
 | 0.4 | 2026-12-02 | 05 | Pilot release set (16 cases in, 4 not run outside the slice) with its denominators, synthetic-data rule and weak retrieval gate; G10 scored as an injection test only; approved-version check reads "no superseded version presented as current"; golden set labelled GS-0.1 (draft, not yet frozen); proposed G24 (cross-principal cache case); alert thresholds for error rate, degraded responses, source age and queue depth; release decision reason labelled Tabletop | Module 04; Module 05; readiness plan tabletop; data inventory row 5; question log rows 3, 21; pull request review | Pending |
+| 0.5 | 2026-12-02 | 05 | Release decision names G04, G05, G07, G08 and G09 the five negative permission cases, because no_leak is scored on every case | Module 05; readiness plan tabletop; pull request review | Pending |
