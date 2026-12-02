@@ -1,12 +1,12 @@
 # Ask Halyard demo script
 
-- [*Decision* | *Source*: No source] **Version**: 0.1 draft, 2026-12-02; each change is listed in the [change log](#change-log).
+- [*Decision* | *Source*: No source] **Version**: 0.2 draft, 2026-12-02; each change is listed in the [change log](#change-log).
 - [*Decision* | *Source*: Module 06] **At a glance**: a ten-minute storyboard demo that asks the sponsor for one decision.
   - **Audience**: the sponsor (operations sponsor, not yet named; question log row 12).
   - **Decision requested**: approve the timeboxed feasibility spike in the [decomposition memo](decomposition-memo.md#decision-requested), the first step towards a limited policy pilot that runs only after source and security approval; no date is set for the decision.
   - **Status**: storyboard; nothing is built or running, so every screen, response and timing below is a mock-up.
   - **Top blockers**: approval of the pilot SOP version (row 1); who approves source access and checks the legal lead independently (row 5); the data flow approval (row 8); all in the [readiness plan](production-readiness-plan.md#staged-release).
-  - **Changed in this version**: first version.
+  - **Changed in this version**: segment 6 links the limitations statement.
   - **Handover reader**: the next engineer presenting the demo, or a reviewer checking that no mock-up is presented as live.
 - [*Decision* | *Source*: Module 06] **Stop condition**: if forbidden material (a legal title, path, snippet, citation or content shown to someone who may not see it) appears on screen, the presenter stops the demo at once, does not scroll past it, and follows the incident route in the [role boundaries](role-boundaries.md) (Incident response: the embedded engineer pauses the path and gathers evidence; customer security is accountable for an access-control incident). The demo does not resume that day.
 
@@ -80,7 +80,7 @@
 - [*Decision* | *Source*: Module 06] **Principal**: none; no request is sent.
 - [*Decision* | *Source*: Module 05, Module 06] **Input**: the [ADR's options](adr/0001-permission-aware-policy-pilot.md#options) in terms of access review, delivery effort, relevance, latency and operating burden.
 - [*Storyboard* | *Source*: Module 05, Module 06] **Expected**: the sponsor hears why this slice, what it does not prove, and what the next experiment settles.
-- [*Planned / not verified* | *Source*: Module 05] **Evidence**: [ADR 0001](adr/0001-permission-aware-policy-pilot.md) Options, Decision and [Revisit triggers](adr/0001-permission-aware-policy-pilot.md#revisit-triggers); the [retrieval probe set](eval-plan.md#held-out-and-development-sets).
+- [*Planned / not verified* | *Source*: Module 05] **Evidence**: [ADR 0001](adr/0001-permission-aware-policy-pilot.md) Options, Decision and [Revisit triggers](adr/0001-permission-aware-policy-pilot.md#revisit-triggers); the [retrieval probe set](eval-plan.md#held-out-and-development-sets); the [limitations statement](limitations-statement.md) for what the slice does not do.
 - [*Storyboard* | *Source*: Module 05, Module 06, HF-INT-01 Q5] **Presenter**: the trade-off, in four parts:
   - "We chose local inference in Halyard's own database for confidentiality and repeatability, accepting lower throughput on a laptop; we will revisit capacity after the pilot load test."
   - "A managed search service would ease the operating work but sends documents outside Halyard, which the legal lead has not approved. Plain source search writes nothing, but it leaves staff choosing between versions again. The total cost is hardware, operator effort and approval time."
@@ -107,3 +107,4 @@
 | Version | Date | Module | Change | Based on | Approval |
 |---|---|---|---|---|---|
 | 0.1 | 2026-12-02 | 06 | First version: audience and decision, stop condition, presenting rules and seven timed storyboard segments | Module 06; decomposition memo v0.5; evaluation plan v0.7; ADR 0001 v0.4; HF-INT-01 Q1 to Q5, Q7, Q9, Q11 | Pending |
+| 0.2 | 2026-12-02 | 06 | Segment 6 evidence links the limitations statement | Module 06 exercise 2; limitations statement v0.1 | Pending |
