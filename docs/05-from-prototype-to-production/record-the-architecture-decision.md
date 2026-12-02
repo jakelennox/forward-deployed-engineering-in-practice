@@ -10,6 +10,7 @@ Record why the first policy pilot uses permission-aware retrieval in Halyard's o
 4. Rewrote the revisit triggers so each one can be observed: a missed latency budget, retrieval below threshold, a re-index slower than the agreed retirement delay, a changed deployment constraint, and a cached citation served across principals.
 5. Added the [citation cache leak tabletop](../production-readiness-plan.md#tabletop-citation-cache-leak) to the readiness plan, with the six required lines, the row that should have caught the leak and a closing outcome line.
 6. Answered the design question: the ACLs row covers caches at a stage gate but nothing re-ran it after a model change, so a "Change control: model, prompt, index and cache" row was added to the [readiness table](../production-readiness-plan.md#readiness-table), and the ADR's Consequences and Revisit triggers now describe the cache design. The plan rose to v0.2, and the README review index gained this exercise's row.
+7. After the pull request review, the ADR rose to v0.2 (commit 3f444d6): dense and hybrid search are compared on a stated 30-question synthetic retrieval probe set, which also carries the 0.8 revisit trigger; the hybrid example names an SOP version identifier instead of the injection file; Verification cites the [pilot release set](../eval-plan.md#pilot-release-set); Consequences say the ops lead approves each stage and customer IT (assumed: platform team; question log row 20) makes the change. The tabletop's re-test now names the five negative permission cases and the cache case as proposed G24 in the [evaluation plan](../eval-plan.md#proposed-cases), joining in GS-0.2 after review (plan v0.3, commit 99786e3).
 
 ## Commands
 The ADR was written in an editor. The tabletop, the change control row and the ADR's cache lines were added with a short Python script whose text is the new lines, visible in this commit's diff. These are the checks, secrets scan and commit:
@@ -50,7 +51,7 @@ gh pr view 05-from-prototype-to-production --json state
 ~~~
 
 ## Results
-Artefacts: [docs/adr/0001-permission-aware-policy-pilot.md](../adr/0001-permission-aware-policy-pilot.md) v0.1 and the [tabletop section](../production-readiness-plan.md#tabletop-citation-cache-leak) of the readiness plan v0.2.
+Artefacts: [docs/adr/0001-permission-aware-policy-pilot.md](../adr/0001-permission-aware-policy-pilot.md) v0.2 and the [tabletop section](../production-readiness-plan.md#tabletop-citation-cache-leak) of the readiness plan v0.3 (the outputs below were taken at v0.1 and v0.2; the review revision changed no heading, option, trigger name or tabletop line name).
 
 The ADR's headings, an advantage and a drawback for each option, and five observable revisit triggers:
 
@@ -117,6 +118,19 @@ discovery-question-log: 7 commits, 6 rows, **Version**: 0.6 draft
 business-context: 10 commits, 9 rows, **Version**: 0.9 draft
 ~~~
 
+The same check after the review revision, run on every versioned file the revision changed, before the final evidence commit:
+
+~~~text
+eval-plan: 4 commits, 4 rows, **Version**: 0.4 draft
+data-inventory: 4 commits, 3 rows, **Version**: 0.3 draft
+role-boundaries: 9 commits, 8 rows, **Version**: 0.8 draft
+discovery-question-log: 8 commits, 7 rows, **Version**: 0.7 draft
+engagement-charter: 10 commits, 9 rows, **Version**: 0.9 draft
+discovery-canvas: 6 commits, 5 rows, **Version**: 0.5 draft
+production-readiness-plan: 3 commits, 3 rows, **Version**: 0.3 draft
+adr/0001-permission-aware-policy-pilot: 2 commits, 2 rows, **Version**: 0.2 draft
+~~~
+
 Decision: no-go. The legal filename shown from the cache is a leak, so the better average correctness after the upgrade cannot offset it.
 
 Where each Done When item for this exercise is met:
@@ -131,5 +145,6 @@ Where each Done When item for this exercise is met:
 - *The model upgrade was not the cause*: the leak came from a cache keyed without the principal, and the upgrade only exposed it. Rolling back the model would have left the leaked copy in place, which is why the tabletop keeps configuration rollback and cache invalidation as separate steps.
 - *Why a row was added*: the ACLs row already asks for caches to follow the permission rules, so it would have caught the flaw at the first release. It is checked once at a stage gate, and no row tied a model, prompt or index change to cache invalidation and a re-run, so the change control row fills that gap. The fix also stops a cache from serving a superseded policy version after an update, Halyard's second worst failure.
 - *"Ends in no-go"*: the course's step lists Decision first among the six lines, while Done When says the section "ends in no-go". The Decision line comes first and a closing Outcome line repeats the no-go, so the section meets both readings.
-- *Search method*: hybrid search is the embedded engineer's expectation, not a measured result; the ADR names the comparison on the frozen golden set that would replace it.
+- *Search method*: hybrid search is the embedded engineer's expectation, not a measured result; the ADR names the comparison that would replace it, on a 30-question synthetic retrieval probe set of development cases. The pilot release set has only 5 retrieval cases, where one miss moves the rate by 0.2, and the held-out acceptance set may not be used for tuning (the evaluation plan's [dataset freeze](../eval-plan.md#dataset-freeze)), so neither can carry the comparison.
+- *The memo's option scores*: the [decomposition memo](../decomposition-memo.md#options) scores clean-up 12 and retrieval 11 in total, yet recommends retrieval. The memo itself resolves this: retrieval adds the page-cited answer and safe abstention that clean-up cannot give, and a score cannot outweigh a blocker. This ADR adds the reasons tied to Halyard's constraints (permission check inside the query, nothing leaving Halyard). The memo's table is unchanged, because the repository revises earlier-module artefacts only where new course content supersedes a line, and module 05 compares a different set of options.
 - *Push and tag*: the commands after the final commit are recorded before they run, so their output is not shown here; the pull request description is passed from a local file outside the repository. The exercise says to commit, push and then tag. The branch is pushed once both exercises are committed and reviewed as a pull request into main; the tag `module-05` follows the engineer's approval, as the repository's module routine requires.
