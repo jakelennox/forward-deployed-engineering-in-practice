@@ -43,6 +43,16 @@ Key terms defined by the course, copied verbatim from the course text saved loca
 | Source locator | Document plus page, or sheet plus cell |
 | p50 / p95 latency | Typical response time, and the time the slowest 5% exceed |
 | Token | The unit of text that models process and charge by |
+| Prototype debt | A shortcut that was fine for an experiment and unsafe for real use |
+| Trust boundary | A line where requests or data pass between something you control and something you do not |
+| Chokepoint | The single place every search passes through, so one check protects everything |
+| Cache | Saved copies of earlier results kept for speed |
+| Observability | The signals that show how the service behaves |
+| Redact | Remove personal or confidential text before storing or sharing |
+| ADR | Architecture decision record, a short note of a decision, its alternatives and when to revisit it |
+| Dense, hybrid and reranked search | Search by meaning; by meaning plus exact keywords; and a second pass that reorders results |
+| Shadow evaluation | Running the assistant on real questions without showing users its answers |
+| Rollback | Returning to the last known good configuration |
 
 ## Terms defined in the course text
 
@@ -77,6 +87,19 @@ Key terms defined by the course, copied verbatim from the course text saved loca
 | Outcome (measure) | Did the business get the benefit? |
 | Behaviour (measure) | Did the assistant do the right thing? |
 | System (measure) | Is the service healthy and affordable? |
+| SSO | single sign-on, the company login |
+| Non-generative source-search interface | plain search with no model writing answers |
+| Durable state and bounded retries | Work survives a restart; failures retry a limited number of times |
+| Idempotency | Doing a step twice gives the same result as once |
+| Dead-letter handling | Jobs that keep failing are set aside |
+| Reconciliation | Counts match between source and store |
+| Deletion and revocation | Removed files and removed access take effect everywhere |
+| Timeouts and size limits | Nothing waits for ever or accepts unlimited input |
+| Degraded status | Honest reporting when a part is down |
+| Backpressure | Callers wait when the system is full |
+| Recovery time objective | How quickly service returns |
+| Recovery point objective | How much data loss is acceptable |
+| Restore rehearsal | Actually restoring from backup |
 
 ## Terms with more than one meaning
 

@@ -21,7 +21,7 @@ Each module's documents and the evidence file for each exercise. Check out the m
 | 04 | Design twenty golden questions | [Evaluation plan](docs/eval-plan.md) | [design-twenty-golden-questions.md](docs/04-defining-success-with-evals/design-twenty-golden-questions.md) | Draft v0.3, every case blocked until owners approve gold; thresholds not signed off | [module-03 to module-04](https://github.com/jakelennox/forward-deployed-engineering-in-practice/compare/module-03...module-04) |
 | 04 | Make a release decision | [Evaluation plan: tabletop and release decision](docs/eval-plan.md#tabletop-results) | [make-a-release-decision.md](docs/04-defining-success-with-evals/make-a-release-decision.md) | Draft v0.3, tabletop only: release blocked; baseline and budgets approval pending | [module-03 to module-04](https://github.com/jakelennox/forward-deployed-engineering-in-practice/compare/module-03...module-04) |
 
-Reference documents, updated each module: [Business context](docs/business-context.md) (v0.8), [glossary](docs/glossary.md), [evidence labels](docs/evidence-labels.md); [evidence template](docs/evidence-template.md).
+Reference documents, updated each module: [Business context](docs/business-context.md) (v0.9), [glossary](docs/glossary.md), [evidence labels](docs/evidence-labels.md); [evidence template](docs/evidence-template.md).
 
 ## Repository conventions
 
