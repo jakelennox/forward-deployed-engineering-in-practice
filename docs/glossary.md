@@ -53,6 +53,16 @@ Key terms defined by the course, copied verbatim from the course text saved loca
 | Dense, hybrid and reranked search | Search by meaning; by meaning plus exact keywords; and a second pass that reorders results |
 | Shadow evaluation | Running the assistant on real questions without showing users its answers |
 | Rollback | Returning to the last known good configuration |
+| Storyboard | A mock-up of a screen or response |
+| Tabletop | A walk-through on paper with simulated numbers |
+| Recorded fallback | An earlier captured result shown with its date and version, never presented as live |
+| Degraded | The service is running with a part unavailable and says so |
+| Trade-off | A choice with options, consequences and a revisit trigger |
+| Revisit trigger | The event that reopens a decision |
+| Local inference | Running the model on your own machine instead of sending text to a provider |
+| Throughput | How many requests can be served in a given time |
+| Lexical search | Matching exact words or codes |
+| Limitation | A stated constraint with user impact, mitigation, owner and removal condition |
 
 ## Terms defined in the course text
 

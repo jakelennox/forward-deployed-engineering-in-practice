@@ -14,7 +14,8 @@ from pathlib import Path
 ARTEFACTS = [
     "engagement-charter.md", "role-boundaries.md", "discovery-canvas.md",
     "discovery-question-log.md", "data-inventory.md", "decomposition-memo.md",
-    "eval-plan.md", "production-readiness-plan.md",
+    "eval-plan.md", "production-readiness-plan.md", "demo-script.md",
+    "limitations-statement.md",
 ]
 LABELS = []  # read from docs/evidence-labels.md at run time, so it never drifts
 

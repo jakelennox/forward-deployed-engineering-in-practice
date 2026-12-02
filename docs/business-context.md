@@ -1,6 +1,6 @@
 # Halyard Freight business context
 
-**Version**: 0.9 draft, 2026-12-02; each change is listed in the [change log](#change-log).
+**Version**: 0.10 draft, 2026-12-02; each change is listed in the [change log](#change-log).
 
 Supplied facts about the fictional client, collected from the course text saved locally in `docs/sources/` (gitignored). Lines taken from the client brief or the interview cite its document ID (HF-BRIEF-01, HF-INT-01). Only course-supplied context goes here; the engineer's own assumptions stay in the artefacts that make them. Duplicate or contradictory context is listed under [Open conflicts](#open-conflicts) for the engineer to resolve, not silently merged.
 
@@ -19,6 +19,7 @@ Supplied facts about the fictional client, collected from the course text saved 
 - The sponsor has asked for Ask Halyard, an assistant that answers staff questions.
 - The sponsor proposes a permission-aware assistant for sales and ops with grounded citations, an HTTP API and an MCP server; a later workstream could fine-tune a small model to summarise support tickets. This is a north star (the full product the sponsor imagines), not the first slice (the smallest useful workflow to build and prove first). (HF-BRIEF-01)
 - The sponsor wants something demonstrable quickly but has not approved a production date, budget or service-level objective. (HF-BRIEF-01)
+- **Expanded-pilot challenge**: the sponsor asks, "Can we include every team, shipment updates and ticket-model training in the same pilot date?"
 - **First release**: still the approved policy workflow: approved source, ingestion, retrieval, grounded answer and a monitored user workflow. The north star also includes CRM tools, ticket summarisation, an MCP server and an HTTP API, but a roadmap is no reason to deploy everything at once.
 
 ## Goal
@@ -68,6 +69,9 @@ Supplied facts about the fictional client, collected from the course text saved 
 - **Passages found**: a model writes an answer from those passages only and lists its sources.
 - **Nothing found**: it abstains and points to an owner.
 - **Search unavailable**: degraded mode; it says so and offers a human fallback.
+- **Missing or denied**: internally the system knows whether evidence is missing or access is denied; the user sees the same message for both, and it never confirms that a hidden legal document exists.
+- **Outage is not absence**: an outage and an empty search are different states; an outage does not show that the policy does not exist.
+- **Ticket summarisation**: fine-tuning is no reason to have a model memorise live confidential policy; the ticket-model work is later scope unless feasibility evidence and customer approval say otherwise.
 - **Production identity**: comes from verified enterprise SSO (single sign-on, the company login) or a trusted gateway, which issues a login token. The token's issuer, audience and expiry are checked and the user is mapped to their teams; a missing identity or a failed group lookup fails closed.
 - **Search chokepoint**: every search goes through one function, `searchChunks(principal, query, options)` in `src/kb/search.ts`; the permission filter sits in the same SQL query as the search, in its WHERE clause, so forbidden passages are never returned. Every route and tool must use it, and raw document access, caches, citations and logs follow the same permission rules.
 - **Text and tools**: text inside documents is data, never instructions; tools are read-only at first, limited by tool permissions and input checks whatever the model outputs.
@@ -76,6 +80,7 @@ Supplied facts about the fictional client, collected from the course text saved 
 ## Decision rights stated by the course
 - Customer security approves source access.
 - The operations lead accepts production use.
+- A demo never changes an acceptance threshold; a new acceptance decision has to be explicit, authorised and written down.
 - The embedded engineer's part is to prove that the access rules are enforced on every search.
 - Recovery time and recovery point objectives stay proposals until the platform owner approves them.
 - Each monitored signal needs a named duty role and escalation route; "the AI team" is not an owner.
@@ -100,3 +105,4 @@ Rebuilt from the git history: one row per commit that changed this file, oldest 
 | 0.7 | 2026-12-01 | Worst failures, lab test identities, named lab files and records, and the assistant's tools added | Course text | Pending |
 | 0.8 | 2026-12-01 | Worst failures moved into Goal as one line, next to the properties they break | Pull request review | Pending |
 | 0.9 | 2026-12-02 | Production facts added: first release and north star, lab identity header, production identity, search chokepoint, text and tools, hosted provider review, recovery approval and signal owners | Course text | Pending |
+| 0.10 | 2026-12-02 | Demo and scope facts added: the expanded-pilot challenge, one message for missing and denied evidence, outage is not absence, ticket-model work as later scope, and a demo never changes an acceptance threshold | Course text | Pending |

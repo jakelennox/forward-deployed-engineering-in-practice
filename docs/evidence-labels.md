@@ -25,6 +25,9 @@ How the embedded engineer knows each statement. Each label names a kind of evide
 - The course's "planned" results use the `Planned / not verified` label.
 - The course's "not verified" status, written wherever only a plan exists, uses the `Planned / not verified` label; a register or readiness table's Status column may read "Not verified" under a lead line carrying that label.
 - The course's simulated results (numbers it supplies for a paper walk-through and asks to be labelled "simulated" or "tabletop") use the `Tabletop` label, on the section's lead line and on every line that states a simulated number.
+- The course's "storyboard" marking (a mock-up of a screen or response) uses the `Storyboard` label, and its "tabletop" marking (a walk-through on paper with simulated numbers) uses the `Tabletop` label; both are also course terms in the [glossary](glossary.md) with the same meaning.
+- A rehearsal held alone is written "self-review" in the text and one held with a real person "peer"; these are rehearsal statuses, not labels, and the line carries the label that fits its claim.
+- A "recorded fallback" (an earlier captured result shown with its date and version) is never presented as live; nothing has been captured for Ask Halyard, so no artefact shows one.
 - A module that adds, renames or changes a label is recorded here, and any conflict is flagged to the engineer.
 
 ## Labels
@@ -45,7 +48,7 @@ The label names and meanings are verbatim from module 01. The "First used" colum
 
 ## Provisional rules
 
-Not stated by the course; proposed by the embedded engineer to fill gaps in module 01. Re-checked against module 02 on 2026-11-30 and modules 03 and 04 on 2026-12-01 and module 05 on 2026-12-02 with no conflicts found; re-checked again with each new module, and any difference is flagged and the rule updated or dropped.
+Not stated by the course; proposed by the embedded engineer to fill gaps in module 01. Re-checked against module 02 on 2026-11-30 and modules 03 and 04 on 2026-12-01 and modules 05 and 06 on 2026-12-02 with no conflicts found; re-checked again with each new module, and any difference is flagged and the rule updated or dropped.
 
 - **Evidence strength**: Supplied fact over interview claim over assumption; where a measured and a claimed figure disagree, the measured one is used and the gap is flagged. Inferred from the label definitions ("nobody measured it"). (*Assumption* | *Owner*: Embedded engineer | *Source*: Module 01)
 - **Decision precedence**: The accountable role for the activity in [role-boundaries.md](role-boundaries.md) decides; the permission gate is never traded for speed or scope. The course says "the permission tests stay" and the reply "must keep the permission gate". (*Assumption* | *Owner*: Embedded engineer | *Source*: Module 01)

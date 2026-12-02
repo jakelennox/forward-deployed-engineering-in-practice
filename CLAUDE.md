@@ -1,7 +1,7 @@
 # Forward Deployed Engineering in Practice (course repo)
 
 Course portfolio: the learner acts as the embedded engineer for **Halyard Freight** (fictional mid-sized freight forwarder), delivering **Ask Halyard** (assistant that answers sales & operations staff questions w/ the current, approved answer & its source, showing each person only what they may see). Output is Markdown documents, plus small helper scripts committed next to the evidence file that runs them or in `docs/checks/`; no application code.
-- Deliverables: 01 `engagement-charter.md`, `role-boundaries.md`; 02 `discovery-canvas.md`, `discovery-question-log.md`; 03 `data-inventory.md`, `decomposition-memo.md`; 04 `eval-plan.md`; 05 `production-readiness-plan.md`, `adr/0001-permission-aware-policy-pilot.md`; plus 1 evidence file per exercise. On completion the engineer submits the repo URL.
+- Deliverables: 01 `engagement-charter.md`, `role-boundaries.md`; 02 `discovery-canvas.md`, `discovery-question-log.md`; 03 `data-inventory.md`, `decomposition-memo.md`; 04 `eval-plan.md`; 05 `production-readiness-plan.md`, `adr/0001-permission-aware-policy-pilot.md`; 06 `demo-script.md`, `limitations-statement.md` (the scope response & decision note live in the exercise 2 evidence); plus 1 evidence file per exercise. On completion the engineer submits the repo URL.
 - Tools: Git, a Markdown editor, a browser, gitleaks & Python for the check script. No npm, GPU, cloud subscription or paid model API.
 
 ## Naming & privacy
