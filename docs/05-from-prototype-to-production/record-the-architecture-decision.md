@@ -11,6 +11,7 @@ Record why the first policy pilot uses permission-aware retrieval in Halyard's o
 5. Added the [citation cache leak tabletop](../production-readiness-plan.md#tabletop-citation-cache-leak) to the readiness plan, with the six required lines, the row that should have caught the leak and a closing outcome line.
 6. Answered the design question: the ACLs row covers caches at a stage gate but nothing re-ran it after a model change, so a "Change control: model, prompt, index and cache" row was added to the [readiness table](../production-readiness-plan.md#readiness-table), and the ADR's Consequences and Revisit triggers now describe the cache design. The plan rose to v0.2, and the README review index gained this exercise's row.
 7. After the pull request review, the ADR rose to v0.2 (commit 3f444d6): dense and hybrid search are compared on a stated 30-question synthetic retrieval probe set, which also carries the 0.8 revisit trigger; the hybrid example names an SOP version identifier instead of the injection file; Verification cites the [pilot release set](../eval-plan.md#pilot-release-set); Consequences say the ops lead approves each stage and customer IT (assumed: platform team; question log row 20) makes the change. The tabletop's re-test now names the five negative permission cases and the cache case as proposed G24 in the [evaluation plan](../eval-plan.md#proposed-cases), joining in GS-0.2 after review (plan v0.3, commit 99786e3).
+8. Before the tag, ran the repository's new pre-tag checks (commits a3e6250, 83eb936 and this commit): the [check script](../checks/halyard_checks.py), the written checklist and gitleaks. The checks led to one owner vocabulary in [role boundaries](../role-boundaries.md) applied to every artefact, the cost-per-request budget labelled Assumption, and a security line for the nightly index snapshot in the [readiness plan](../production-readiness-plan.md#readiness-table).
 
 ## Commands
 The ADR was written in an editor. The tabletop, the change control row and the ADR's cache lines were added with a short Python script whose text is the new lines, visible in this commit's diff. These are the checks, secrets scan and commit:
@@ -33,6 +34,7 @@ git commit -q -m "05-from-prototype-to-production: add ADR 0001 and citation cac
 Pre-tag check, final commit, push, pull request and end of module:
 
 ~~~bash
+python3 -I docs/checks/halyard_checks.py . --module 05 --owner-name "$HALYARD_OWNER_NAME"
 for f in production-readiness-plan adr/0001-permission-aware-policy-pilot discovery-question-log business-context; do printf '%s: %s commits, %s rows, %s\n' $f "$(git log --follow --oneline -- docs/$f.md | wc -l | tr -d ' ')" "$(awk '/^## Change log/{f=1} f && /^\| 0\.[0-9]/{n++} END{print n}' docs/$f.md)" "$(grep -o -m1 '\*\*Version\*\*: [0-9.]* draft' docs/$f.md)"; done
 gitleaks git --redact -v . 2>&1 | tail -3 | sed 's/\x1b\[[0-9;]*m//g'
 gitleaks dir --redact . 2>&1 | tail -1 | sed 's/\x1b\[[0-9;]*m//g'
@@ -133,6 +135,40 @@ adr/0001-permission-aware-policy-pilot: 2 commits, 2 rows, **Version**: 0.2 draf
 
 Decision: no-go. The legal filename shown from the cache is a leak, so the better average correctness after the upgrade cannot offset it.
 
+Pre-tag checks, taken from charter v0.10, canvas v0.6, role boundaries v0.9, question log v0.8, data inventory v0.4, memo v0.4, eval plan v0.6, readiness plan v0.6 and ADR v0.3. The check script's summary (the owner and approver list it prints first is trimmed):
+
+~~~text
+0 fail, 0 warn
+~~~
+
+The change-log check on every file the pre-tag fixes changed, run before this commit (the readiness plan's sixth row lands in this commit; older files have one extra commit, the module 03 commit that added change logs):
+
+~~~text
+engagement-charter: 11 commits, 10 rows, **Version**: 0.10 draft
+discovery-canvas: 7 commits, 6 rows, **Version**: 0.6 draft
+role-boundaries: 10 commits, 9 rows, **Version**: 0.9 draft
+discovery-question-log: 9 commits, 8 rows, **Version**: 0.8 draft
+data-inventory: 5 commits, 4 rows, **Version**: 0.4 draft
+decomposition-memo: 5 commits, 4 rows, **Version**: 0.4 draft
+eval-plan: 6 commits, 6 rows, **Version**: 0.6 draft
+production-readiness-plan: 5 commits, 6 rows, **Version**: 0.6 draft
+adr/0001-permission-aware-policy-pilot: 3 commits, 3 rows, **Version**: 0.3 draft
+~~~
+
+The written checklist:
+- **The three worst failures**: a permission leak has no_leak at 16 of 16 in the [pilot release set](../eval-plan.md#pilot-release-set), the legal-lead stop condition and the legal lead as incident owner; an obsolete policy quoted as current has the approved-version check on G02, G12 and G20, owned by the ops lead; an outage shown as "no relevant document" has G18's degraded-service check and the "Search error returned as an empty result" shortcut, which blocks the pilot. Met.
+- **Gates can be passed**: a perfect system passes stage 1 on synthetic files (no_leak 16 of 16; answer scores reported, not gated); the release-set thresholds are reachable once owners approve gold, which stage 2 already requires; stages 2 to 4 add owner actions, not impossible scores. Met.
+- **Cases in scope**: 16 cases run in the slice; G01, G03, G16 and G19 are listed as not run, outside the slice, with their sources; G10 is scored as an injection test only. Met.
+- **Rules versus cases**: the approved-version check and G12 agree, because the superseded version stays as labelled history; proposed G21 to G24 join only in GS-0.2, so the freeze rule holds. Met.
+- **Fact-home drift**: threshold values appear only in the evaluation plan, apart from stage 1's "16 of 16", which links the release set and matches it. Met.
+- **Owners and separation**: owner and approver strings now follow the owner vocabulary. The legal lead is accountable in 8 readiness areas and both sets and approves access; the readiness plan's concentration-of-control line and question log row 5 record this. Met.
+- **Term collisions**: no new terms in this revision; "Source approval (access)" and "Source approval (current version)" are qualified. Met.
+- **First screen**: not met; no artefact has an At a glance block yet (see Observations).
+- **Handover**: question log rows 11 and 20 each name an owner, evidence, a date and the consequence if unanswered. Met.
+- **Security**: caches, citations and logs sit under the ACLs row; traces sit under the data-flow row; the nightly index snapshot gained its line in this commit; injection is covered by the Prompt injection row and G10. Met.
+- **Stale evidence**: the script's denominator check and the change-log check above were re-run on the current files. Met.
+- **Reviewer walk**: the script found every relative link and anchor resolves; the Done When items are mapped below. Met.
+
 Where each Done When item for this exercise is met:
 
 - **The ADR has context, three options each with an advantage and a drawback tied to a constraint, decision, consequences, verification and observable revisit triggers**: [ADR 0001](../adr/0001-permission-aware-policy-pilot.md), sections [Context](../adr/0001-permission-aware-policy-pilot.md#context), [Options](../adr/0001-permission-aware-policy-pilot.md#options), [Decision](../adr/0001-permission-aware-policy-pilot.md#decision), [Consequences](../adr/0001-permission-aware-policy-pilot.md#consequences), [Verification](../adr/0001-permission-aware-policy-pilot.md#verification) and [Revisit triggers](../adr/0001-permission-aware-policy-pilot.md#revisit-triggers).
@@ -147,4 +183,8 @@ Where each Done When item for this exercise is met:
 - *"Ends in no-go"*: the course's step lists Decision first among the six lines, while Done When says the section "ends in no-go". The Decision line comes first and a closing Outcome line repeats the no-go, so the section meets both readings.
 - *Search method*: hybrid search is the embedded engineer's expectation, not a measured result; the ADR names the comparison that would replace it, on a 30-question synthetic retrieval probe set of development cases. The pilot release set has only 5 retrieval cases, where one miss moves the rate by 0.2, and the held-out acceptance set may not be used for tuning (the evaluation plan's [dataset freeze](../eval-plan.md#dataset-freeze)), so neither can carry the comparison.
 - *The memo's option scores*: the [decomposition memo](../decomposition-memo.md#options) scores clean-up 12 and retrieval 11 in total, yet recommends retrieval. The memo itself resolves this: retrieval adds the page-cited answer and safe abstention that clean-up cannot give, and a score cannot outweigh a blocker. This ADR adds the reasons tied to Halyard's constraints (permission check inside the query, nothing leaving Halyard). The memo's table is unchanged, because the repository revises earlier-module artefacts only where new course content supersedes a line, and module 05 compares a different set of options.
+- *Pre-tag checks and their timing*: the repository adopted cross-artefact checks during this module's review. Module 05 meets the mechanical ones before its tag; the At a glance block and the two independent reviews start in module 06, because adding them now would revise every artefact again after the pull request review.
+- *Earlier-module artefacts changed in the pre-tag pass*: the charter, role boundaries, canvas, question log, data inventory and memo were revised as a review pass (owner strings only), each with a change-log row; their earlier tags keep the originals. The charter's line "Production use: accepted by the operations lead" keeps that wording because it restates module 01's text, "The operations lead accepts production use".
+- *Versions after 0.9*: the charter reached 0.10, because each change adds 1 to the minor number and nothing is approved, so no file reaches 1.0.
+- *Glossary and label changes*: none in this revision.
 - *Push and tag*: the commands after the final commit are recorded before they run, so their output is not shown here; the pull request description is passed from a local file outside the repository. The exercise says to commit, push and then tag. The branch is pushed once both exercises are committed and reviewed as a pull request into main; the tag `module-05` follows the engineer's approval, as the repository's module routine requires.
