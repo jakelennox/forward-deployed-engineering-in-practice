@@ -1,0 +1,59 @@
+# 0001: Permission-aware policy pilot
+
+- [*Decision* | *Source*: No source] **Version**: 0.1 draft, 2026-12-02; each change is listed in the [change log](#change-log).
+- [*Approval pending* | *Approver*: Sponsor for scope; legal lead for the data flow; platform team lead (to confirm) for operation | *Source*: Module 05, HF-INT-01 Q5, Q10] Status: Proposed; approval pending (question log rows 8, 9, 12).
+- [*Decision* | *Source*: Module 05] An architecture decision record (ADR) is a short note of one decision, its alternatives and when to revisit it. This one is written for a reader who was not in the room: the next engineer or operating team, who needs to know why the pilot is built this way and what would reopen the choice. Terms are in the [glossary](../glossary.md); open questions are tracked by row in the [question log](../discovery-question-log.md).
+
+## Context
+- [*Supplied fact* | *Source*: Module 05, HF-INT-01 Q4] Approved ops guidance must be retrievable without legal disclosure: sales must not see legal documents, not even a title, and confirming that a litigation note exists can itself be a disclosure.
+- [*Requires customer validation* | *Owner*: Sponsor | *Source*: Module 05, HF-INT-01 Q10] Production identity and operating ownership remain release blockers: no company login is connected (question log row 4), and the platform team may operate the service but has not agreed (row 9).
+- [*Interview claim* | *Source*: HF-INT-01 Q5 | *Speaker*: Lena] Sending documents to a hosted model is not approved until the data flow and retention policy are shown; production prompts and traces may also contain confidential material.
+- [*Interview claim* | *Source*: HF-INT-01 Q3 | *Speaker*: Tom] The current version comes from a named owner, never from a filename or modification date; the ops lead can name the handling SOP for the first pilot.
+- [*Approval pending* | *Approver*: Sponsor; platform team (to confirm) | *Source*: HF-INT-01 Q8] The only latency target is the evaluation plan's [proposed budget](../eval-plan.md#proposed-budgets): p50 at most 3 seconds and p95 at most 5 seconds.
+
+## Options
+- [*Decision* | *Source*: Module 05] PostgreSQL/pgvector; managed search; non-generative source search. Each has one advantage and one drawback, each tied to a named Halyard constraint:
+  - **PostgreSQL/pgvector (permission-aware retrieval in Halyard's own store)**:
+    - Advantage: the permission filter sits in the same SQL query as the search, inside the one chokepoint `searchChunks(principal, query, options)`, and nothing leaves Halyard. This meets the legal lead's access rules (HF-INT-01 Q4) and the ruling that hosted transfer is not approved (Q5).
+    - Drawback: someone must run the database and the local model, and the platform team has not agreed to (Q10, row 9); local inference also limits throughput, which puts the proposed 5-second p95 budget at risk (Q8).
+  - **External managed search service**:
+    - Advantage: the provider runs indexing, scaling and availability, which eases the gap that nobody at Halyard has agreed to operate the service (Q10).
+    - Drawback: documents and queries leave Halyard, which the legal lead has not approved (Q5), and the access rules must be copied into a second system, so documents and permissions no longer stay in the one PostgreSQL store.
+  - **Non-generative source search (plain search with no model writing answers)**:
+    - Advantage: no model writes text, so nothing can paraphrase an obsolete or unsupported policy with confidence; the ops lead asked for no replacement of missing evidence with general knowledge and no incident summary presented as policy (Q2, Q7).
+    - Drawback: it returns documents, not the answer; finding two SOP PDFs and not knowing which was current is exactly what made Priya interrupt the ops lead (Q1), and the ops lead wants a clear statement when a document does not answer the question (Q2).
+
+## Decision
+- [*Approval pending* | *Approver*: Sponsor | *Source*: Module 03, Module 05] Recommend the local PostgreSQL-first slice for the lab, because it keeps the permission check inside the search and every document in Halyard, and still gives a cited answer rather than a list of documents. The [decomposition memo](../decomposition-memo.md) already recommends this route for the spike.
+- [*Requires customer validation* | *Owner*: Sponsor | *Source*: Module 05, HF-INT-01 Q3, Q4] Production promotion requires identity and source-owner approval: a verified company login (row 4) and the ops lead's written approval of the pilot SOP version (row 1).
+- [*Decision* | *Source*: Module 05] **Search method**: hybrid search (by meaning plus exact keywords), using pgvector and PostgreSQL's own keyword search. The expected effect is that lookups naming an exact SOP title, version or identifier (such as `incident-2025-017.pdf`) find the right document more often than meaning-only search would. Reranking (a second pass that reorders results) is deferred, because it adds another model pass on constrained local inference.
+- [*Planned / not verified* | *Source*: Module 04, Module 05] **Evidence that would change the search method**: dense and hybrid search are compared on the 9 retrieval-eligible cases of the frozen golden set; if hybrid does not beat dense, dense is used; if retrieved_expected_doc stays below 0.8, reranking is tested within the latency budget.
+- [*Decision* | *Source*: Module 03, Module 05] **Not yet covered**: production identity, operation after handover, CRM tools, ticket summaries, the MCP server and the HTTP API. If the spike's stop rule fires, non-generative source search over approved versions is the fallback, and any reply served by plain search during a model outage carries an explicit degraded flag, so a temporary failure is never mistaken for a deliberately simpler design.
+
+## Consequences
+- [*Decision* | *Source*: Module 05] One permission chokepoint simplifies review but needs query tests: every route and tool must call it, and one convenience endpoint that skips it defeats the design.
+- [*Decision* | *Source*: Module 05] Local inference constrains throughput; no availability claim is implied.
+- [*Decision* | *Source*: HF-INT-01 Q10] Operating the database, the index and the local model becomes Halyard's work after handover, so the platform team's agreement (row 9) is on the path to any broader release.
+- [*Decision* | *Source*: Module 05] **Citation cache, changed after the [citation cache leak tabletop](../production-readiness-plan.md#tabletop-citation-cache-leak)**: each saved citation is keyed by the principal, the permission version and the model, prompt and index versions, and any change to one of them invalidates it. Fewer requests are served from the cache, but a saved copy can no longer cross a permission boundary or outlive an approved version.
+
+## Verification
+- [*Planned / not verified* | *Source*: Module 04, Module 05] Negative ACL tests, approved-source evals and restore rehearsal:
+  - Negative access tests G04, G05, G07, G08 and G09 clean in every layer (tool output, snippets, citations, logs and answer).
+  - The frozen golden set on approved sources meets the [evaluation plan's thresholds](../eval-plan.md#thresholds) and both blocking checks.
+  - A restore rehearsal with synthetic data, source replay and a reconciliation report (question log row 19).
+
+## Revisit triggers
+- [*Decision* | *Source*: Module 04, Module 05] Each trigger is observable, and any one reopens this decision:
+  - **Latency budget missed**: p95 above the proposed 5 seconds over any pilot week.
+  - **Retrieval below threshold**: retrieved_expected_doc below 0.8 on the frozen golden set after the hybrid and reranking comparison.
+  - **Indexing limit**: a full re-index cannot finish within the maximum delay the ops lead agrees for retiring an old policy version (row 3).
+  - **Deployment constraint changed**: the legal lead approves a hosted data flow (row 8), or the platform team declines to operate the service (row 9).
+  - **Cache crosses a boundary**: any cached citation served to a principal other than the one it was saved for, in a test or in use.
+
+## Change log
+
+- [*Decision* | *Source*: No source] One row per commit that changed this file, oldest first. Versions stay below 1.0 while nothing is approved, and no version below is approved.
+
+| Version | Date | Module | Change | Based on | Approval |
+|---|---|---|---|---|---|
+| 0.1 | 2026-12-02 | 05 | First version: context, three options with constraint-tied advantages and drawbacks, decision and search method, consequences, verification and observable revisit triggers; cache design added after the citation cache leak tabletop | Module 05; HF-INT-01 Q1 to Q5, Q7, Q8, Q10; question log rows 1, 3, 4, 8, 9, 12, 19 | Pending |

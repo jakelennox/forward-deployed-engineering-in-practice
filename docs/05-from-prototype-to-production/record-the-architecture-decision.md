@@ -1,0 +1,106 @@
+# Record the architecture decision
+
+## Goal
+Record why the first policy pilot uses permission-aware retrieval in Halyard's own PostgreSQL store rather than a managed search service or plain source search, tied to Halyard's constraints rather than vendor preference, and say what would reopen that choice. Then test the design through a failure: a cached citation that leaks a legal filename after a model upgrade.
+
+## Steps taken
+1. Created [docs/adr/0001-permission-aware-policy-pilot.md](../adr/0001-permission-aware-policy-pilot.md) from the course's starter, keeping its headings and its "Proposed; approval pending" status, with the approvers named.
+2. Under Options, gave PostgreSQL/pgvector, managed search and non-generative source search one advantage and one drawback each, every one tied to an interview exchange (HF-INT-01 Q1, Q2, Q4, Q5, Q7, Q8, Q10).
+3. Under Decision, gave the reasons for the recommendation, recorded hybrid search as the search method with its expected effect and the evaluation evidence that would change it, and named what the decision does not yet cover, including the non-generative fallback with its degraded flag.
+4. Rewrote the revisit triggers so each one can be observed: a missed latency budget, retrieval below threshold, a re-index slower than the agreed retirement delay, a changed deployment constraint, and a cached citation served across principals.
+5. Added the [citation cache leak tabletop](../production-readiness-plan.md#tabletop-citation-cache-leak) to the readiness plan, with the six required lines, the row that should have caught the leak and a closing outcome line.
+6. Answered the design question: the ACLs row covers caches at a stage gate but nothing re-ran it after a model change, so a "Change control: model, prompt, index and cache" row was added to the [readiness table](../production-readiness-plan.md#readiness-table), and the ADR's Consequences and Revisit triggers now describe the cache design. The plan rose to v0.2, and the README review index gained this exercise's row.
+
+## Commands
+The ADR was written in an editor. The tabletop, the change control row and the ADR's cache lines were added with a short Python script whose text is the new lines, visible in this commit's diff. These are the checks, secrets scan and commit:
+
+~~~bash
+A=docs/adr/0001-permission-aware-policy-pilot.md; P=docs/production-readiness-plan.md
+grep -n '^## ' $A
+sed -n '/^## Options/,/^## Decision/p' $A | grep -o -E '^  - \*\*[^*]*\*\*|^    - (Advantage|Drawback)'
+sed -n '/^## Revisit triggers/,/^## Change log/p' $A | grep -o '\*\*[^*]*\*\*'
+sed -n '/^## Tabletop: citation cache leak/,/^## Change log/p' $P | grep -o '\*\*[^*]*\*\*'
+sed -n '/^## Readiness table/,/^### Reliability/p' $P | awk -F'|' '/^\| [A-Z]/ && $2 !~ /Area/' | wc -l
+grep -n '^- ' $A $P | grep -v ':- \[\*'
+perl -CSD -ne 'print "$ARGV:$.: em dash\n" if /\x{2014}/; close ARGV if eof' $A $P
+gitleaks git --redact -v . 2>&1 | tail -3 | sed 's/\x1b\[[0-9;]*m//g'
+gitleaks dir --redact . 2>&1 | tail -1 | sed 's/\x1b\[[0-9;]*m//g'
+git add README.md docs/production-readiness-plan.md docs/adr/0001-permission-aware-policy-pilot.md docs/05-from-prototype-to-production/record-the-architecture-decision.md
+git commit -q -m "05-from-prototype-to-production: add ADR 0001 and citation cache leak tabletop" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+~~~
+
+## Results
+Artefacts: [docs/adr/0001-permission-aware-policy-pilot.md](../adr/0001-permission-aware-policy-pilot.md) v0.1 and the [tabletop section](../production-readiness-plan.md#tabletop-citation-cache-leak) of the readiness plan v0.2.
+
+The ADR's headings, an advantage and a drawback for each option, and five observable revisit triggers:
+
+~~~text
+$ grep -n '^## ' $A
+7:## Context
+14:## Options
+26:## Decision
+33:## Consequences
+39:## Verification
+45:## Revisit triggers
+53:## Change log
+$ sed -n '/^## Options/,/^## Decision/p' $A | grep -o -E '^  - \*\*[^*]*\*\*|^    - (Advantage|Drawback)'
+  - **PostgreSQL/pgvector (permission-aware retrieval in Halyard's own store)**
+    - Advantage
+    - Drawback
+  - **External managed search service**
+    - Advantage
+    - Drawback
+  - **Non-generative source search (plain search with no model writing answers)**
+    - Advantage
+    - Drawback
+$ sed -n '/^## Revisit triggers/,/^## Change log/p' $A | grep -o '\*\*[^*]*\*\*'
+**Latency budget missed**
+**Retrieval below threshold**
+**Indexing limit**
+**Deployment constraint changed**
+**Cache crosses a boundary**
+~~~
+
+The tabletop's six required lines, the design answer and the closing outcome, and the readiness table now at thirteen rows:
+
+~~~text
+$ sed -n '/^## Tabletop: citation cache leak/,/^## Change log/p' $P | grep -o '\*\*[^*]*\*\*'
+**Decision**
+**Containment**
+**Configuration rollback**
+**Cache invalidation**
+**Incident owner**
+**Re-test required**
+**Which row should have caught it**
+**Outcome**
+$ sed -n '/^## Readiness table/,/^### Reliability/p' $P | awk -F'|' '/^\| [A-Z]/ && $2 !~ /Area/' | wc -l
+      13
+~~~
+
+Every top-level line carries a label, with no em dashes (both checks printed nothing). The secrets scan before this commit found nothing:
+
+~~~text
+$ gitleaks git --redact -v . 2>&1 | tail -3 | sed 's/\x1b\[[0-9;]*m//g'
+9:51AM INF 51 commits scanned.
+9:51AM INF scanned ~876690 bytes (876.69 KB) in 169ms
+9:51AM INF no leaks found
+$ gitleaks dir --redact . 2>&1 | tail -1 | sed 's/\x1b\[[0-9;]*m//g'
+9:51AM INF no leaks found
+~~~
+
+Decision: no-go. The legal filename shown from the cache is a leak, so the better average correctness after the upgrade cannot offset it.
+
+Where each Done When item for this exercise is met:
+
+- **The ADR has context, three options each with an advantage and a drawback tied to a constraint, decision, consequences, verification and observable revisit triggers**: [ADR 0001](../adr/0001-permission-aware-policy-pilot.md), sections [Context](../adr/0001-permission-aware-policy-pilot.md#context), [Options](../adr/0001-permission-aware-policy-pilot.md#options), [Decision](../adr/0001-permission-aware-policy-pilot.md#decision), [Consequences](../adr/0001-permission-aware-policy-pilot.md#consequences), [Verification](../adr/0001-permission-aware-policy-pilot.md#verification) and [Revisit triggers](../adr/0001-permission-aware-policy-pilot.md#revisit-triggers).
+- **The tabletop ends in no-go, names containment, rollback, cache invalidation, owner and re-test, and says which row should have caught the leak**: [Tabletop: citation cache leak](../production-readiness-plan.md#tabletop-citation-cache-leak).
+- **Both evidence files exist in docs/05-from-prototype-to-production/**: this file and [create-the-production-readiness-plan.md](create-the-production-readiness-plan.md).
+- **Everything is pushed and the tag module-05 is on GitHub**: the push, pull request and tag commands are recorded in the final commit; the tag follows the pull request review.
+
+## Observations
+- *The question a reader is most likely to ask in a year*: "Is the reason we rejected managed search still true?" The main drawback of a managed service is that documents leave Halyard, which the legal lead has not approved (HF-INT-01 Q5), and its main advantage is that someone else runs it while the platform team has not agreed to (Q10). Both are open question log rows (8 and 9), so a reader in a year should check those rows first; either answer changing is a revisit trigger.
+- *The model upgrade was not the cause*: the leak came from a cache keyed without the principal, and the upgrade only exposed it. Rolling back the model would have left the leaked copy in place, which is why the tabletop keeps configuration rollback and cache invalidation as separate steps.
+- *Why a row was added*: the ACLs row already asks for caches to follow the permission rules, so it would have caught the flaw at the first release. It is checked once at a stage gate, and no row tied a model, prompt or index change to cache invalidation and a re-run, so the change control row fills that gap. The fix also stops a cache from serving a superseded policy version after an update, Halyard's second worst failure.
+- *"Ends in no-go"*: the course's step lists Decision first among the six lines, while Done When says the section "ends in no-go". The Decision line comes first and a closing Outcome line repeats the no-go, so the section meets both readings.
+- *Search method*: hybrid search is the embedded engineer's expectation, not a measured result; the ADR names the comparison on the frozen golden set that would replace it.
+- *Push and tag*: the exercise says to commit, push and then tag. The branch is pushed once both exercises are committed and reviewed as a pull request into main; the tag `module-05` follows the engineer's approval, as the repository's module routine requires.
