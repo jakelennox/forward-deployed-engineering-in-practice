@@ -1,8 +1,8 @@
 # Ask Halyard discovery question log
 
-- [*Decision* | *Source*: No source] **Version**: 0.5 draft, 2026-12-01; each change is listed in the [change log](#change-log).
+- [*Decision* | *Source*: No source] **Version**: 0.6 draft, 2026-12-02; each change is listed in the [change log](#change-log).
 
-- [*Decision* | *Source*: Module 02] This log lists what discovery has not yet established about Halyard. Each row says who at Halyard can answer it, what evidence would settle it, when the embedded engineer proposes to have it, which decision changes when the answer arrives, and what happens if it is never answered. The [discovery canvas](discovery-canvas.md) summarises rows 1 to 14 under "Questions to validate"; rows 15 to 18 came from the [data inventory](data-inventory.md), which cites each of them; terms are in the [glossary](glossary.md).
+- [*Decision* | *Source*: Module 02] This log lists what discovery has not yet established about Halyard. Each row says who at Halyard can answer it, what evidence would settle it, when the embedded engineer proposes to have it, which decision changes when the answer arrives, and what happens if it is never answered. The [discovery canvas](discovery-canvas.md) summarises rows 1 to 14 under "Questions to validate"; rows 15 to 18 came from the [data inventory](data-inventory.md), which cites each of them; row 19 came from the [production readiness plan](production-readiness-plan.md); terms are in the [glossary](glossary.md).
 - [*Decision* | *Source*: Module 02] Every date is the embedded engineer's proposal, counted in weeks from the start of discovery; none has been agreed with Halyard. An owner marked "(to confirm)" is a role the sources do not name, so the role itself is part of the question.
 
 ## Questions
@@ -27,6 +27,7 @@
 | 16 | Who owns the support ticket export, what personal data does it hold, and how long may it be kept? | Data sources | Sponsor, to name a support data owner (to confirm), with the legal lead for retention (row 8) | A named owner; a description of the export's fields; a retention rule approved by the legal lead | Proposed: week 3 | Whether tickets are ever profiled or used for the later ticket-summary workstream | Tickets are not ingested or profiled; the ticket-summary workstream stays unplanned |
 | 17 | How many documents sit in each shared-drive folder, in which formats, how often do they change, where do incident reports and rate cards live, and is any file more restricted than its folder? | Data sources | Ops lead for `ops/`; sales lead (to confirm) for `sales/`; legal lead for `legal/`; finance lead (to confirm) for `finance/` | A file count and format list per folder; the folder holding incident reports and rate cards; how often files are added or replaced; any file whose access is narrower than its folder's rule | Proposed: week 2 | The size of the parsing work; which folders' access rules the permission tests must cover | Volume and cadence stay "unknown" in the data inventory; the estimate covers the one pilot SOP only |
 | 18 | Which analytical question, if any, needs the lakehouse, and who would run it? | Derived stores | Sponsor, with the platform team lead (to confirm) | A named report or analytical question; an operator who agrees to run it (see row 9) | Proposed: week 5 (scoping only) | Whether a lakehouse is built at all | No lakehouse is built; nothing in the pilot depends on it |
+| 19 | What recovery time and data-loss limits apply, who approves them, and when is the restore rehearsed? | Recovery | Sponsor, to name the platform team lead (to confirm), who approves them as platform owner | Recovery time and recovery point objectives approved in writing; a booked restore rehearsal with synthetic data, source replay and a reconciliation report | Proposed: week 4 | Whether broader release (stage 4) can be accepted | No broader release; any pilot runs time-boxed with no availability claim |
 
 ## Scope request response
 
@@ -47,3 +48,4 @@
 | 0.3 | 2026-12-01 | 03 | Rows 15 to 18 added for the data inventory's unknowns: CRM ownership, the ticket export, folder volumes and formats, the lakehouse's purpose | Module 03; data inventory | Pending |
 | 0.4 | 2026-12-01 | 03 | Introduction says the canvas summarises rows 1 to 14; row 17 also asks whether any file is more restricted than its folder; gendered pronouns replaced | Pre-tag review; data inventory row 4 | Pending |
 | 0.5 | 2026-12-01 | 04 | Row 11 points to the course's starting thresholds in the evaluation plan as the criteria awaiting sign-off | Module 04 | Pending |
+| 0.6 | 2026-12-02 | 05 | Row 19 added: recovery time and data-loss limits, their approver and the restore rehearsal | Module 05 | Pending |
