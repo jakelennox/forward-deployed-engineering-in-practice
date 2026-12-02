@@ -2,7 +2,7 @@
 
 Portfolio repository for the *Forward Deployed Engineering in Practice* course. The embedded engineer works for **Halyard Freight**, a fictional mid-sized freight forwarder, and owns the delivery of **Ask Halyard**: a permission-aware assistant that gives sales and operations staff the current, approved answer with its source, showing each person only what they may see.
 
-This course produces Markdown documents only; there is no application code.
+This course produces Markdown documents, plus small helper scripts committed next to the evidence file that runs them and a read-only check script in `docs/checks/`; there is no application code.
 
 > All company, people and data in this repository are fictional. No secrets, tokens, account identifiers or real client material are committed.
 
@@ -34,7 +34,7 @@ Reference documents, updated each module: [Business context](docs/business-conte
 
 ## Running the project
 
-There is no application code in this course. To review:
+There is no application code in this course; the only scripts are the helpers and the check script described above. To review:
 
 ```bash
 git clone https://github.com/jakelennox/forward-deployed-engineering-in-practice.git
