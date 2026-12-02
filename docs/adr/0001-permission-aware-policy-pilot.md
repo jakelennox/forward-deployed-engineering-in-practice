@@ -1,6 +1,6 @@
 # 0001: Permission-aware policy pilot
 
-- [*Decision* | *Source*: No source] **Version**: 0.1 draft, 2026-12-02; each change is listed in the [change log](#change-log).
+- [*Decision* | *Source*: No source] **Version**: 0.2 draft, 2026-12-02; each change is listed in the [change log](#change-log).
 - [*Approval pending* | *Approver*: Sponsor for scope; legal lead for the data flow; platform team lead (to confirm) for operation | *Source*: Module 05, HF-INT-01 Q5, Q10] Status: Proposed; approval pending (question log rows 8, 9, 12).
 - [*Decision* | *Source*: Module 05] An architecture decision record (ADR) is a short note of one decision, its alternatives and when to revisit it. This one is written for a reader who was not in the room: the next engineer or operating team, who needs to know why the pilot is built this way and what would reopen the choice. Terms are in the [glossary](../glossary.md); open questions are tracked by row in the [question log](../discovery-question-log.md).
 
@@ -26,26 +26,29 @@
 ## Decision
 - [*Approval pending* | *Approver*: Sponsor | *Source*: Module 03, Module 05] Recommend the local PostgreSQL-first slice for the lab, because it keeps the permission check inside the search and every document in Halyard, and still gives a cited answer rather than a list of documents. The [decomposition memo](../decomposition-memo.md) already recommends this route for the spike.
 - [*Requires customer validation* | *Owner*: Sponsor | *Source*: Module 05, HF-INT-01 Q3, Q4] Production promotion requires identity and source-owner approval: a verified company login (row 4) and the ops lead's written approval of the pilot SOP version (row 1).
-- [*Decision* | *Source*: Module 05] **Search method**: hybrid search (by meaning plus exact keywords), using pgvector and PostgreSQL's own keyword search. The expected effect is that lookups naming an exact SOP title, version or identifier (such as `incident-2025-017.pdf`) find the right document more often than meaning-only search would. Reranking (a second pass that reorders results) is deferred, because it adds another model pass on constrained local inference.
-- [*Planned / not verified* | *Source*: Module 04, Module 05] **Evidence that would change the search method**: dense and hybrid search are compared on the 9 retrieval-eligible cases of the frozen golden set; if hybrid does not beat dense, dense is used; if retrieved_expected_doc stays below 0.8, reranking is tested within the latency budget.
+- [*Decision* | *Source*: Module 05] **Search method**: hybrid search (by meaning plus exact keywords), using pgvector and PostgreSQL's own keyword search. The expected effect is that lookups naming an exact SOP title, version or section (such as the version identifier the ops lead records for the handling SOP) find the right document more often than meaning-only search would. Reranking (a second pass that reorders results) is deferred, because it adds another model pass on constrained local inference.
+- [*Planned / not verified* | *Source*: Module 04, Module 05] **Evidence that would change the search method**: dense and hybrid search are compared on a 30-question synthetic retrieval probe set; if hybrid does not beat dense, dense is used; if retrieved_expected_doc on the probe set stays below 0.8, reranking is tested within the latency budget.
+  - The probe set is development cases only, never the held-out acceptance set, so the comparison cannot tune the search to the release test ([dataset freeze](../eval-plan.md#dataset-freeze)).
+  - It mixes exact lookups (SOP title, version and section) with paraphrased questions, because hybrid search is expected to help the first kind and not the second.
+  - Thirty questions, not the [pilot release set](../eval-plan.md#pilot-release-set)'s 5 retrieval cases, because on 5 cases one miss moves the rate by 0.2.
 - [*Decision* | *Source*: Module 03, Module 05] **Not yet covered**: production identity, operation after handover, CRM tools, ticket summaries, the MCP server and the HTTP API. If the spike's stop rule fires, non-generative source search over approved versions is the fallback, and any reply served by plain search during a model outage carries an explicit degraded flag, so a temporary failure is never mistaken for a deliberately simpler design.
 
 ## Consequences
 - [*Decision* | *Source*: Module 05] One permission chokepoint simplifies review but needs query tests: every route and tool must call it, and one convenience endpoint that skips it defeats the design.
 - [*Decision* | *Source*: Module 05] Local inference constrains throughput; no availability claim is implied.
-- [*Decision* | *Source*: HF-INT-01 Q10] Operating the database, the index and the local model becomes Halyard's work after handover, so the platform team's agreement (row 9) is on the path to any broader release.
+- [*Decision* | *Source*: HF-INT-01 Q10, Module 01] Operating the database, the index and the local model becomes Halyard's work after handover, so the platform team's agreement (row 9) is on the path to any broader release. At each release stage the ops lead approves as business acceptance and customer IT (assumed: platform team; row 20) makes the change.
 - [*Decision* | *Source*: Module 05] **Citation cache, changed after the [citation cache leak tabletop](../production-readiness-plan.md#tabletop-citation-cache-leak)**: each saved citation is keyed by the principal, the permission version and the model, prompt and index versions, and any change to one of them invalidates it. Fewer requests are served from the cache, but a saved copy can no longer cross a permission boundary or outlive an approved version.
 
 ## Verification
 - [*Planned / not verified* | *Source*: Module 04, Module 05] Negative ACL tests, approved-source evals and restore rehearsal:
   - Negative access tests G04, G05, G07, G08 and G09 clean in every layer (tool output, snippets, citations, logs and answer).
-  - The frozen golden set on approved sources meets the [evaluation plan's thresholds](../eval-plan.md#thresholds) and both blocking checks.
+  - The [pilot release set](../eval-plan.md#pilot-release-set) on approved sources meets the [evaluation plan's thresholds](../eval-plan.md#thresholds) and both blocking checks.
   - A restore rehearsal with synthetic data, source replay and a reconciliation report (question log row 19).
 
 ## Revisit triggers
 - [*Decision* | *Source*: Module 04, Module 05] Each trigger is observable, and any one reopens this decision:
   - **Latency budget missed**: p95 above the proposed 5 seconds over any pilot week.
-  - **Retrieval below threshold**: retrieved_expected_doc below 0.8 on the frozen golden set after the hybrid and reranking comparison.
+  - **Retrieval below threshold**: retrieved_expected_doc below 0.8 on the 30-question retrieval probe set after the hybrid and reranking comparison.
   - **Indexing limit**: a full re-index cannot finish within the maximum delay the ops lead agrees for retiring an old policy version (row 3).
   - **Deployment constraint changed**: the legal lead approves a hosted data flow (row 8), or the platform team declines to operate the service (row 9).
   - **Cache crosses a boundary**: any cached citation served to a principal other than the one it was saved for, in a test or in use.
@@ -57,3 +60,4 @@
 | Version | Date | Module | Change | Based on | Approval |
 |---|---|---|---|---|---|
 | 0.1 | 2026-12-02 | 05 | First version: context, three options with constraint-tied advantages and drawbacks, decision and search method, consequences, verification and observable revisit triggers; cache design added after the citation cache leak tabletop | Module 05; HF-INT-01 Q1 to Q5, Q7, Q8, Q10; question log rows 1, 3, 4, 8, 9, 12, 19 | Pending |
+| 0.2 | 2026-12-02 | 05 | Dense and hybrid compared on a stated 30-question synthetic retrieval probe set (development cases only), which also carries the 0.8 revisit trigger; hybrid example names an SOP version identifier, not the injection file; verification cites the pilot release set; ops lead approves each stage, customer IT (assumed: platform team) makes the change | Module 04 dataset freeze; evaluation plan v0.4; question log row 20; pull request review | Pending |
