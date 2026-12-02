@@ -19,3 +19,6 @@ docs/sources/
 
 # Local decision logs (private working notes; never published)
 .claude/decisions/
+
+# Local Claude rules (private chat workflow and module status; never published)
+.claude/rules/

@@ -23,7 +23,7 @@ Each module's documents and the evidence file for each exercise. Check out the m
 | 05 | Create the production readiness plan | [Production readiness plan](docs/production-readiness-plan.md) | [create-the-production-readiness-plan.md](docs/05-from-prototype-to-production/create-the-production-readiness-plan.md) | Draft v0.4, nothing verified; owners' approvals pending | [module-04 to module-05](https://github.com/jakelennox/forward-deployed-engineering-in-practice/compare/module-04...module-05) |
 | 05 | Record the architecture decision | [ADR 0001: permission-aware policy pilot](docs/adr/0001-permission-aware-policy-pilot.md) and [tabletop](docs/production-readiness-plan.md#tabletop-citation-cache-leak) | [record-the-architecture-decision.md](docs/05-from-prototype-to-production/record-the-architecture-decision.md) | ADR v0.2 proposed, approval pending; tabletop only: no-go | [module-04 to module-05](https://github.com/jakelennox/forward-deployed-engineering-in-practice/compare/module-04...module-05) |
 
-Reference documents, updated each module: [Business context](docs/business-context.md) (v0.9), [glossary](docs/glossary.md), [evidence labels](docs/evidence-labels.md); [evidence template](docs/evidence-template.md).
+Reference documents, updated each module: [Business context](docs/business-context.md) (v0.9), [glossary](docs/glossary.md), [evidence labels](docs/evidence-labels.md); [evidence template](docs/evidence-template.md). Check script, run before every tag: [halyard_checks.py](docs/checks/halyard_checks.py) (read-only consistency checks for versions, links, citations, labels, writing rules and eval-plan denominators).
 
 ## Repository conventions
 
