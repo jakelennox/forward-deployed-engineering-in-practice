@@ -1,6 +1,6 @@
 # Ask Halyard data inventory
 
-- [*Decision* | *Source*: No source] **Version**: 0.2 draft, 2026-12-01; each change is listed in the [change log](#change-log).
+- [*Decision* | *Source*: No source] **Version**: 0.3 draft, 2026-12-02; each change is listed in the [change log](#change-log).
 
 - [*Decision* | *Source*: Module 03] This inventory lists every data source Ask Halyard might use, one row per source or part of a source, so that a reader can see what is known about each before anything is built. The pilot it supports is the one chosen in the [discovery canvas](discovery-canvas.md): a read-only lookup of approved ops policy, starting with the temperature-sensitive handling SOP.
 - [*Supplied fact* | *Source*: Module 03] The embedded engineer does not have Halyard's files. Every count below is the client's own description of its data, and the lab paths (`lab/shared-drive/`, `lab/tickets.jsonl`, `./lakehouse`) belong to later technical courses, so no file has been opened, parsed or counted.
@@ -106,7 +106,7 @@ Rows:
 | Access method | [*Planned / not verified* \| *Source*: Module 03] Read-only folder listing and file fetch of the owner-approved file only, not the whole folder |
 | Sensitivity | [*Interview claim* \| *Source*: Module 03, HF-INT-01 Q4 \| *Speaker*: Lena] Sales and ops may read `ops/` ("Ops policies can be visible to sales"); the legal and finance teams are not granted `ops/` in the lab rules. Whether any single SOP is more restricted than its folder is unknown; owner: ops lead (question log row 17) |
 | Authoritative-version rule | [*Interview claim* \| *Source*: HF-INT-01 Q3 \| *Speaker*: Tom] The named owner confirms the current file in writing. A filename ending in "v2" usually means newer, but "teams sometimes copy old files into new folders", and modification time is not approval |
-| Deletion behaviour | [*Planned / not verified* \| *Source*: Module 03, HF-INT-01 Q3] A file removed from `ops/`, or marked superseded by its owner, leaves the index at the next refresh and is never cited again; supersession matters more than deletion because old copies stay on the drive |
+| Deletion behaviour | [*Planned / not verified* \| *Source*: Module 03, Module 04, HF-INT-01 Q3] A file removed from `ops/` leaves the index at the next refresh and is never cited again. A version its owner marks superseded stays in the index as labelled history: searches for the current policy never return it, and it is cited only in a version comparison, labelled superseded (golden case G12). Supersession matters more than deletion because old copies stay on the drive |
 | Quality concerns | [*Interview claim* \| *Source*: HF-BRIEF-01, HF-INT-01 Q1, Q3 \| *Speaker*: Priya, Tom] Superseded versions, duplicate files with identical bytes, old copies in other folders, and incident notes sitting next to SOPs in search results |
 | Intended use | [*Decision* \| *Source*: HF-INT-01 Q1, Q2] The pilot: "which handling policy applies to a temperature-sensitive shipment", answered with the current policy and a page reference, or a clear statement that the document does not answer it |
 | Validation status | `Requires customer validation` for the owner and the current version; `Planned / not verified` for the parse and supersession checks |
@@ -227,12 +227,12 @@ Rows:
 |---|---|
 | Source owner | [*Requires customer validation* \| *Owner*: Sponsor \| *Source*: HF-INT-01 Q10] The embedded engineer builds it during the engagement; who owns it afterwards is not agreed (question log row 9) |
 | Format | [*Supplied fact* \| *Source*: Module 03] A PostgreSQL database holding Ask Halyard's documents, passages and permissions |
-| Estimated volume | [*Planned / not verified* \| *Source*: HF-INT-01 Q3, Q4] The pilot holds one approved SOP plus the generated legal and finance test documents |
+| Estimated volume | [*Planned / not verified* \| *Source*: HF-INT-01 Q3, Q4, Module 04] The pilot holds one approved SOP, the superseded version of it that the ops lead names in writing (labelled history; question log row 3), and the generated legal and finance test documents |
 | Update cadence | [*Planned / not verified* \| *Source*: HF-INT-01 Q3] Rebuilt from the owner-approved set before each pilot week, until the retirement rule for old versions is known (question log row 3) |
 | Access method | [*Planned / not verified* \| *Source*: Module 03, HF-INT-01 Q5] Documents pass through seven stages (list, fetch, parse, classify, extract, build passages, index); searches filter by permission in the same query; nothing leaves the local environment |
 | Sensitivity | [*Decision* \| *Source*: Module 03] Each passage keeps its source's access rule; the index never widens access |
 | Authoritative-version rule | [*Decision* \| *Source*: Module 03] Never an authority: each passage points back to its source file, version and owner approval |
-| Deletion behaviour | [*Planned / not verified* \| *Source*: Module 03] A refresh removes passages from deleted or superseded files, and a check proves the removed file can no longer be found |
+| Deletion behaviour | [*Planned / not verified* \| *Source*: Module 03, Module 04] A refresh removes passages from deleted files and relabels passages from superseded files as history. `searchChunks` returns only current approved versions unless the request asks to compare versions, filtered in the same query as permissions. Two checks: a deleted file can no longer be found, and a superseded file never answers a question about the current policy |
 | Quality concerns | [*Planned / not verified* \| *Source*: Module 03] Running unchanged input again must give the same passages; a stage made to fail on purpose must recover without losing or repeating work |
 | Intended use | [*Decision* \| *Source*: HF-INT-01 Q3] The only search path for the pilot |
 | Validation status | `Planned / not verified` |
@@ -278,7 +278,7 @@ Rows:
 | Sample | Why it matters | Result needed to proceed | If it fails: blocker or risk? |
 |---|---|---|---|
 | One current approved SOP | The pilot's main source | Text and page numbers extract correctly | **Risk**: no citable page yet; mitigated by a text-extraction timebox with an owner check |
-| A superseded SOP version | Old guidance must not be served as current | Marked superseded and excluded from answers | **Blocker**: stale policy served as current is the problem the pilot exists to fix |
+| A superseded SOP version | Old guidance must not be served as current | Marked superseded; never answers a "current" question; cited only when labelled superseded in a version comparison (G12) | **Blocker**: stale policy served as current is the problem the pilot exists to fix |
 | Duplicate bytes under different filenames | The same content stored twice | Counted as one source | **Risk**: skewed results; removed by content fingerprint, keeping each copy's own access rule |
 | A spreadsheet rate card | Answers must cite sheet and cell | Cell citation is correct | **Risk**: delays a later rate-card slice only; not in the pilot |
 | An unsupported file | Some formats cannot be read | An explicit "unsupported" verdict, not silence | **Risk**: a silent coverage gap; the run report must list it |
@@ -296,3 +296,4 @@ Rows:
 |---|---|---|---|---|---|
 | 0.1 | 2026-12-01 | 03 | First version: 12 rows with all 13 fields, three findings, and the sample selection with blocker or risk verdicts | Module 03; HF-BRIEF-01; HF-INT-01 | Pending |
 | 0.2 | 2026-12-01 | 03 | Four values that quote the interview relabelled Interview claim; row 4 points to question log row 17; gendered pronouns replaced | Pre-tag review; evidence-labels rule: most cautious label | Pending |
+| 0.3 | 2026-12-02 | 05 | The superseded SOP version the owner names stays in the index as labelled history, never answering a "current" question and cited only in a labelled version comparison (row 4 deletion, row 11 volume and deletion, superseded sample) | Module 04 golden cases G02 and G12 (module precedence over the module 03 sample wording); question log row 3; pull request review | Pending |
