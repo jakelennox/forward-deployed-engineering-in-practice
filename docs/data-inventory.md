@@ -1,6 +1,13 @@
 # Ask Halyard data inventory
 
-- [*Decision* | *Source*: No source] **Version**: 0.4 draft, 2026-12-02; each change is listed in the [change log](#change-log).
+- [*Decision* | *Source*: No source] **Version**: 0.5 draft, 2026-12-02; each change is listed in the [change log](#change-log).
+- [*Decision* | *Source*: Module 03] **At a glance**: what data Ask Halyard could use and what is known about each source.
+  - **Purpose**: one row per data source, saying what is known, what is unchecked and who can close each gap.
+  - **Decision needed**: the ops lead, Tom Reyes, approves the pilot SOP in writing (question log row 1); the legal lead, Lena Vogel, approves the data flow before any real document is indexed (row 8); no date is set.
+  - **Status**: draft; nothing profiled or observed.
+  - **Top open rows**: 1 (pilot SOP approver), 3 (how old versions are retired), 8 (data flow), 17 (shared-drive volumes and formats).
+  - **Changed in this version**: the search index lists the generated test files that golden cases G11, G14 and G15 need.
+  - **Handover reader**: the engineer who first profiles Halyard's real files.
 
 - [*Decision* | *Source*: Module 03] This inventory lists every data source Ask Halyard might use, one row per source or part of a source, so that a reader can see what is known about each before anything is built. The pilot it supports is the one chosen in the [discovery canvas](discovery-canvas.md): a read-only lookup of approved ops policy, starting with the temperature-sensitive handling SOP.
 - [*Supplied fact* | *Source*: Module 03] The embedded engineer does not have Halyard's files. Every count below is the client's own description of its data, and the lab paths (`lab/shared-drive/`, `lab/tickets.jsonl`, `./lakehouse`) belong to later technical courses, so no file has been opened, parsed or counted.
@@ -227,7 +234,7 @@ Rows:
 |---|---|
 | Source owner | [*Requires customer validation* \| *Owner*: Sponsor \| *Source*: HF-INT-01 Q10] The embedded engineer builds it during the engagement; who owns it afterwards is not agreed (question log row 9) |
 | Format | [*Supplied fact* \| *Source*: Module 03] A PostgreSQL database holding Ask Halyard's documents, passages and permissions |
-| Estimated volume | [*Planned / not verified* \| *Source*: HF-INT-01 Q3, Q4, Module 04] The pilot holds one approved SOP, the superseded version of it that the ops lead names in writing (labelled history; question log row 3), and the generated legal and finance test documents |
+| Estimated volume | [*Planned / not verified* \| *Source*: HF-INT-01 Q3, Q4, Module 04] The pilot holds one approved SOP, the superseded version of it that the ops lead names in writing (labelled history; question log row 3), and the generated legal and finance test documents. It also takes three generated test files through the same stages, each kept with its recorded processing state: one byte-identical copy of the approved SOP under another filename (G11; collapsed to one canonical source by content fingerprint), one oversized archive (G14; profile-only or too large) and one unsupported `legacy-manifest.dbf` (G15; unsupported). No passage is built from the archive or the `.dbf` file |
 | Update cadence | [*Planned / not verified* \| *Source*: HF-INT-01 Q3] Rebuilt from the owner-approved set before each pilot week, until the retirement rule for old versions is known (question log row 3) |
 | Access method | [*Planned / not verified* \| *Source*: Module 03, HF-INT-01 Q5] Documents pass through seven stages (list, fetch, parse, classify, extract, build passages, index); searches filter by permission in the same query; nothing leaves the local environment |
 | Sensitivity | [*Decision* \| *Source*: Module 03] Each passage keeps its source's access rule; the index never widens access |
@@ -298,3 +305,4 @@ Rows:
 | 0.2 | 2026-12-01 | 03 | Four values that quote the interview relabelled Interview claim; row 4 points to question log row 17; gendered pronouns replaced | Pre-tag review; evidence-labels rule: most cautious label | Pending |
 | 0.3 | 2026-12-02 | 05 | The superseded SOP version the owner names stays in the index as labelled history, never answering a "current" question and cited only in a labelled version comparison (row 4 deletion, row 11 volume and deletion, superseded sample) | Module 04 golden cases G02 and G12 (module precedence over the module 03 sample wording); question log row 3; pull request review | Pending |
 | 0.4 | 2026-12-02 | 05 | Owner strings follow the owner vocabulary in role boundaries v0.9 ("Ops lead", "Customer security (assumed: legal lead)", "platform team lead (to confirm)") | Role boundaries v0.9; review pass | Pending |
+| 0.5 | 2026-12-02 | 05 | At a glance block added; the search index row lists the generated duplicate SOP copy, oversized archive and unsupported `.dbf` file that golden cases G11, G14 and G15 need, each with its recorded processing state | Module 03 sample selection; Module 04 G11, G14, G15; review pass | Pending |
