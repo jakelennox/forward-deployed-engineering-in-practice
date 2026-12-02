@@ -1,0 +1,100 @@
+# Write and rehearse the demo
+
+## Goal
+Write a ten-minute, decision-focused demo for Ask Halyard that shows a normal answer, a permission boundary and a degraded service, with every screen, response and timing marked as a storyboard, and rehearse it aloud with a timer so the record shows what was actually said, how long it took and what changed.
+
+## Steps taken
+1. Recorded the review-pass revisions made to earlier artefacts after the module-05 tag (see [Earlier-module revisions](#earlier-module-revisions) under Results).
+2. Added the module's ten key terms to the [glossary](../glossary.md), three rule lines to the [evidence labels](../evidence-labels.md) and five course facts to the [business context](../business-context.md) (v0.10); see [Reference document changes](#reference-document-changes).
+3. Chose one audience, the sponsor, and one decision, approval of the timeboxed feasibility spike already requested in the [decomposition memo](../decomposition-memo.md#decision-requested), and wrote both at the top of the [demo script](../demo-script.md).
+4. Wrote the stop condition directly under the At a glance block, linking the incident route in the [role boundaries](../role-boundaries.md).
+5. Scripted the seven segments of the course's timing table, each with the starter's fields in the starter's order and each marked "Storyboard".
+6. Linked every user-facing reply to the evaluation plan's [fixed wording](../eval-plan.md#fixed-wording) and every gate to its home, instead of restating values.
+7. Added the two new artefacts to the check script's list, so their version lines, labels and links are checked.
+8. Rehearsal: pending; see [Rehearsal](#rehearsal).
+
+## Commands
+~~~bash
+for r in main origin/main module-05; do git rev-parse --short "$r"; done
+gh pr view 4 --json state,mergedAt,mergeCommit
+git switch -c 06-demos-trade-offs-and-expectations
+git log --format=%h module-05..780729f -- docs/engagement-charter.md
+git diff module-05 780729f --stat
+grep -c '^## Segment' docs/demo-script.md
+grep -c 'Status\*\*: Storyboard' docs/demo-script.md
+grep -o '^## Segment [0-9]: .*' docs/demo-script.md
+python3 -I docs/checks/halyard_checks.py . --module 06 --owner-name "$HALYARD_OWNER_NAME"
+gitleaks git --redact -v .
+gitleaks dir --redact .
+~~~
+
+## Results
+Taken from: demo script v0.1; business context v0.10; decomposition memo v0.5; evaluation plan v0.7; ADR 0001 v0.4; role boundaries v0.10.
+
+### Starting point
+~~~text
+$ for r in main origin/main module-05; do git rev-parse --short "$r"; done
+780729f
+780729f
+9dcad7d
+$ gh pr view 4 --json state,mergedAt,mergeCommit
+{"mergeCommit":{"oid":"780729f1f85871bf24fc49c2ec85572c2c62bd46"},"mergedAt":"2026-12-02T16:04:37Z","state":"MERGED"}
+~~~
+The module branch starts from main at 780729f, not from the module-05 tag, because the review pass ([PR #4](https://github.com/jakelennox/forward-deployed-engineering-in-practice/pull/4)) was merged after the tag.
+
+### Earlier-module revisions
+Based on: review pass. Seven commits, 57df497 to 780729f, each starting "review-pass:", changed these files after the module-05 tag; the tag keeps the original versions.
+
+| File | Version at module-05 | Version now | Commits |
+|---|---|---|---|
+| [Engagement charter](../engagement-charter.md) | 0.10 | 0.11 | a4c1bc5 |
+| [Role boundaries](../role-boundaries.md) | 0.9 | 0.10 | a4c1bc5 |
+| [Discovery canvas](../discovery-canvas.md) | 0.6 | 0.7 | 2a90bae |
+| [Discovery question log](../discovery-question-log.md) | 0.8 | 0.10 | 39ccc48, a4c1bc5 |
+| [Data inventory](../data-inventory.md) | 0.4 | 0.5 | bdf85c7 |
+| [Decomposition memo](../decomposition-memo.md) | 0.4 | 0.5 | 57df497 |
+| [Evaluation plan](../eval-plan.md) | 0.6 | 0.7 | d27a566 |
+| [Production readiness plan](../production-readiness-plan.md) | 0.6 | 0.7 | 39ccc48 |
+| [ADR 0001](../adr/0001-permission-aware-policy-pilot.md) | 0.3 | 0.4 | d27a566 |
+| [README](../../README.md) | n/a | n/a | 780729f: names the helper and check scripts |
+| [Check script](../checks/halyard_checks.py) | n/a | n/a | 57df497: checks that each version line's date matches its last change-log row |
+
+Each file's change log states what changed. Every changed artefact now opens with an At a glance block.
+
+The module 05 evidence graded "Owners and separation" as "Met" in the [record-the-architecture-decision](../05-from-prototype-to-production/record-the-architecture-decision.md) checklist. After the review pass that grade reads "Met, risk open (row 5)": owner strings follow one vocabulary, but the legal lead, as assumed customer security, still both sets and approves access until question log row 5 names an independent reviewer. The module 05 evidence file is not edited; the grade is recorded here.
+
+### Reference document changes
+- **Glossary**: added the key terms Storyboard, Tabletop, Recorded fallback, Degraded, Trade-off, Revisit trigger, Local inference, Throughput, Lexical search and Limitation, verbatim. "Degraded" agrees with the existing "Degraded status", so neither is listed under terms with more than one meaning.
+- **Evidence labels**: no new label. Added rules that the course's "storyboard" and "tabletop" markings use the Storyboard and Tabletop labels; that "self-review" and "peer" are rehearsal statuses, not labels; and that no recorded fallback exists. The provisional-rules re-check now covers module 06.
+- **Business context** (v0.10): the expanded-pilot challenge; one message for missing and denied evidence; outage is not absence; ticket-model work as later scope; a demo never changes an acceptance threshold.
+
+### Demo script checks
+~~~text
+$ grep -c '^## Segment' docs/demo-script.md
+7
+$ grep -c 'Status\*\*: Storyboard' docs/demo-script.md
+7
+$ grep -o '^## Segment [0-9]: .*' docs/demo-script.md
+## Segment 1: User problem and scope (0:00–1:00)
+## Segment 2: Normal lookup (1:00–3:00)
+## Segment 3: Permission boundary (3:00–4:30)
+## Segment 4: Missing evidence or outage (4:30–6:00)
+## Segment 5: Evaluation evidence (6:00–7:30)
+## Segment 6: Trade-off and limitation (7:30–9:00)
+## Segment 7: Decision and questions (9:00–10:00)
+~~~
+
+### Rehearsal
+Pending: the embedded engineer's timed self-review has not been held yet. No duration, question or change is recorded until it has.
+
+### Done When
+- **One audience and one decision, seven timed segments marked "storyboard", a stop condition**: [demo script](../demo-script.md), At a glance (Audience, Decision requested), Stop condition and Segments 1 to 7, each with its time window, a Duration line and a Status line reading "Storyboard". Met.
+- **Rehearsal duration, at least three questions, peer or self-review**: pending; see [Rehearsal](#rehearsal).
+
+## Observations
+- *Segment most likely to go wrong in front of a real audience*: Segment 4, missing evidence or outage. Its two replies differ only in wording, and the difference is the point: if a live outage is ever shown, a timeout that falls through to an empty result would read as "no policy exists", one of Halyard's three worst failures, in front of the sponsor. Segment 3 carries the higher stakes, but its expected reply is a single fixed message and its stop rule is unambiguous.
+- *Audience and decision differ from the course's sponsor example*: the course suggests asking the sponsor to "Fund a limited policy pilot after source and security approval". The memo says approving the spike "approves no pilot", so the demo asks for the spike, which is the first step on that path; the pilot stays gated on source and security approval.
+- *Abstention wording*: the course reports the reply as "the assistant cannot answer from accessible sources". The script links the evaluation plan's fixed wording, which already chose one of the course's two earlier wordings, so a third version is not introduced.
+- *Normal lookup on a synthetic SOP*: no SOP is approved (question log row 1), so the normal lookup uses a synthetic SOP, labelled as such on screen, as the memo's Friday demo did.
+- *Follow-up date*: given as "Proposed: spike week 3 feasibility review", from the memo's timebox, because no course text or question log row gives a calendar date and an invented date would read as agreed.
+- *Push*: the course asks for a push after each exercise; this repository pushes only with the engineer's explicit permission, so the branch is pushed once the module is reviewed.
