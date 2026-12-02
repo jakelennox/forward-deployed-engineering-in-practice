@@ -1,12 +1,13 @@
 # Ask Halyard role boundaries
 
-- **Version**: 0.8 draft, 2026-12-02; each change is listed in the [change log](#change-log). (*Decision* | *Source*: No source)
+- **Version**: 0.9 draft, 2026-12-02; each change is listed in the [change log](#change-log). (*Decision* | *Source*: No source)
 - **What this file is**: Who does the work (responsible) and who approves it (accountable) for the 5 activities in the [engagement charter](engagement-charter.md). Labels and sources are explained in [evidence-labels.md](evidence-labels.md). (*Supplied fact* | *Source*: Module 01)
 - **Job titles**: The titles in brackets in the table show who holds each role; a made-up title is allowed, a made-up approval is not. (*Supplied fact* | *Source*: Module 01)
-  - The operations lead is Tom Reyes, the ops lead named in the course's list of Halyard people. (*Supplied fact* | *Source*: Module 02)
+  - The ops lead is Tom Reyes, named in the course's list of Halyard people. (*Supplied fact* | *Source*: Module 02)
   - Customer security is assumed to be the legal lead, Lena Vogel, because they set the access and data-transfer boundary (question log row 5). (*Assumption* | *Owner*: Sponsor | *Source*: Module 02, HF-INT-01 Q4)
   - "Head of operations" and "senior operations coordinator" are placeholders invented for this file, because no course source names those roles. (*Assumption* | *Owner*: Sponsor | *Source*: Module 01)
   - Customer IT, which makes deployment changes and restores infrastructure, is assumed to be the platform team that may operate the service after handover; the course names the platform team but no separate IT group (question log row 20). (*Assumption* | *Owner*: Sponsor | *Source*: Module 01, HF-INT-01 Q10)
+- **Owner vocabulary**: Every artefact spells each owner one way: sponsor; ops lead, Tom Reyes; legal lead, Lena Vogel; customer security (assumed: legal lead); customer IT (assumed: platform team); platform team lead (to confirm); operations SME; embedded engineer; finance lead, sales lead, CRM data owner and support data owner, each (to confirm). The first use in a file gives the role then the name, later uses the short role; the assumptions are in the lines above. (*Decision* | *Source*: Module 01, Module 02, Module 05)
 - **Approvals**: No approval below has happened, so every row is approval pending. (*Approval pending* | *Approver*: Sponsor | *Source*: Module 01)
 
 | Activity | Responsible (does the work) | Accountable (approves) | Status |
@@ -14,8 +15,8 @@
 | Discovery | Embedded engineer interviews staff, keeps the question log, times the baseline and drafts the evaluation questions | Sponsor (head of operations) | Approval pending |
 | Source approval (access) | Embedded engineer prepares the access request for each source; each source owner confirms which version is current | Customer security (assumed: legal lead, Lena Vogel) | Approval pending |
 | Deployment | Embedded engineer prepares the release and its evidence; customer IT (assumed: platform team; question log row 20) makes the change | Customer IT (assumed: platform team; question log row 20), with customer security able to block on access grounds | Approval pending |
-| Incident response | Embedded engineer pauses the affected path and gathers evidence; customer IT (assumed: platform team) restores infrastructure | Customer security for access-control incidents; operations lead for service incidents (one per incident, never both) | Approval pending |
-| Acceptance | Embedded engineer presents the evidence; operations SME (senior operations coordinator) scores the question set | Operations lead (ops lead, Tom Reyes) | Approval pending |
+| Incident response | Embedded engineer pauses the affected path and gathers evidence; customer IT (assumed: platform team) restores infrastructure | Customer security for access-control incidents; ops lead for service incidents (one per incident, never both) | Approval pending |
+| Acceptance | Embedded engineer presents the evidence; operations SME (senior operations coordinator) scores the question set | Ops lead, Tom Reyes | Approval pending |
 
 ## Duties that remain with customer security and operations
 
@@ -25,10 +26,10 @@
   - Leading access-control incidents. (*Approval pending* | *Approver*: Customer security | *Source*: No source)
   - Signing off that the permission tests cover every user group before each release. (*Approval pending* | *Approver*: Customer security | *Source*: No source)
   - No course source names a security person, team or job title; "customer security" appears only as a function in module 01, and the legal lead is assumed to fill it until the sponsor confirms (question log row 5). (*Requires customer validation* | *Owner*: Sponsor | *Source*: Module 01, Module 02)
-- **Operations**: These duties stay with Halyard's operations function. (*Approval pending* | *Approver*: Operations lead | *Source*: Module 01)
-  - Naming source owners and resolving conflicting versions; the operations lead can name the current handling SOP for the pilot, and the other policies need an owner list. (*Interview claim* | *Source*: HF-INT-01 Q3 | *Speaker*: Tom)
+- **Operations**: These duties stay with Halyard's operations function. (*Approval pending* | *Approver*: Ops lead | *Source*: Module 01)
+  - Naming source owners and resolving conflicting versions; the ops lead can name the current handling SOP for the pilot, and the other policies need an owner list. (*Interview claim* | *Source*: HF-INT-01 Q3 | *Speaker*: Tom)
   - Accepting production use. (*Supplied fact* | *Source*: Module 01)
-  - Providing SME time for the question set. (*Approval pending* | *Approver*: Operations lead | *Source*: Module 01)
+  - Providing SME time for the question set. (*Approval pending* | *Approver*: Ops lead | *Source*: Module 01)
   - Owning the service after handover is not agreed: the platform team may run it but has not agreed, and must rehearse the runbook before handover is accepted (question log row 9). (*Interview claim* | *Source*: HF-INT-01 Q10 | *Speaker*: Tom)
 - **Embedded engineer, by contrast**: Does the work and produces the evidence. (*Supplied fact* | *Source*: Module 01)
   - Can stop a release on a failed gate. (*Approval pending* | *Approver*: Sponsor | *Source*: No source)
@@ -38,7 +39,7 @@
 
 - **Sponsor wants speed**: Pushes against the Evidence gate line (release before SME review and leak tests finish); customer security decides, and the permission tests are not waived. (*Assumption* | *Owner*: Sponsor | *Source*: Module 01, HF-BRIEF-01)
 - **Legal wants confidentiality**: Pushes against the First users line (keep sales off until legal documents, titles included, are proven hidden from them); the legal lead sets that boundary and, as the assumed customer security authority, decides. (*Assumption* | *Owner*: Legal lead | *Source*: Module 01, Module 02, HF-INT-01 Q4)
-- **Operations wants reliability**: Pushes against the Outcome line (a speed measure can reward fast but wrong answers); the operations lead decides at acceptance. (*Assumption* | *Owner*: Operations lead | *Source*: Module 01, HF-INT-01 Q8)
+- **Operations wants reliability**: Pushes against the Outcome line (a speed measure can reward fast but wrong answers); the ops lead decides at acceptance. (*Assumption* | *Owner*: Ops lead | *Source*: Module 01, HF-INT-01 Q8)
 
 ## Capacity reduction
 
@@ -52,9 +53,9 @@ If delivery capacity halves, the user outcome stays (a current, approved, cited 
 What stays, unchanged: (*Approval pending* | *Approver*: Sponsor | *Source*: Module 01)
 
 - Permission tests for every user group in the pilot, including checks that legal documents and their titles stay hidden. (*Approval pending* | *Approver*: Customer security | *Source*: Module 01)
-- The SME-reviewed question set and expected behaviour. (*Approval pending* | *Approver*: Operations lead | *Source*: Module 01)
-- A citation on every answer, or abstention. (*Approval pending* | *Approver*: Operations lead | *Source*: Module 01)
-- The degraded-mode message with a human fallback when search is unavailable. (*Approval pending* | *Approver*: Operations lead | *Source*: Module 01)
+- The SME-reviewed question set and expected behaviour. (*Approval pending* | *Approver*: Ops lead | *Source*: Module 01)
+- A citation on every answer, or abstention. (*Approval pending* | *Approver*: Ops lead | *Source*: Module 01)
+- The degraded-mode message with a human fallback when search is unavailable. (*Approval pending* | *Approver*: Ops lead | *Source*: Module 01)
 - **The escalation line**: An access-control failure pauses the release. (*Approval pending* | *Approver*: Customer security | *Source*: Module 01)
 
 The reduced scope goes to the sponsor for sign-off; nothing is cut silently. If the narrower scope still cannot meet the date, the date moves, not the permission tests. (*Approval pending* | *Approver*: Sponsor | *Source*: Module 01)
@@ -73,3 +74,4 @@ The reduced scope goes to the sponsor for sign-off; nothing is cut silently. If 
 | 0.6 | 2026-11-30 | 02 | Customer security assumed to be the legal lead; the operations lead named as Tom Reyes; independent check asked for | HF-INT-01 Q4; Module 02 list of people; question log row 5 | Pending |
 | 0.7 | 2026-12-01 | 03 | Gendered pronouns replaced with role names | Repo writing rule: no gendered pronouns unless the course states them | Pending |
 | 0.8 | 2026-12-02 | 05 | Customer IT assumed to be the platform team (Deployment and Incident response rows); "Source approval" renamed "Source approval (access)" to separate it from the readiness plan's version approval | Module 05 readiness plan and ADR; HF-INT-01 Q10; question log row 20; pull request review | Pending |
+| 0.9 | 2026-12-02 | 05 | Owner vocabulary added; the acceptance row and prose use "ops lead" | Module 01, Module 02, Module 05; review pass | Pending |

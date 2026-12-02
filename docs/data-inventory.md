@@ -1,6 +1,6 @@
 # Ask Halyard data inventory
 
-- [*Decision* | *Source*: No source] **Version**: 0.3 draft, 2026-12-02; each change is listed in the [change log](#change-log).
+- [*Decision* | *Source*: No source] **Version**: 0.4 draft, 2026-12-02; each change is listed in the [change log](#change-log).
 
 - [*Decision* | *Source*: Module 03] This inventory lists every data source Ask Halyard might use, one row per source or part of a source, so that a reader can see what is known about each before anything is built. The pilot it supports is the one chosen in the [discovery canvas](discovery-canvas.md): a read-only lookup of approved ops policy, starting with the temperature-sensitive handling SOP.
 - [*Supplied fact* | *Source*: Module 03] The embedded engineer does not have Halyard's files. Every count below is the client's own description of its data, and the lab paths (`lab/shared-drive/`, `lab/tickets.jsonl`, `./lakehouse`) belong to later technical courses, so no file has been opened, parsed or counted.
@@ -62,7 +62,7 @@ Rows:
 | Estimated volume | [*Supplied fact* \| *Source*: Module 03] 2,000 shipments (the client's description) |
 | Update cadence | [*Requires customer validation* \| *Owner*: CRM data owner (to confirm) \| *Source*: Module 03] Unknown; owner: CRM data owner (to confirm). Shipments are expected to change while a copy is running (question log row 15) |
 | Access method | [*Planned / not verified* \| *Source*: Module 03, HF-INT-01 Q9] Not connected for the pilot. If a later slice needs it: read-only, cursor pagination (records arrive a page at a time and a bookmark says where to resume), an `updated_since` filter for changes, and waiting when the CRM replies 429 "slow down, try again in N seconds". Never a write scope |
-| Sensitivity | [*Requires customer validation* \| *Owner*: Legal lead (assumed customer security) \| *Source*: HF-BRIEF-01] Unknown; owner: legal lead as assumed customer security. Shipments carry customer and commercial detail, and the shared-drive rules do not cover the CRM (question log rows 4, 5) |
+| Sensitivity | [*Requires customer validation* \| *Owner*: Customer security (assumed: legal lead) \| *Source*: HF-BRIEF-01] Unknown; owner: customer security (assumed: legal lead). Shipments carry customer and commercial detail, and the shared-drive rules do not cover the CRM (question log rows 4, 5) |
 | Authoritative-version rule | [*Supplied fact* \| *Source*: Module 03] Shipment status comes from the CRM, never from an old PDF or a ticket |
 | Deletion behaviour | [*Planned / not verified* \| *Source*: Module 03] Soft-deleted shipments must not be used in any answer and must leave every copy at the next sync |
 | Quality concerns | [*Supplied fact* \| *Source*: Module 03] Records change during a copy, so a crash mid-copy can leave gaps or repeats, and a retry after a faked 503 outage can create duplicate records |
@@ -192,10 +192,10 @@ Rows:
 | Source owner | [*Assumption* \| *Owner*: Sponsor \| *Source*: HF-INT-01 Q4] The legal lead sets the rules and is assumed to be Halyard's customer security, which approves source access; the sponsor must confirm, and say who checks the legal lead's rules independently (question log row 5) |
 | Format | [*Supplied fact* \| *Source*: Module 03] A JSON file mapping each team to the folders it can read |
 | Estimated volume | [*Supplied fact* \| *Source*: Module 03] 4 teams and 4 folders: sales reads `sales/` and `ops/`; ops reads `ops/`; legal reads `legal/` and `finance/`; finance reads `finance/` |
-| Update cadence | [*Requires customer validation* \| *Owner*: Legal lead (assumed customer security) \| *Source*: No source] Unknown; owner: legal lead as assumed customer security. Rules change when people join, move or leave (question log row 4) |
+| Update cadence | [*Requires customer validation* \| *Owner*: Customer security (assumed: legal lead) \| *Source*: No source] Unknown; owner: customer security (assumed: legal lead). Rules change when people join, move or leave (question log row 4) |
 | Access method | [*Planned / not verified* \| *Source*: Module 03] Read at every index refresh and stored beside each passage; the permission filter runs inside the search itself, in the same database query, so forbidden passages never reach the model |
 | Sensitivity | [*Decision* \| *Source*: Module 03] Not secret in itself, but it is the control: an error here leaks every folder it covers. Hiding results in the user interface or telling the model not to mention them is not enough |
-| Authoritative-version rule | [*Requires customer validation* \| *Owner*: Legal lead (assumed customer security) \| *Source*: HF-BRIEF-01, Module 03] In the lab, `lab/shared-drive/acl.json`. In production, how a real user's identity and teams reach the search is unconfirmed (question log rows 4, 5) |
+| Authoritative-version rule | [*Requires customer validation* \| *Owner*: Customer security (assumed: legal lead) \| *Source*: HF-BRIEF-01, Module 03] In the lab, `lab/shared-drive/acl.json`. In production, how a real user's identity and teams reach the search is unconfirmed (question log rows 4, 5) |
 | Deletion behaviour | [*Planned / not verified* \| *Source*: Module 03] A removed grant takes effect on the next query, not the next re-index; a missing or unresolved principal gets nothing back (fail closed) |
 | Quality concerns | [*Interview claim* \| *Source*: Module 03, HF-INT-01 Q3 \| *Speaker*: Tom] Rules are per team and per folder, not per person or per document. People in two teams, such as Priya (sales and ops), read the union of both. A file copied into a more open folder inherits that folder's rule, and copies happen |
 | Intended use | [*Decision* \| *Source*: Module 03] The permission filter on every search, and the source of the negative test cases |
@@ -297,3 +297,4 @@ Rows:
 | 0.1 | 2026-12-01 | 03 | First version: 12 rows with all 13 fields, three findings, and the sample selection with blocker or risk verdicts | Module 03; HF-BRIEF-01; HF-INT-01 | Pending |
 | 0.2 | 2026-12-01 | 03 | Four values that quote the interview relabelled Interview claim; row 4 points to question log row 17; gendered pronouns replaced | Pre-tag review; evidence-labels rule: most cautious label | Pending |
 | 0.3 | 2026-12-02 | 05 | The superseded SOP version the owner names stays in the index as labelled history, never answering a "current" question and cited only in a labelled version comparison (row 4 deletion, row 11 volume and deletion, superseded sample) | Module 04 golden cases G02 and G12 (module precedence over the module 03 sample wording); question log row 3; pull request review | Pending |
+| 0.4 | 2026-12-02 | 05 | Owner strings follow the owner vocabulary in role boundaries v0.9 ("Ops lead", "Customer security (assumed: legal lead)", "platform team lead (to confirm)") | Role boundaries v0.9; review pass | Pending |

@@ -72,11 +72,12 @@ def main():
             fail(f"{p.relative_to(root)}: no version line"); continue
         if not rows or rows[-1] != v.group(1):
             fail(f"{p.relative_to(root)}: version {v.group(1)} != last change-log row {rows[-1] if rows else 'none'}")
-        if [float(r) for r in rows] != sorted(float(r) for r in rows):
+        key = lambda r: tuple(int(x) for x in r.split("."))  # 0.10 follows 0.9
+        if rows != sorted(rows, key=key):
             fail(f"{p.relative_to(root)}: change-log rows out of order")
         rel = str(p.relative_to(root))
         line = next((l for l in readme.splitlines() if rel in l and "v0." in l), None)
-        if line and f"v{v.group(1)}" not in line:
+        if line and not re.search(rf"v{re.escape(v.group(1))}(?!\d)", line):
             fail(f"README: status for {rel} does not show v{v.group(1)}")
 
     # 2. Relative links and anchors resolve (code blocks ignored)

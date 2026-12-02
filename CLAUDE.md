@@ -57,7 +57,7 @@ Course portfolio: the learner acts as the embedded engineer for **Halyard Freigh
 ## Artefact versioning (repo convention, not a course requirement)
 - Covered: every module artefact (starting at 0.1) & `docs/business-context.md`; not evidence files, the glossary, evidence labels or `docs/sources/`.
 - Version line under the H1 (`**Version**: 0.N draft, YYYY-MM-DD; each change is listed in the [change log](#change-log).`, in the file's own label form) & a final `## Change log`: 1 labelled lead line, then a table w/ Version, Date, Module, Change, Based on & Approval (`Pending` until a real sign-off). The business context has no labels & no Module column.
-- 1 row per commit that changes content, +0.1 each; the version line equals the latest row; below 1.0 while nothing is approved; editing the change log alone is not a version. Rows are added by hand in the same commit & checked against `git log --follow` before each tag; never rerun `docs/03-data-and-feasibility-assessment/add-change-logs.py`.
+- 1 row per commit that changes content, adding 1 to the minor number (0.9 → 0.10); the version line equals the latest row; below 1.0 while nothing is approved; editing the change log alone is not a version. Rows are added by hand in the same commit & checked against `git log --follow` before each tag; never rerun `docs/03-data-and-feasibility-assessment/add-change-logs.py`.
 - The README status shows each artefact's current version, updated in the same commit as the bump.
 
 ## Security & data (public repo)

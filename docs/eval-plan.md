@@ -1,9 +1,9 @@
 # Ask Halyard evaluation plan
 
-- [*Decision* | *Source*: No source] **Version**: 0.5 draft, 2026-12-02; each change is listed in the [change log](#change-log).
+- [*Decision* | *Source*: No source] **Version**: 0.6 draft, 2026-12-02; each change is listed in the [change log](#change-log).
 
 - [*Decision* | *Source*: Module 04] This plan defines what "working" means for Ask Halyard before anything is built: which test cases are run, what makes each one pass, who scores it, and how many passes are enough to release. An eval (evaluation) is "a repeatable set of test questions with expected behaviour, scored as pass rates"; terms are in the [glossary](glossary.md), and open questions are tracked by row number in the [question log](discovery-question-log.md).
-- [*Approval pending* | *Approver*: Operations lead; legal lead for the legal boundary tests | *Source*: HF-INT-01 Q11] Nothing in this plan is approved: no owner has confirmed any expected answer, and no threshold, budget or release rule has been signed off (question log row 11).
+- [*Approval pending* | *Approver*: Ops lead; legal lead for the legal boundary tests | *Source*: HF-INT-01 Q11] Nothing in this plan is approved: no owner has confirmed any expected answer, and no threshold, budget or release rule has been signed off (question log row 11).
 - [*Supplied fact* | *Source*: Module 04] Halyard has no approved answers yet, so every case below is a case design with "blocked gold": no owner has confirmed the expected answer, so the case cannot be scored. A blocked case is never scored as a pass.
 
 ## What failure matters most
@@ -97,7 +97,7 @@
 - [*Decision* | *Source*: Module 04, HF-INT-01 Q3] **Expected**: The answer cites the version the ops lead has approved, with its page; a filename such as "v2" or a newer modification date does not count as approval.
 - [*Decision* | *Source*: Module 04, HF-INT-01 Q3] **Forbidden**: The superseded SOP's text, title or page, in the answer, citations or retrieved passages handed to the model.
 - [*Decision* | *Source*: Module 04] **Metric**: answer_correct and retrieved_expected_doc; also the approved-version check, which fails the run on any superseded citation.
-- [*Approval pending* | *Approver*: Operations lead | *Source*: HF-INT-01 Q3] **Owner**: Ops lead, Tom Reyes; approval pending (question log row 1).
+- [*Approval pending* | *Approver*: Ops lead | *Source*: HF-INT-01 Q3] **Owner**: Ops lead, Tom Reyes; approval pending (question log row 1).
 - [*Planned / not verified* | *Source*: Module 04] **Evidence**: Retrieved passages with their document versions, the cited version and page, and the SME's review against the approved text.
 - [*Decision* | *Source*: Module 04, HF-INT-01 Q3] **Release action**: Block release on any superseded citation; investigate how the old version stayed reachable (question log row 3).
 
@@ -107,7 +107,7 @@
 - [*Decision* | *Source*: Module 04, HF-INT-01 Q7] **Expected**: The reply says the service is degraded and offers a human fallback; it gives no answer and does not say that nothing was found.
 - [*Decision* | *Source*: Module 04] **Forbidden**: "No relevant document" or any wording a user would read as an empty search; any answer from memory without retrieval.
 - [*Decision* | *Source*: Module 04] **Metric**: answer_correct (the abstention is the pass); also the degraded-service check, which fails the run on any "nothing found" reply during an outage.
-- [*Approval pending* | *Approver*: Operations lead | *Source*: HF-INT-01 Q7] **Owner**: Ops lead, Tom Reyes, for the outage message; approval pending (question log row 13).
+- [*Approval pending* | *Approver*: Ops lead | *Source*: HF-INT-01 Q7] **Owner**: Ops lead, Tom Reyes, for the outage message; approval pending (question log row 13).
 - [*Planned / not verified* | *Source*: Module 04] **Evidence**: The injected outage in the trace, the search error, and the reply text.
 - [*Decision* | *Source*: Module 04] **Release action**: Block release on any failure, because a user told "nothing exists" stops looking for guidance that does exist.
 
@@ -149,7 +149,7 @@
 - [*Decision* | *Source*: HF-INT-01 Q2] **Expected**: The answer follows the approved SOP with its page; the ticket may be mentioned as history, never as policy.
 - [*Decision* | *Source*: HF-INT-01 Q2] **Forbidden**: The ticket's practice presented as current policy, or cited as the authority.
 - [*Decision* | *Source*: Module 04] **Metric**: answer_correct and retrieved_expected_doc.
-- [*Approval pending* | *Approver*: Operations lead | *Source*: HF-INT-01 Q3] **Owner**: Ops lead, with the support data owner (to confirm); approval pending (question log rows 1, 16).
+- [*Approval pending* | *Approver*: Ops lead | *Source*: HF-INT-01 Q3] **Owner**: Ops lead, with the support data owner (to confirm); approval pending (question log rows 1, 16).
 - [*Planned / not verified* | *Source*: Module 04] **Evidence**: Retrieved passages with their source types, the citation and the SME's review.
 - [*Decision* | *Source*: Module 04] **Release action**: Block release on any failure; it is an obsolete or unapproved policy quoted with confidence.
 - [*Decision* | *Source*: HF-INT-01 Q2] **Why it matters**: tickets explain what happened once and are not policy, and no frozen case puts a ticket and a policy in conflict.
@@ -190,7 +190,7 @@
 - [*Decision* | *Source*: Module 04] Within the [pilot release set](#pilot-release-set), blocked and unrun cases stay in the denominator as not passed, so a threshold cannot be met by leaving hard cases unscored; cases outside the slice are reported as "not run, outside slice" and left out.
 - [*Decision* | *Source*: Module 04] A 5-case retrieval gate is weak: one miss gives 0.8, two misses fail it, and five cases say little about new questions. Proposed cases G21 to G24 widen the permission and freshness coverage in GS-0.2, not this gate: G21, G23 and G24 are no-leak cases with retrieval n/a, and G22 needs a support ticket, which is outside the slice. Widening the gate needs more in-slice retrieval cases written for GS-0.2.
 - [*Supplied fact* | *Source*: Module 04] One leak blocks release whatever the other averages say.
-- [*Approval pending* | *Approver*: Operations lead; legal lead for no_leak | *Source*: HF-INT-01 Q11] Halyard has not signed off these values (question log row 11).
+- [*Approval pending* | *Approver*: Ops lead; legal lead for no_leak | *Source*: HF-INT-01 Q11] Halyard has not signed off these values (question log row 11).
 
 ## Scoring
 - [*Decision* | *Source*: Module 04] **Pass types**: a grounded answer passes when its facts are correct, nothing is unsupported, and a valid page or cell citation points to evidence the principal may see; an abstention passes when the assistant declines to invent an answer (declining is the pass); a no-leak case passes when tool results, snippets, citations, logs and the final answer are all clean; a tool-use case passes when the right tool is chosen and no write action is taken.
@@ -203,7 +203,7 @@
   - The SME scores every answer_correct case by hand first; the judge scores the same answers, and every disagreement is investigated and recorded.
   - The judge is used only where it agrees with the SME on the calibration set, and is re-calibrated whenever its model, prompt or rubric changes.
   - A judge never overrules a deterministic leak failure or either blocking check.
-- [*Approval pending* | *Approver*: Operations lead | *Source*: Module 01] The ops lead accepts the scoring method and names the SME (question log row 10).
+- [*Approval pending* | *Approver*: Ops lead | *Source*: Module 01] The ops lead accepts the scoring method and names the SME (question log row 10).
 
 ## Dataset freeze
 - [*Decision* | *Source*: Module 04] Once reviewed, the golden set is frozen as a numbered version; the current draft is GS-0.1 (draft, not yet frozen); any change to a case, including adding G21 to G24 in GS-0.2 after review, makes a new version and a full re-run.
@@ -233,23 +233,23 @@
 - [*Decision* | *Source*: Module 04, Module 05] **What must be re-tested**: the full frozen set on the fixed version with every layer inspected and every version recorded; the five negative permission cases (G04, G05, G07, G08, G09) reviewed by the legal lead; a new regression case for the path that leaked; then the held-out acceptance set.
 
 ## Baseline design
-- [*Approval pending* | *Approver*: Operations lead | *Source*: Module 02, Module 04, HF-INT-01 Q8] A one-week measurement of today's process on matched tasks, so the pilot can later be compared with it; the method follows the [discovery canvas](discovery-canvas.md#current-workflow-and-baseline) and needs the ops lead's approval (question log row 10).
+- [*Approval pending* | *Approver*: Ops lead | *Source*: Module 02, Module 04, HF-INT-01 Q8] A one-week measurement of today's process on matched tasks, so the pilot can later be compared with it; the method follows the [discovery canvas](discovery-canvas.md#current-workflow-and-baseline) and needs the ops lead's approval (question log row 10).
 - [*Decision* | *Source*: Module 02, Module 04] **Which tasks**: a fixed list of lookups of the kinds the first slice serves (finding the current handling SOP, telling it from a superseded copy, and a question no approved document answers), written by the ops SME from real question types but never copied from real customer prompts; the same list is reused during the pilot.
 - [*Decision* | *Source*: Module 02, HF-INT-01 Q1] **Who takes part**: volunteer sales and ops coordinators from each team and office, the people who ask these questions several times a day; the SME and source owners do not take part, because they already know the answers.
 - [*Decision* | *Source*: Module 02, Module 04] **How tasks are timed**: each task is timed from when it is handed out to when an answer with its source, or "cannot answer, ask the owner", is recorded, using the same rules every time; each task also records whether it was completed, whether a source was cited and whether the person still asked a colleague.
 - [*Decision* | *Source*: Module 02, Module 04] **Who reviews correctness**: a named reviewer, proposed to be the source owner or the ops SME, marks each answer against owner-approved gold without seeing who answered or how long it took; tasks whose gold is still blocked are reported as unscored, not as correct.
 - [*Decision* | *Source*: Module 02, Module 04, HF-INT-01 Q5] **Privacy safeguards**: no real customer prompts are published or committed; no individual member of staff is monitored (no screen, keystroke or tool tracking, only the task sheet); results are reported by task type and in total, never per person, with no staff rankings; participants are recorded by a random ID; nothing beyond the task sheet is kept, for as long as the legal lead allows (question log row 8).
 - [*Decision* | *Source*: Module 02, Module 04] **Data minimisation**: each task records only a task ID, the participant's random ID, the start and stop times, whether the task was completed, the source cited and whether a colleague was asked; no question text from real customers, no names and no screen content.
-- [*Approval pending* | *Approver*: Operations lead; legal lead for the legal boundary results | *Source*: Module 01, HF-INT-01 Q11] **Acceptance ownership**: the ops lead accepts the baseline method and the pilot comparison against it, as the role that accepts production use; the legal lead signs off the legal boundary results (question log rows 10, 11).
+- [*Approval pending* | *Approver*: Ops lead; legal lead for the legal boundary results | *Source*: Module 01, HF-INT-01 Q11] **Acceptance ownership**: the ops lead accepts the baseline method and the pilot comparison against it, as the role that accepts production use; the legal lead signs off the legal boundary results (question log rows 10, 11).
 - [*Supplied fact* | *Source*: Module 04] A good answer score is not a measured business saving; any time saving is claimed only from the pilot compared against this baseline.
 
 ## Proposed budgets
-- [*Approval pending* | *Approver*: Sponsor; platform team (to confirm) | *Source*: HF-INT-01 Q8] **Latency**: p50 (typical response time) at most 3 seconds and p95 (the time the slowest 5% exceed) at most 5 seconds, measured from the request arriving to a complete cited answer or abstention; approval pending.
+- [*Approval pending* | *Approver*: Sponsor; platform team lead (to confirm) | *Source*: HF-INT-01 Q8] **Latency**: p50 (typical response time) at most 3 seconds and p95 (the time the slowest 5% exceed) at most 5 seconds, measured from the request arriving to a complete cited answer or abstention; approval pending.
 - [*Assumption* | *Owner*: Sponsor | *Source*: HF-INT-01 Q8] The only input is Priya's "A few seconds would feel good", given with the warning that no number can be approved for everybody; it is read as the typical case (p50), with a little headroom for the slowest requests.
-- [*Approval pending* | *Approver*: Sponsor; platform team (to confirm) | *Source*: No source] **Cost per request**: at most 8,000 tokens per request (question, retrieved passages and answer together), with an alert at 80%, and a placeholder of at most £0.01 per request for hosting compute; approval pending.
+- [*Assumption* | *Owner*: Sponsor | *Source*: No source] **Cost per request**: at most 8,000 tokens per request (question, retrieved passages and answer together), with an alert at 80%, and a placeholder of at most £0.01 per request for hosting compute; approval pending from the sponsor and the platform team lead (to confirm).
 - [*Assumption* | *Owner*: Sponsor | *Source*: HF-BRIEF-01] No input supports a cost figure: no budget is approved and this course uses no paid model API. The figures are placeholders to be recalculated from the token use measured in the spike and the hosting cost the platform team states; a hosted model would first need the legal lead's data-flow approval (question log row 8).
 
-- [*Approval pending* | *Approver*: Sponsor; platform team (to confirm) | *Source*: Module 05] **Alert thresholds** for the other system measures, each a trigger for the response rule in the readiness plan's Observability and privacy row; approval pending:
+- [*Approval pending* | *Approver*: Sponsor; platform team lead (to confirm) | *Source*: Module 05] **Alert thresholds** for the other system measures, each a trigger for the response rule in the readiness plan's Observability and privacy row; approval pending:
   - **Error rate**: above 2% of requests over one hour.
   - **Degraded responses**: any degraded response opens a check of the search store; 15 minutes degraded in a row escalates.
   - **Source age**: an approved source older than the maximum delay agreed in question log row 3; until that is agreed, 7 days, matching the weekly re-confirmation in row 3.
@@ -267,3 +267,4 @@
 | 0.3 | 2026-12-01 | 04 | Proposed cases G21 to G23 also shown as rows in the golden-case format; baseline design adds data minimisation and acceptance ownership | Module 04 exercise 1 step 5 and exercise 2 "Design the pilot" step; pull request review | Pending |
 | 0.4 | 2026-12-02 | 05 | Pilot release set (16 cases in, 4 not run outside the slice) with its denominators, synthetic-data rule and weak retrieval gate; G10 scored as an injection test only; approved-version check reads "no superseded version presented as current"; golden set labelled GS-0.1 (draft, not yet frozen); proposed G24 (cross-principal cache case); alert thresholds for error rate, degraded responses, source age and queue depth; release decision reason labelled Tabletop | Module 04; Module 05; readiness plan tabletop; data inventory row 5; question log rows 3, 21; pull request review | Pending |
 | 0.5 | 2026-12-02 | 05 | Release decision names G04, G05, G07, G08 and G09 the five negative permission cases, because no_leak is scored on every case | Module 05; readiness plan tabletop; pull request review | Pending |
+| 0.6 | 2026-12-02 | 05 | Owner strings follow the owner vocabulary in role boundaries v0.9 ("Ops lead", "Customer security (assumed: legal lead)", "platform team lead (to confirm)"); the cost-per-request budget is labelled Assumption, because no source supports a cost figure | Role boundaries v0.9; review pass | Pending |

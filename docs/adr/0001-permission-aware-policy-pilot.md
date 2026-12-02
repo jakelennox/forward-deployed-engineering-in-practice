@@ -1,6 +1,6 @@
 # 0001: Permission-aware policy pilot
 
-- [*Decision* | *Source*: No source] **Version**: 0.2 draft, 2026-12-02; each change is listed in the [change log](#change-log).
+- [*Decision* | *Source*: No source] **Version**: 0.3 draft, 2026-12-02; each change is listed in the [change log](#change-log).
 - [*Approval pending* | *Approver*: Sponsor for scope; legal lead for the data flow; platform team lead (to confirm) for operation | *Source*: Module 05, HF-INT-01 Q5, Q10] Status: Proposed; approval pending (question log rows 8, 9, 12).
 - [*Decision* | *Source*: Module 05] An architecture decision record (ADR) is a short note of one decision, its alternatives and when to revisit it. This one is written for a reader who was not in the room: the next engineer or operating team, who needs to know why the pilot is built this way and what would reopen the choice. Terms are in the [glossary](../glossary.md); open questions are tracked by row in the [question log](../discovery-question-log.md).
 
@@ -9,7 +9,7 @@
 - [*Requires customer validation* | *Owner*: Sponsor | *Source*: Module 05, HF-INT-01 Q10] Production identity and operating ownership remain release blockers: no company login is connected (question log row 4), and the platform team may operate the service but has not agreed (row 9).
 - [*Interview claim* | *Source*: HF-INT-01 Q5 | *Speaker*: Lena] Sending documents to a hosted model is not approved until the data flow and retention policy are shown; production prompts and traces may also contain confidential material.
 - [*Interview claim* | *Source*: HF-INT-01 Q3 | *Speaker*: Tom] The current version comes from a named owner, never from a filename or modification date; the ops lead can name the handling SOP for the first pilot.
-- [*Approval pending* | *Approver*: Sponsor; platform team (to confirm) | *Source*: HF-INT-01 Q8] The only latency target is the evaluation plan's [proposed budget](../eval-plan.md#proposed-budgets): p50 at most 3 seconds and p95 at most 5 seconds.
+- [*Approval pending* | *Approver*: Sponsor; platform team lead (to confirm) | *Source*: HF-INT-01 Q8] The only latency target is the evaluation plan's [proposed budget](../eval-plan.md#proposed-budgets): p50 at most 3 seconds and p95 at most 5 seconds.
 
 ## Options
 - [*Decision* | *Source*: Module 05] PostgreSQL/pgvector; managed search; non-generative source search. Each has one advantage and one drawback, each tied to a named Halyard constraint:
@@ -61,3 +61,4 @@
 |---|---|---|---|---|---|
 | 0.1 | 2026-12-02 | 05 | First version: context, three options with constraint-tied advantages and drawbacks, decision and search method, consequences, verification and observable revisit triggers; cache design added after the citation cache leak tabletop | Module 05; HF-INT-01 Q1 to Q5, Q7, Q8, Q10; question log rows 1, 3, 4, 8, 9, 12, 19 | Pending |
 | 0.2 | 2026-12-02 | 05 | Dense and hybrid compared on a stated 30-question synthetic retrieval probe set (development cases only), which also carries the 0.8 revisit trigger; hybrid example names an SOP version identifier, not the injection file; verification cites the pilot release set; ops lead approves each stage, customer IT (assumed: platform team) makes the change | Module 04 dataset freeze; evaluation plan v0.4; question log row 20; pull request review | Pending |
+| 0.3 | 2026-12-02 | 05 | Owner strings follow the owner vocabulary in role boundaries v0.9 ("Ops lead", "Customer security (assumed: legal lead)", "platform team lead (to confirm)") | Role boundaries v0.9; review pass | Pending |

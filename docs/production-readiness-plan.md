@@ -1,11 +1,11 @@
 # Ask Halyard production readiness plan
 
-- [*Decision* | *Source*: No source] **Version**: 0.4 draft, 2026-12-02; each change is listed in the [change log](#change-log).
+- [*Decision* | *Source*: No source] **Version**: 0.5 draft, 2026-12-02; each change is listed in the [change log](#change-log).
 
 - [*Decision* | *Source*: Module 05] This plan lists the questions a release of Ask Halyard must answer before it reaches real staff, and who answers each one. It is a release-readiness review extended for an AI assistant: the shortcuts a prototype may take, the evidence each area of the service needs, and the order in which that evidence is proved. Terms are in the [glossary](glossary.md); open questions are tracked by row number in the [question log](discovery-question-log.md).
 - [*Supplied fact* | *Source*: Module 05] The first release is still the approved policy workflow: approved source, ingestion, retrieval, grounded answer and a monitored user workflow. CRM tools, ticket summaries, the MCP server and the HTTP API are part of the north star, not of this release.
 - [*Planned / not verified* | *Source*: Module 05] Nothing in this plan has been built or tested. Every status reads "Not verified", because a planned control is not a verified one.
-- [*Approval pending* | *Approver*: Operations lead; legal lead for the access and data-flow rows | *Source*: Module 01, HF-INT-01 Q11] No row, stage or owner below has been agreed with Halyard.
+- [*Approval pending* | *Approver*: Ops lead; legal lead for the access and data-flow rows | *Source*: Module 01, HF-INT-01 Q11] No row, stage or owner below has been agreed with Halyard.
 - [*Decision* | *Source*: Module 05] **Handover reader**: the next engineer or operating team. Each row names its owner and the question log rows still open, so the team can act from this file alone.
 
 ## Prototype debt register
@@ -93,3 +93,4 @@
 | 0.2 | 2026-12-02 | 05 | Citation cache leak tabletop added; readiness table adds the change control row the tabletop found missing | Module 05; HF-INT-01 Q4; question log row 5 | Pending |
 | 0.3 | 2026-12-02 | 05 | Stages, Eval gates and Change control cite the pilot release set; stage 1 exit is no_leak 16 of 16 with answer scores reported, not gated; stage 3 needs the measured baseline; stage 4 needs no open legal-lead stop condition; ops lead approves stages, customer IT (assumed: platform team) makes the change; superseded version kept as labelled history; G12 removed from the filename row; "Unbounded tool output" mapped to Degraded status and "Mutable prompts" to Change control; alert thresholds, backpressure and nightly snapshot added; legal-lead concentration recorded; tabletop names the five negative permission cases and proposed G24 | Evaluation plan v0.4; data inventory v0.3; question log rows 5, 10, 20, 21; HF-INT-01 Q11; pull request review | Pending |
 | 0.4 | 2026-12-02 | 05 | Stage 4 entry starts with stage 3 exit, so every stage traces back to the pilot release set run | Module 05; pull request review | Pending |
+| 0.5 | 2026-12-02 | 05 | Owner strings follow the owner vocabulary in role boundaries v0.9 ("Ops lead", "Customer security (assumed: legal lead)", "platform team lead (to confirm)") | Role boundaries v0.9; review pass | Pending |

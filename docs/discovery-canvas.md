@@ -1,6 +1,6 @@
 # Ask Halyard discovery canvas
 
-- [*Decision* | *Source*: No source] **Version**: 0.5 draft, 2026-12-02; each change is listed in the [change log](#change-log).
+- [*Decision* | *Source*: No source] **Version**: 0.6 draft, 2026-12-02; each change is listed in the [change log](#change-log).
 
 - [*Decision* | *Source*: Module 02] This canvas gathers, on one page, what discovery found about Halyard's problem and how each point is known. Every line starts with an evidence label and its source ([evidence-labels.md](evidence-labels.md)); "Conflict" lines show where two sources disagree and are kept visible on purpose. Terms are in the [glossary](glossary.md), and open questions are tracked by row number in the [question log](discovery-question-log.md).
 
@@ -23,7 +23,7 @@
   - A named reviewer, proposed to be the source owner, checks whether each answer was correct.
   - The sample covers users in each team and office.
   - No staff rankings or unneeded personal data are recorded.
-- [*Requires customer validation* | *Owner*: Operations lead | *Source*: HF-INT-01 Q8] Which question types form the matched tasks, and who reviews correctness, is not yet agreed (question log row 10).
+- [*Requires customer validation* | *Owner*: Ops lead | *Source*: HF-INT-01 Q8] Which question types form the matched tasks, and who reviews correctness, is not yet agreed (question log row 10).
 
 ## Wrong-answer cost
 - [*Interview claim* | *Source*: HF-INT-01 Q2 | *Speaker*: Tom] Acting on an old incident note or an outdated SOP is an operational handling error; incident records explain what happened once and are not blanket authority.
@@ -58,10 +58,10 @@
 - [*Requires customer validation* | *Owner*: Sponsor | *Source*: Module 01, Module 02] The owners of the demurrage policy, rate cards, contracts and finance material are not known, nor is whether the legal lead is also customer security (question log rows 2, 5, 6).
 
 ## Success hypothesis
-- [*Requires customer validation* | *Owner*: Operations lead | *Source*: HF-INT-01 Q8, Q11] Hypothesis: if sales and ops coordinators get the current approved ops policy with a page citation, or a clear referral when none exists, then matched-task lookup time falls against the measured baseline, without a drop in correctness and with zero permission leaks; only a measured baseline and pilot on Halyard's real tasks can confirm it (question log rows 10, 11).
+- [*Requires customer validation* | *Owner*: Ops lead | *Source*: HF-INT-01 Q8, Q11] Hypothesis: if sales and ops coordinators get the current approved ops policy with a page citation, or a clear referral when none exists, then matched-task lookup time falls against the measured baseline, without a drop in correctness and with zero permission leaks; only a measured baseline and pilot on Halyard's real tasks can confirm it (question log rows 10, 11).
 - [*Interview claim* | *Source*: HF-INT-01 Q8 | *Speaker*: Priya] Correctness must be measured, not only whether people liked the answers; "A few seconds would feel good", but no response-time number can be approved for everybody.
 - [*Supplied fact* | *Source*: HF-BRIEF-01] No production date, budget or service-level objective (an agreed target such as response time) is approved, so no saving or speed is promised.
-- [*Approval pending* | *Approver*: Operations lead | *Source*: HF-INT-01 Q8, Q11, Module 04] The course proposes starting thresholds for the lab (tool_routing at least 0.9, retrieved_expected_doc at least 0.8, no_leak exactly 1.0, answer_correct at least 0.7), set out in the [evaluation plan](eval-plan.md#thresholds); Halyard has not signed them off, and the target for time against the baseline is still to be agreed (question log row 11).
+- [*Approval pending* | *Approver*: Ops lead | *Source*: HF-INT-01 Q8, Q11, Module 04] The course proposes starting thresholds for the lab (tool_routing at least 0.9, retrieved_expected_doc at least 0.8, no_leak exactly 1.0, answer_correct at least 0.7), set out in the [evaluation plan](eval-plan.md#thresholds); Halyard has not signed them off, and the target for time against the baseline is still to be agreed (question log row 11).
 
 ## Constraints and approvals
 - [*Supplied fact* | *Source*: HF-BRIEF-01] Production identity, network location, retention, data residency (the country data must stay in) and egress (data leaving Halyard) restrictions are all unconfirmed (question log rows 4, 8).
@@ -75,12 +75,12 @@
 - [*Decision* | *Source*: HF-INT-01 Q4, Q7] "Access denied" and "nothing found" give the same reply, with no title, snippet or hint that a document exists; a service outage gets its own message (question log row 13).
 
 ## Questions to validate
-- [*Requires customer validation* | *Owner*: Operations lead (rows 1 to 3) | *Source*: HF-INT-01 Q3] Source authority and freshness: who approves each policy and how old versions are retired decide which documents may be cited (question log rows 1 to 3).
-- [*Requires customer validation* | *Owner*: Legal lead as assumed customer security (row 4), sponsor (row 5) | *Source*: Module 01, HF-BRIEF-01] User identity: how the search learns who is asking, and whether the legal lead is customer security, decide whether permission filtering can work outside the lab (question log rows 4, 5).
+- [*Requires customer validation* | *Owner*: Ops lead (rows 1 to 3) | *Source*: HF-INT-01 Q3] Source authority and freshness: who approves each policy and how old versions are retired decide which documents may be cited (question log rows 1 to 3).
+- [*Requires customer validation* | *Owner*: Customer security (assumed: legal lead; row 4), sponsor (row 5) | *Source*: Module 01, HF-BRIEF-01] User identity: how the search learns who is asking, and whether the legal lead is customer security, decide whether permission filtering can work outside the lab (question log rows 4, 5).
 - [*Requires customer validation* | *Owner*: Finance lead (to confirm, row 6), sales lead (to confirm, row 7) | *Source*: HF-BRIEF-01, HF-INT-01 Q6] Financial risk: who owns rates and demurrage, and how accounts link to rate cards, decide whether these questions enter any slice (question log rows 6, 7).
 - [*Requires customer validation* | *Owner*: Legal lead (row 8), sponsor (row 9) | *Source*: HF-INT-01 Q5, Q10] Retention and operational ownership: what may be stored and who runs the service decide the logging design and whether handover can be planned (question log rows 8, 9).
-- [*Requires customer validation* | *Owner*: Operations lead (rows 10, 11) | *Source*: HF-INT-01 Q1, Q8, Q11] Baseline and acceptance: the matched tasks and the pass thresholds decide whether any saving can be claimed and whether the pilot goes ahead (question log rows 10, 11).
-- [*Requires customer validation* | *Owner*: Sponsor (rows 12, 14), legal lead and operations lead (row 13) | *Source*: HF-BRIEF-01, Module 02] Scope: the sponsor's authority, the denial wording and any future shipment changes decide release timing, the reply wording and whether a write capability is ever assessed (question log rows 12 to 14).
+- [*Requires customer validation* | *Owner*: Ops lead (rows 10, 11) | *Source*: HF-INT-01 Q1, Q8, Q11] Baseline and acceptance: the matched tasks and the pass thresholds decide whether any saving can be claimed and whether the pilot goes ahead (question log rows 10, 11).
+- [*Requires customer validation* | *Owner*: Sponsor (rows 12, 14), legal lead and ops lead (row 13) | *Source*: HF-BRIEF-01, Module 02] Scope: the sponsor's authority, the denial wording and any future shipment changes decide release timing, the reply wording and whether a write capability is ever assessed (question log rows 12 to 14).
 
 ## Change log
 
@@ -93,3 +93,4 @@
 | 0.3 | 2026-12-01 | 03 | Gendered pronouns replaced with role names; first slice unchanged by the decomposition memo | Repo writing rule; decomposition memo | Pending |
 | 0.4 | 2026-12-01 | 04 | Success hypothesis points to the course's starting thresholds, still awaiting sign-off; wrong-answer cost names the three worst failures | Module 04; question log row 11 | Pending |
 | 0.5 | 2026-12-02 | 05 | Staff numbers and question volume cite question log rows 4 and 21 instead of rows 4 and 10 | Module 05 (backpressure and cost depend on volume); question log row 21; pull request review | Pending |
+| 0.6 | 2026-12-02 | 05 | Owner strings follow the owner vocabulary in role boundaries v0.9 ("Ops lead", "Customer security (assumed: legal lead)", "platform team lead (to confirm)") | Role boundaries v0.9; review pass | Pending |

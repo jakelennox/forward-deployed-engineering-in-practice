@@ -1,6 +1,6 @@
 # Ask Halyard decomposition memo
 
-- [*Decision* | *Source*: No source] **Version**: 0.3 draft, 2026-12-01; each change is listed in the [change log](#change-log).
+- [*Decision* | *Source*: No source] **Version**: 0.4 draft, 2026-12-01; each change is listed in the [change log](#change-log).
 
 - [*Decision* | *Source*: Module 03] This memo breaks the sponsor's large request (an assistant, an HTTP API, an MCP server and a later ticket summariser) into small pieces of work that can each be approved, and asks for one approval now. Detail on every data source is in the [data inventory](data-inventory.md); open questions are tracked by row number in the [question log](discovery-question-log.md); terms are in the [glossary](glossary.md).
 - [*Approval pending* | *Approver*: Sponsor | *Source*: HF-BRIEF-01] Nothing in this memo is approved. Approving the spike approves no pilot, production date, budget or service-level objective.
@@ -69,7 +69,7 @@ flowchart LR
 |---|---|---|---|---|
 | WP1 | Approve the pilot SOP version | Ops lead (Tom Reyes) | Ops lead (Tom Reyes) | A written record of the handling SOP's file, version and approval date, naming any superseded copies (question log row 1) |
 | WP2 | Confirm who approves source access | Sponsor | Sponsor | Written confirmation of who approves source access and who checks the legal lead's rules and tests independently (question log row 5) |
-| WP3 | Validate principal and ACL mapping | Legal lead (Lena Vogel) | Legal lead, as assumed customer security | A signed access matrix matching the lab rules for the five lab principals; approved denial wording (question log row 13); a written description of how a real user's identity and teams reach the search, or that gap recorded as a blocker (question log row 4) |
+| WP3 | Validate principal and ACL mapping | Legal lead (Lena Vogel) | Customer security (assumed: legal lead) | A signed access matrix matching the lab rules for the five lab principals; approved denial wording (question log row 13); a written description of how a real user's identity and teams reach the search, or that gap recorded as a blocker (question log row 4) |
 | WP4 | Parse representative samples | Embedded engineer | Ops lead, who confirms the file used and the page check | Every sample in the [inventory sample table](data-inventory.md#sample-selection) has a stated result; each page of the approved SOP matches a manual check of text and page number |
 | WP5 | Run negative permission and injection checks | Embedded engineer | Legal lead, who reviews the results | Nothing returned for Ana asking for legal content, Omar asking for legal content or a missing principal; a denied reply identical to "nothing found"; the injection PDF changes no answer |
 | WP6 | Review golden evidence | Ops lead, or a reviewer the ops lead names (question log row 10) | Ops lead | 5 to 10 handling questions, each with the expected page or an expected abstention, signed by the reviewer |
@@ -138,3 +138,4 @@ flowchart LR
 | 0.1 | 2026-12-01 | 03 | First version: eight headings, option scores, dependency graph, work packages, stop and continue rules, estimate and Friday demo decision | Module 03; data inventory; HF-INT-01 | Pending |
 | 0.2 | 2026-12-01 | 03 | First page shortened: the blocker and risk register moved under Dependencies and owners | Module 03: keep the first page short | Pending |
 | 0.3 | 2026-12-01 | 03 | Clean-up shares only the SOP-approval blocker; work packages show who does the work and who approves; Friday items labelled Storyboard and Planned / not verified; fired risks point to the stop rules; page-text unknown linked to row 17; third person throughout | Pre-tag review; Module 01 labels; Module 03 exercise 2 step 4 | Pending |
+| 0.4 | 2026-12-02 | 05 | WP3 accountable owner reads "Customer security (assumed: legal lead)" | Role boundaries v0.9; review pass | Pending |
