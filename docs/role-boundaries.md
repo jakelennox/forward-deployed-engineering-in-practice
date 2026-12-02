@@ -1,7 +1,14 @@
 # Ask Halyard role boundaries
 
-- **Version**: 0.9 draft, 2026-12-02; each change is listed in the [change log](#change-log). (*Decision* | *Source*: No source)
-- **What this file is**: Who does the work (responsible) and who approves it (accountable) for the 5 activities in the [engagement charter](engagement-charter.md). Labels and sources are explained in [evidence-labels.md](evidence-labels.md). (*Supplied fact* | *Source*: Module 01)
+- **Version**: 0.10 draft, 2026-12-02; each change is listed in the [change log](#change-log). (*Decision* | *Source*: No source)
+- **At a glance**: Who does the work and who approves it for each activity. (*Decision* | *Source*: Module 01)
+  - **Purpose**: Separates the doer (responsible) from the approver (accountable) for 5 activities, so nobody approves their own work. (*Decision* | *Source*: Module 01)
+  - **Decision needed**: The sponsor confirms who approves source access and who checks the legal lead independently (question log row 5), and which team makes production changes (row 20); no date is set. (*Decision* | *Source*: Module 01)
+  - **Status**: Draft; every row approval pending. (*Decision* | *Source*: Module 01)
+  - **Top open rows**: 5 (source access approver), 9 (operating team), 20 (customer IT and the platform team). (*Decision* | *Source*: Module 01)
+  - **Changed in this version**: The ops lead, not customer IT, approves Deployment, so the team that makes the change no longer approves it. (*Decision* | *Source*: Module 01)
+  - **Handover reader**: Anyone at Halyard or on the next team asking who signs what. (*Decision* | *Source*: Module 01)
+- **What this file is**: Who does the work (responsible) and who approves it (accountable) for the 5 activities module 01 names: discovery, source approval, deployment, incident response and acceptance. Labels and sources are explained in [evidence-labels.md](evidence-labels.md). (*Supplied fact* | *Source*: Module 01)
 - **Job titles**: The titles in brackets in the table show who holds each role; a made-up title is allowed, a made-up approval is not. (*Supplied fact* | *Source*: Module 01)
   - The ops lead is Tom Reyes, named in the course's list of Halyard people. (*Supplied fact* | *Source*: Module 02)
   - Customer security is assumed to be the legal lead, Lena Vogel, because they set the access and data-transfer boundary (question log row 5). (*Assumption* | *Owner*: Sponsor | *Source*: Module 02, HF-INT-01 Q4)
@@ -14,7 +21,7 @@
 |---|---|---|---|
 | Discovery | Embedded engineer interviews staff, keeps the question log, times the baseline and drafts the evaluation questions | Sponsor (head of operations) | Approval pending |
 | Source approval (access) | Embedded engineer prepares the access request for each source; each source owner confirms which version is current | Customer security (assumed: legal lead, Lena Vogel) | Approval pending |
-| Deployment | Embedded engineer prepares the release and its evidence; customer IT (assumed: platform team; question log row 20) makes the change | Customer IT (assumed: platform team; question log row 20), with customer security able to block on access grounds | Approval pending |
+| Deployment | Embedded engineer prepares the release and its evidence; customer IT (assumed: platform team; question log row 20) makes the change | Ops lead (accepts production use), with customer security able to block on access grounds | Approval pending |
 | Incident response | Embedded engineer pauses the affected path and gathers evidence; customer IT (assumed: platform team) restores infrastructure | Customer security for access-control incidents; ops lead for service incidents (one per incident, never both) | Approval pending |
 | Acceptance | Embedded engineer presents the evidence; operations SME (senior operations coordinator) scores the question set | Ops lead, Tom Reyes | Approval pending |
 
@@ -75,3 +82,4 @@ The reduced scope goes to the sponsor for sign-off; nothing is cut silently. If 
 | 0.7 | 2026-12-01 | 03 | Gendered pronouns replaced with role names | Repo writing rule: no gendered pronouns unless the course states them | Pending |
 | 0.8 | 2026-12-02 | 05 | Customer IT assumed to be the platform team (Deployment and Incident response rows); "Source approval" renamed "Source approval (access)" to separate it from the readiness plan's version approval | Module 05 readiness plan and ADR; HF-INT-01 Q10; question log row 20; pull request review | Pending |
 | 0.9 | 2026-12-02 | 05 | Owner vocabulary added; the acceptance row and prose use "ops lead" | Module 01, Module 02, Module 05; review pass | Pending |
+| 0.10 | 2026-12-02 | 05 | At a glance block added; Deployment accountable is the ops lead, who accepts production use, so customer IT no longer both makes and approves the change; the five activities are named here, since the charter does not list them | Module 01 ("The operations lead accepts production use"; five activities); readiness plan v0.7; review pass | Pending |

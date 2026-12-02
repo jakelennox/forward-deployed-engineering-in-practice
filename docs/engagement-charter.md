@@ -1,6 +1,13 @@
 # Ask Halyard engagement charter
 
-- **Version**: 0.10 draft, 2026-12-02; each change is listed in the [change log](#change-log). (*Decision* | *Source*: No source)
+- **Version**: 0.11 draft, 2026-12-02; each change is listed in the [change log](#change-log). (*Decision* | *Source*: No source)
+- **At a glance**: What this charter asks for and what is still open. (*Decision* | *Source*: Module 01)
+  - **Purpose**: Bounds the Ask Halyard engagement: sponsor, outcome, exclusions, decision rights and the evidence a release needs. (*Decision* | *Source*: Module 01)
+  - **Decision needed**: The sponsor approves the scope and boundaries below; the ops lead, Tom Reyes, approves the outcome target once a baseline exists (question log rows 10, 11); no date is set. (*Decision* | *Source*: Module 01)
+  - **Status**: Draft; nothing approved. (*Decision* | *Source*: Module 01)
+  - **Top open rows**: 5 (who checks the legal lead's access boundary independently), 10 (baseline), 11 (pass thresholds), 12 (who the sponsor is). (*Decision* | *Source*: Module 01)
+  - **Changed in this version**: The legal boundary review is a release condition awaiting the legal lead; the change log no longer reads as an approval of the time target. (*Decision* | *Source*: Module 01)
+  - **Handover reader**: The sponsor, and the next engineer joining the engagement. (*Decision* | *Source*: Module 01)
 - **Context**: Halyard Freight is a fictional freight forwarder with about 600 staff and offices in Rotterdam, Felixstowe and Singapore. Its guidance is spread across a shared drive, the customer records system (CRM) and old support tickets, and the sponsor has asked for Ask Halyard, an assistant that answers staff questions. (*Supplied fact* | *Source*: Module 01, HF-BRIEF-01)
 - **How to read this charter**: Each line ends with an evidence label and its source ([evidence-labels.md](evidence-labels.md)); terms are in the [glossary](glossary.md), and open questions are tracked by row number in the [question log](discovery-question-log.md). (*Decision* | *Source*: Module 01, Module 02)
 - **Sponsor**: The person at Halyard who requested Ask Halyard and approves its scope. (*Supplied fact* | *Source*: Module 01, Module 02)
@@ -32,9 +39,9 @@
   - Production use: accepted by the operations lead. (*Supplied fact* | *Source*: Module 01)
 - **Evidence gate**: A release needs all of the following shown, not claimed. (*Approval pending* | *Approver*: Ops lead | *Source*: Module 01)
   - An operations SME (subject-matter expert) has reviewed the test questions and the expected behaviour. (*Approval pending* | *Approver*: Ops lead | *Source*: Module 01)
-  - Every answer cites its document and page, or abstains (says it cannot answer from the sources the user can access). (*Approval pending* | *Approver*: Ops lead | *Source*: Module 01)
+  - Every answer cites its document and page, or abstains (says it cannot answer from the sources the user can access; see the [fixed wording](eval-plan.md#fixed-wording)). (*Approval pending* | *Approver*: Ops lead | *Source*: Module 01)
   - Permission tests show zero leaks for every pilot user group, including document titles and any hint that a restricted document exists. (*Approval pending* | *Approver*: Customer security | *Source*: Module 01, HF-INT-01 Q4)
-  - The legal lead has reviewed the legal boundary tests; model benchmark scores are not accepted in their place. (*Interview claim* | *Source*: HF-INT-01 Q11 | *Speaker*: Lena)
+  - The legal lead has reviewed the legal boundary tests; model benchmark scores are not accepted in their place. (*Approval pending* | *Approver*: Legal lead | *Source*: HF-INT-01 Q11)
   - The course proposes starting thresholds for the lab in the [evaluation plan](eval-plan.md#thresholds) (tool_routing at least 0.9, retrieved_expected_doc at least 0.8, no_leak exactly 1.0, answer_correct at least 0.7); Halyard has not signed them off, and who signs besides the ops lead is not agreed (question log row 11). (*Requires customer validation* | *Owner*: Ops lead | *Source*: Module 01, Module 04)
 - **Escalation**: An access-control failure pauses the release immediately (stop condition). (*Approval pending* | *Approver*: Customer security | *Source*: Module 01)
   - An unapproved data transfer outside Halyard, or an answer presented as contractual authority without a source, also pauses the release. (*Interview claim* | *Source*: HF-INT-01 Q11 | *Speaker*: Lena)
@@ -59,5 +66,6 @@
 | 0.6 | 2026-11-30 | 02 | Customer security assumed to be the legal lead, with an independent check asked for | HF-INT-01 Q4; question log row 5 | Pending |
 | 0.7 | 2026-12-01 | 03 | Gendered pronouns replaced with role names | Repo writing rule: no gendered pronouns unless the course states them | Pending |
 | 0.8 | 2026-12-01 | 04 | Evidence gate points to the course's starting thresholds in the evaluation plan, still awaiting sign-off; escalation adds an obsolete policy and an outage reported as "no relevant document" | Module 04; question log row 11 | Pending |
-| 0.9 | 2026-12-02 | 05 | Time target approved by the operations lead as part of pilot acceptance, matching question log row 11 and the readiness plan's stage 3 exit | Module 01 (operations lead accepts production use); Module 05 staged release; question log row 11; pull request review | Pending |
+| 0.9 | 2026-12-02 | 05 | Time-target approver set to the operations lead (pilot acceptance), approval pending, matching question log row 11 and the readiness plan's stage 3 exit | Module 01 (operations lead accepts production use); Module 05 staged release; question log row 11; pull request review | Pending |
 | 0.10 | 2026-12-02 | 05 | Owner strings follow the owner vocabulary in role boundaries v0.9 ("Ops lead", "Customer security (assumed: legal lead)", "platform team lead (to confirm)") | Role boundaries v0.9; review pass | Pending |
+| 0.11 | 2026-12-02 | 05 | At a glance block added; the legal boundary review line is labelled Approval pending (a release condition the legal lead has said they will meet), not an interview claim; the abstention line links the fixed wording; change-log row 0.9 reworded so it no longer reads as an approval | HF-INT-01 Q11; evaluation plan v0.7; review pass | Pending |
