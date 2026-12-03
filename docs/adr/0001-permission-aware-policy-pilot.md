@@ -1,12 +1,12 @@
 # 0001: Permission-aware policy pilot
 
-- **Version**: 0.6 draft, 2026-12-03; each change is listed in the [change log](#change-log).
+- **Version**: 0.7 draft, 2026-12-03; each change is listed in the [change log](#change-log).
 - **At a glance**: what this record decides and what would reopen it.
   - **Purpose**: records why the pilot recommends the local PostgreSQL-first slice with hybrid search, and the observable triggers that would reopen the choice.
   - **Decision needed**: the sponsor approves the scope, the legal lead, Lena Vogel, the data flow, and the platform team lead (to confirm) the operation (question log rows 8, 9, 12); no date is set.
   - **Status**: proposed; approval pending.
   - **Top blockers**: no company login connected (row 4); data flow not approved (row 8); no team has agreed to operate the service (row 9).
-  - **Changed in this version**: evidence labels moved to the start of each line or table cell, following module 02's line format.
+  - **Changed in this version**: the probe set's exact lookups are the slice's exact-word cases; code lookups wait for rate cards.
   - **Handover reader**: the next engineer or operating team deciding whether to change the search method or the deployment.
 - [*Approval pending* | *Approver*: Sponsor for scope; legal lead for the data flow; platform team lead (to confirm) for operation | *Source*: Module 05, HF-INT-01 Q5, Q10] Status: Proposed; approval pending (question log rows 8, 9, 12).
 - An architecture decision record (ADR) is a short note of one decision, its alternatives and when to revisit it. This one is written for a reader who was not in the room: the next engineer or operating team, who needs to know why the pilot is built this way and what would reopen the choice. Terms are in the [glossary](../glossary.md); open questions are tracked by row in the [question log](../discovery-question-log.md).
@@ -37,6 +37,7 @@
 - [*Planned / not verified* | *Source*: Module 04, Module 05] **Evidence that would change the search method**: dense and hybrid search are compared on the synthetic [retrieval probe set](../eval-plan.md#held-out-and-development-sets); if hybrid does not beat dense, dense is used; if retrieved_expected_doc on the probe set stays below 0.8, reranking is tested within the latency budget.
   - The probe set is development cases only, never the held-out acceptance set, so the comparison cannot tune the search to the release test ([dataset freeze](../eval-plan.md#dataset-freeze)).
   - Its mix of exact lookups and paraphrased questions matters here, because hybrid search is expected to help the first kind and not the second; its size and owner are in the evaluation plan.
+- [*Decision* | *Source*: Module 06] **Exact-word cases**: the probe set's exact lookups by SOP title, version and section are the slice's exact-word (lexical) cases. The course's other example, a code such as an account number, belongs to rate cards (G03), which are outside the slice; code lookups get their own eval cases when rate cards enter scope.
 - [*Decision* | *Source*: Module 03, Module 05] **Not yet covered**: production identity, operation after handover, CRM tools, ticket summaries, the MCP server and the HTTP API. If the spike's stop rule fires, non-generative source search over approved versions is the fallback, and any reply served by plain search during a model outage carries an explicit degraded flag, so a temporary failure is never mistaken for a deliberately simpler design.
 
 ## Consequences
@@ -71,3 +72,4 @@
 | 0.4 | 2026-12-02 | 05 | At a glance block added; the retrieval probe set's size, owner and mix move to the evaluation plan, their single home, and are linked from here | Evaluation plan v0.7; review pass | Pending |
 | 0.5 | 2026-12-03 | 06 | Evidence labels moved to the end of each line in square brackets; labels removed from the version line, the At a glance block, the change log's lead line and lines that only describe this file | Module 06 engineer review; evidence labels rules (placement, which lines carry a label) | Pending |
 | 0.6 | 2026-12-03 | 06 | Evidence labels moved to the start of each line or table cell in square brackets, following module 02's line format | Module 06 engineer review; module 02 line format; evidence labels rules (placement) | Pending |
+| 0.7 | 2026-12-03 | 06 | Exact-word cases line: the probe set's title, version and section lookups are the slice's lexical cases; code lookups such as an account number (G03) wait for rate cards | Pull request review; Module 06 | Pending |

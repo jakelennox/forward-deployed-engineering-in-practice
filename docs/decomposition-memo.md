@@ -1,12 +1,12 @@
 # Ask Halyard decomposition memo
 
-- **Version**: 0.7 draft, 2026-12-03; each change is listed in the [change log](#change-log).
+- **Version**: 0.8 draft, 2026-12-03; each change is listed in the [change log](#change-log).
 - **At a glance**: the one decision this memo asks for and what holds it up.
   - **Purpose**: splits the sponsor's large request into small work packages and asks for one approval now.
   - **Decision needed**: the sponsor approves the timeboxed feasibility spike in [Decision requested](#decision-requested); no date is set.
   - **Status**: draft; nothing approved.
   - **Top blockers**: written approval of the pilot SOP version (WP1, question log row 1); who approves source access (WP2, row 5); the legal lead's signed access matrix (WP3); all in the [register](#blocker-and-risk-register).
-  - **Changed in this version**: evidence labels moved to the start of each line or table cell, following module 02's line format.
+  - **Changed in this version**: the storyboard abstention names the asker's team contact.
   - **Handover reader**: the next engineer planning the spike, or the sponsor deciding on it.
 
 - This memo breaks the sponsor's large request (an assistant, an HTTP API, an MCP server and a later ticket summariser) into small pieces of work that can each be approved, and asks for one approval now. Detail on every data source is in the [data inventory](data-inventory.md); open questions are tracked by row number in the [question log](discovery-question-log.md); terms are in the [glossary](glossary.md).
@@ -126,7 +126,7 @@ flowchart LR
 - [*Supplied fact* | *Source*: Module 03] **Scenario**: the approved SOP has no reliable page text, the source owner (the ops lead) is unavailable and the sponsor still wants Friday's demo.
 - [*Decision* | *Source*: Module 03, HF-INT-01 Q6, Q11] **Decision**: hold Friday as a short feasibility readout, not a product demo. No answer is drawn from the approved SOP, nothing is presented as a live integration, and nothing is presented as approved by the ops lead.
 - [*Decision* | *Source*: Module 03] **What would be shown**: four items, each labelled on screen:
-- [*Storyboard* | *Source*: Module 03] **1. The answer flow on a synthetic SOP**: one handling question answered with document, version and page, then one question the SOP cannot answer, which abstains and names the owner. On-screen label: "Storyboard on a synthetic SOP written for the lab; not Halyard's approved policy; not a live integration."
+- [*Storyboard* | *Source*: Module 03] **1. The answer flow on a synthetic SOP**: one handling question answered with document, version and page, then one question the SOP cannot answer, which abstains and names the policy contact for the asker's team. On-screen label: "Storyboard on a synthetic SOP written for the lab; not Halyard's approved policy; not a live integration."
 - [*Planned / not verified* | *Source*: Module 03, HF-INT-01 Q4] **2. The permission checks**: Ana asking for legal content, Omar asking for legal content and a missing principal, each with the expected reply (identical to "nothing found"). On-screen label: "Planned tests on generated identities and documents; not yet run."
 - [*Decision* | *Source*: Module 03] **3. The parse finding**: the approved SOP's extracted text beside the page, showing why its pages cannot be cited yet. On-screen label: "Approved SOP; page text unreliable; no answers generated from it."
 - [*Decision* | *Source*: Module 03, HF-INT-01 Q11] **4. The ask**: approve the spike, including a text-extraction timebox for this SOP, with the ops lead's sign-off as its first step.
@@ -149,3 +149,4 @@ flowchart LR
 | 0.5 | 2026-12-02 | 05 | At a glance block added; the superseded-SOP stop rule applies when it is served as current, so G12's labelled version comparison is not a stop; the continue rule adds WP2, an open blocker in the register; version line date matches the change log | Module 03 ("Old guidance must not be served as current"); Module 04 G12; review pass | Pending |
 | 0.6 | 2026-12-03 | 06 | Evidence labels moved to the end of each line in square brackets; labels removed from the version line, the At a glance block, the change log's lead line and lines that only describe this file | Module 06 engineer review; evidence labels rules (placement, which lines carry a label) | Pending |
 | 0.7 | 2026-12-03 | 06 | Evidence labels moved to the start of each line or table cell in square brackets, following module 02's line format | Module 06 engineer review; module 02 line format; evidence labels rules (placement) | Pending |
+| 0.8 | 2026-12-03 | 06 | Friday demo storyboard: the abstention names the policy contact for the asker's team | Pull request review; evaluation plan v0.10 (human fallback) | Pending |

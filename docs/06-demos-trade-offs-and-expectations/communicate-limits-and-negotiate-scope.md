@@ -8,8 +8,9 @@ State Ask Halyard's first-slice limits so that each one has a user impact, a mit
 2. Read the sponsor's challenge and checked each addition against the question log: every team (access rules and permission tests per team), shipment updates (row 14 for changes, row 15 for status lookups) and ticket-model training (row 16).
 3. Wrote the [scope response](#scope-response) with three options, each with a line confirming the gates are unchanged, and recommended one.
 4. Wrote the [decision note](#decision-note) with the course's seven headings.
-5. Left the [decomposition memo](../decomposition-memo.md) unchanged, because the recommendation has not changed: the read-only handling-policy slice, reached through the spike.
+5. Kept the [decomposition memo](../decomposition-memo.md) recommendation, because it has not changed: the read-only handling-policy slice, reached through the spike.
 6. Linked the limitations statement from segment 6 of the [demo script](../demo-script.md#segment-6-trade-off-and-limitation-730900) (v0.2).
+7. Applied the independent pull request review's fixes, recorded in the Exercise 1 evidence's [Pull request review fixes](write-and-rehearse-the-demo.md#pull-request-review-fixes): the limitations statement's referral rows, the decision note's blockers, option 1's consequence and the split "no pilot date" line.
 
 ## Commands
 ~~~bash
@@ -21,7 +22,7 @@ gitleaks dir --redact .
 ~~~
 
 ## Results
-Taken from: limitations statement v0.1; demo script v0.2; evaluation plan v0.7; production readiness plan v0.7; question log v0.10; decomposition memo v0.5 (unchanged).
+Taken from: limitations statement v0.4; demo script v0.6; evaluation plan v0.10; production readiness plan v0.9; question log v0.13; decomposition memo v0.8 (recommendation unchanged).
 
 ### Limitations statement
 The [limitations statement](../limitations-statement.md) has ten rows, each with all five starter columns filled plus a label.
@@ -34,7 +35,8 @@ Ten table rows, each splitting into six fields: the five starter columns and the
 
 ### Scope response
 - [*Supplied fact* | *Source*: Module 06] **The challenge**: "Can we include every team, shipment updates and ticket-model training in the same pilot date?"
-- [*Decision* | *Source*: HF-BRIEF-01] **No pilot date is set yet**: the sponsor has not approved a production date, so "the same pilot date" is read as whichever date the sponsor sets for the first pilot; the response holds for any date.
+- [*Supplied fact* | *Source*: HF-BRIEF-01] **No pilot date is set yet**: no production date is approved.
+- [*Decision* | *Source*: Module 06] **Reading of "the same pilot date"**: whichever date the sponsor sets for the first pilot; the response holds for any date.
 - [*Decision* | *Source*: Module 06, HF-INT-01 Q1, Q9] **The value**: each addition answers a real need. Every team means legal and finance staff get the same help as sales and ops; shipment updates would save the step that often follows a policy lookup; a ticket summariser would shorten the time spent reading old cases. None of these is a bad idea.
 - [*Decision* | *Source*: Module 06, HF-INT-01 Q4, Q9] **Why each needs its own evidence and approval**:
   - **Every team**: each new team brings its own documents and access rules; legal and finance users need their own permission tests and owners' approval of what they may see (rows 5, 17), and finance and legal documents have no approved owner list.
@@ -46,7 +48,7 @@ Ten table rows, each splitting into six fields: the five starter columns and the
 - [*Decision* | *Source*: Module 01, Module 03] The pilot keeps the date and delivers the current slice: a read-only handling-policy lookup over the one approved SOP, for ops and sales coordinators, with cited answers, safe abstention and the degraded message.
 - [*Decision* | *Source*: Module 01, Module 06] What is cut, told to the sponsor in writing: legal and finance users, shipment status lookups, shipment changes and ticket summaries; each stays open as its own question log row (rows 14, 15, 16, 17).
 - [*Decision* | *Source*: Module 06] Permission and eval gates: unchanged.
-- [*Decision* | *Source*: Module 06] Consequence: the date is realistic only if the spike's owner answers arrive (rows 1, 5, 8); if they do not, the date moves, not the gates.
+- [*Decision* | *Source*: Module 06] Consequence: the date is realistic only if the spike's first owner answers arrive (row 1, row 5 and WP3 in the [memo](../decomposition-memo.md#dependencies-and-owners)); if they do not, the date moves, not the gates.
 
 #### Option 2: Expand the scope and re-estimate after discovery
 - [*Decision* | *Source*: Module 03, Module 06] Run discovery for each addition first (team access rules and owners, the CRM data owner, the ticket owner and retention, the write-capability assessment), then re-estimate the pilot with all of them in it.
@@ -82,7 +84,7 @@ Ten table rows, each splitting into six fields: the five starter columns and the
 - [*Decision* | *Source*: Module 06] Anything about the three additions, which have no evidence yet.
 
 #### Unresolved blockers
-- [*Requires customer validation* | *Owner*: Ops lead (row 1), sponsor (row 5), legal lead (row 8) | *Source*: Module 03, Module 05] Written approval of the pilot SOP version (row 1); who approves source access and checks the legal lead independently (row 5); the data flow approval (row 8); the full list is in the [readiness plan](../production-readiness-plan.md#staged-release) and the memo's [register](../decomposition-memo.md#blocker-and-risk-register).
+- [*Requires customer validation* | *Owner*: Ops lead (row 1), sponsor (row 5), legal lead (WP3, row 8) | *Source*: Module 03, Module 05] First, in spike week 1: written approval of the pilot SOP version (row 1); who approves source access and checks the legal lead independently (row 5); the legal lead's signed access matrix (WP3 in the [memo](../decomposition-memo.md#dependencies-and-owners)). Next, in week 2: the data flow approval (row 8). The full list is in the [readiness plan](../production-readiness-plan.md#staged-release) and the memo's [register](../decomposition-memo.md#blocker-and-risk-register).
 
 #### Owners
 - [*Approval pending* | *Approver*: Sponsor | *Source*: Module 01, Module 06] Scope and date: the sponsor.
@@ -110,8 +112,9 @@ Pending: recorded before the tag.
 - **Everything is pushed and the tag module-06 is on GitHub**: pending the engineer's permission to push and "tag".
 
 ## Observations
-- *Limitation a user is most likely to be surprised by*: expected abstention, because a denied request gets the same "cannot answer" reply as an empty search. A user who knows a document exists will read the reply as the assistant failing, not as the boundary working; the reply naming the owner to ask is what keeps that user moving.
-- *The memo is unchanged*: the course says to update the memo "If your recommendation has changed". It has not: the memo already recommends the read-only handling-policy slice through the spike, and option 1 keeps it.
+- *Limitation a user is most likely to be surprised by*: expected abstention, because a denied request gets the same "cannot answer" reply as an empty search. A user who knows a document exists will read the reply as the assistant failing, not as the boundary working; the reply naming the policy contact for the user's own team is what keeps that user moving.
+- *Owner referral names the team contact*: the course asks a missing-source reply to "say which owner can supply approved evidence", and also that a denial and an empty search look the same. A referral chosen from the search result would differ between the two, so the reply names the policy contact for the asker's own team, which is the same in both cases and still reaches a person who can find approved evidence.
+- *The memo's recommendation is unchanged*: the course says to update the memo "If your recommendation has changed". It has not: the memo already recommends the read-only handling-policy slice through the spike, and option 1 keeps it; v0.8 changed only the Friday demo's referral wording.
 - *"Shipment updates" read two ways*: as reading shipment status (needs the CRM, row 15) and as making changes (row 14); the response covers both, because the challenge does not say which.
 - *Label column*: the course starter has five columns; a sixth gives each row its own evidence label, because the rows rest on different kinds of evidence and the course asks to "Label every line".
 - *Degraded service as a tenth row*: not in the course's list, but users meet it as a state separate from abstention, and an outage shown as an empty search is one of Halyard's three worst failures.

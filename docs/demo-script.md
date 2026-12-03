@@ -1,12 +1,12 @@
 # Ask Halyard demo script
 
-- **Version**: 0.5 draft, 2026-12-03; each change is listed in the [change log](#change-log).
+- **Version**: 0.6 draft, 2026-12-03; each change is listed in the [change log](#change-log).
 - **At a glance**: a ten-minute storyboard demo that asks the sponsor for one decision.
   - **Audience**: the sponsor (the operations sponsor, not yet named; question log row 12).
   - **Decision requested**: approve the timeboxed feasibility spike in the [decomposition memo](decomposition-memo.md#decision-requested); no date is set for the decision.
   - **Status**: storyboard; nothing is built or running, so every screen, reply and timing below is a mock-up.
-  - **Top blockers**: approval of the pilot SOP version (row 1); who approves source access and checks the legal lead independently (row 5); the data flow approval (row 8); all in the [readiness plan](production-readiness-plan.md#staged-release).
-  - **Changed in this version**: evidence labels moved to the start of each line or table cell, following module 02's line format.
+  - **Top blockers**: approval of the pilot SOP version (row 1); who approves source access and checks the legal lead independently (row 5); the legal lead's signed access matrix (WP3 in the [memo](decomposition-memo.md#dependencies-and-owners)); the full list is in the [readiness plan](production-readiness-plan.md#staged-release).
+  - **Changed in this version**: segment 2 cites G02 as adapted; blockers match the memo; segment 4 names Ana's team contact; segment 6 names exact title or version lookups.
   - **Handover reader**: the next engineer presenting the demo, or a reviewer checking that no mock-up is presented as live.
 
 ## How this script is used
@@ -43,7 +43,7 @@
   - **Principal**: priya.nair@halyard.example (sales and operations), the coordinator from the interview's lookup example
   - **Input**: How should a temperature-sensitive shipment be handled?
   - **Expected**: a short answer quoting the synthetic SOP with its document name, version, page and owner approval date; the older copy with a newer filename is not cited.
-  - **Evidence**: G02 in [eval-plan.md](eval-plan.md#golden-cases) and its approved-version check in [Scoring](eval-plan.md#scoring); the real SOP waits for the ops lead's written approval (question log row 1).
+  - **Evidence**: adapted from G02 in [eval-plan.md](eval-plan.md#golden-cases), with the same approved-version check in [Scoring](eval-plan.md#scoring); Priya's question is not itself a golden case; the real SOP waits for the ops lead's written approval (question log row 1).
   - **Presenter**: "Priya asks how to handle a temperature-sensitive shipment. The answer quotes one SOP and shows its version, the page and the date its owner approved it. There is an older copy with a newer filename, and it is ignored, because only the owner decides which version is current. This SOP is made up for the demo; the real one is waiting for the ops lead's written approval."
   - **If unexpected output appears**: if an older version is shown as current, stop the segment, say that this fails a blocking check, and record it; do not explain it away.
   - **Question**: "Can the ops lead approve one real SOP in writing during the spike's first week?"
@@ -66,11 +66,11 @@
   - **Status**: Storyboard; two panels side by side, the outage simulated on paper
   - **Principal**: ana.silva@halyard.example (sales), in both panels
   - **Input**: left panel, "What policy exists for an absent route?" (G13); right panel, a policy question sent while search is down (G18)
-  - **Expected**: left, an abstention that names the owner who can supply approved evidence; right, the [degraded-service message and human fallback](eval-plan.md#fixed-wording), never wording that reads as an empty search, and an alert to operations.
+  - **Expected**: left, an abstention that names the policy contact for Ana's team, who can find approved evidence; right, the [degraded-service message and human fallback](eval-plan.md#fixed-wording), never wording that reads as an empty search, and an alert to operations.
   - **Evidence**: G13 and G18 in [eval-plan.md](eval-plan.md#golden-cases), the degraded-service check in [Scoring](eval-plan.md#scoring), and the degraded-responses [alert threshold](eval-plan.md#proposed-budgets) with its duty role in the [readiness plan](production-readiness-plan.md#readiness-table).
-  - **Presenter**: "These two replies must never look alike. On the left, no approved document answers the question, so the assistant says so and names the owner who can supply approved guidance. On the right, search is down: the assistant says this is a service problem, not a missing document, points Ana to a person, and operations gets an alert. An outage does not mean a policy does not exist."
+  - **Presenter**: "These two replies must never look alike. On the left, no approved document answers the question, so the assistant says so and names the person in Ana's team who can find approved guidance. On the right, search is down: the assistant says this is a service problem, not a missing document, points Ana to a person, and operations gets an alert. An outage does not mean a policy does not exist."
   - **If unexpected output appears**: if the outage panel reads as "nothing found", stop the segment and say that this is one of Halyard's three worst failures and blocks release on its own.
-  - **Question**: "While the service is down, who should staff contact: the policy owner, or a duty contact that operations names?" (question log row 13; the ops lead decides)
+  - **Question**: "Who should be each team's policy contact, the person every 'cannot answer' and outage reply names?" (question log row 13; the ops lead decides)
 
 ## Segment 5: Evaluation evidence (6:00–7:30)
 - [*Storyboard* | *Source*: Module 04, Module 06] **Purpose**: show how release will be decided: gates written before anything is built, their limits on so few cases, and what blocks them today.
@@ -92,7 +92,7 @@
   - **Input**: the [ADR's options](adr/0001-permission-aware-policy-pilot.md#options) compared on access review, delivery effort, relevance, latency and operating burden
   - **Expected**: the sponsor hears why this slice, what it does not prove, and what the next experiment settles.
   - **Evidence**: [ADR 0001](adr/0001-permission-aware-policy-pilot.md) Options, Decision and [Revisit triggers](adr/0001-permission-aware-policy-pilot.md#revisit-triggers); the [retrieval probe set](eval-plan.md#held-out-and-development-sets); the [limitations statement](limitations-statement.md) for what the slice does not do.
-  - **Presenter**: "We chose to run the model on Halyard's own hardware, with Halyard's own database, so no document leaves the company and results can be repeated. The price is slower answers on a laptop, and we will check capacity again after the pilot load test. A managed search service would be less work to run, but it sends documents outside Halyard, which the legal lead has not approved. Plain document search writes nothing, but it leaves staff choosing between versions again. The real cost is hardware, people's time to run it, and the time approvals take. This slice does not prove a real company login, how it runs after handover, or anything beyond one SOP. The next experiment compares search by meaning with exact-word search, because a policy question and a code lookup behave differently. Summarising old tickets is later work: training a model changes its style, not its knowledge of current policy."
+  - **Presenter**: "We chose to run the model on Halyard's own hardware, with Halyard's own database, so no document leaves the company and results can be repeated. The price is slower answers on a laptop, and we will check capacity again after the pilot load test. A managed search service would be less work to run, but it sends documents outside Halyard, which the legal lead has not approved. Plain document search writes nothing, but it leaves staff choosing between versions again. The real cost is hardware, people's time to run it, and the time approvals take. This slice does not prove a real company login, how it runs after handover, or anything beyond one SOP. The next experiment compares search by meaning with exact-word search, because a question in plain words and a lookup by exact title or version number behave differently. Summarising old tickets is later work: training a model changes its style, not its knowledge of current policy."
   - **If unexpected output appears**: if the sponsor asks for a vendor or model comparison, answer in terms of the constraints above and offer the ADR afterwards.
   - **Question**: "Do you accept slower answers during the spike in exchange for keeping every document inside Halyard?"
 
@@ -119,3 +119,4 @@
 | 0.3 | 2026-12-03 | 06 | Evidence labels moved to the end of each line in square brackets; labels removed from the version line, the At a glance block, the change log's lead line and lines that only describe this file | Module 06 engineer review; evidence labels rules (placement, which lines carry a label) | Pending |
 | 0.4 | 2026-12-03 | 06 | Rewritten for the presenter: how the script is used and before-you-start rules; each segment opens with one labelled purpose line and the starter's fields beneath it; plainer presenter words; the recorded fallback rule and segment questions reworded | Module 06 engineer review; Module 06 segment starter | Pending |
 | 0.5 | 2026-12-03 | 06 | Evidence labels moved to the start of each line or table cell in square brackets, following module 02's line format | Module 06 engineer review; module 02 line format; evidence labels rules (placement) | Pending |
+| 0.6 | 2026-12-03 | 06 | Segment 2 evidence reads as adapted from G02; top blockers match the memo (row 1, row 5, WP3); segment 4 names Ana's team contact and asks who each team's contact is; segment 6 compares plain-word questions with exact title or version lookups | Pull request review; decomposition memo v0.8; evaluation plan v0.10; ADR 0001 v0.7 | Pending |

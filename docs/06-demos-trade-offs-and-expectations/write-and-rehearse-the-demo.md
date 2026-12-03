@@ -7,14 +7,15 @@ Write a ten-minute, decision-focused demo for Ask Halyard that shows a normal an
 1. Recorded the review-pass revisions made to earlier artefacts after the module-05 tag (see [Earlier-module revisions](#earlier-module-revisions) under Results).
 2. Added the module's ten key terms to the [glossary](../glossary.md), three rule lines to the [evidence labels](../evidence-labels.md) and five course facts to the [business context](../business-context.md) (v0.10); see [Reference document changes](#reference-document-changes).
 3. Chose one audience, the sponsor, and one decision, approval of the timeboxed feasibility spike already requested in the [decomposition memo](../decomposition-memo.md#decision-requested), and wrote both at the top of the [demo script](../demo-script.md).
-4. Wrote the stop condition directly under the At a glance block, linking the incident route in the [role boundaries](../role-boundaries.md).
+4. Wrote the stop condition near the top of the script (in "Before you start" from v0.4), linking the incident route in the [role boundaries](../role-boundaries.md).
 5. Scripted the seven segments of the course's timing table, each with the starter's fields in the starter's order and each marked "Storyboard".
 6. Linked every user-facing reply to the evaluation plan's [fixed wording](../eval-plan.md#fixed-wording) and every gate to its home, instead of restating values.
 7. Added the two new artefacts to the check script's list, so their version lines, labels and links are checked.
 8. After the engineer's review of the script, applied one label standard across every artefact (see [Label standard](#label-standard)): labels moved to the end of each line in square brackets (later moved to the start, step 10), and lines that only describe a file no longer carry one.
 9. Rewrote the script for its reader after the engineer's review (v0.4; see [Script review](#script-review)): a section on how the script is used, the before-you-start rules, and one labelled purpose line per segment with the starter's fields beneath it.
 10. After the independent review of the pull request, moved every label to the start of its line or table cell, following module 02's line format (see [Label placement](#label-placement)).
-11. Rehearsal: pending; see [Rehearsal](#rehearsal).
+11. Applied the independent pull request review's fixes (see [Pull request review fixes](#pull-request-review-fixes)).
+12. Rehearsal: pending; see [Rehearsal](#rehearsal).
 
 ## Commands
 ~~~bash
@@ -25,7 +26,7 @@ git log --format=%h module-05..780729f -- docs/engagement-charter.md
 git diff module-05 780729f --stat
 grep -c '^## Segment' docs/demo-script.md
 grep -c 'Status\*\*: Storyboard' docs/demo-script.md
-grep -c '^- \*\*Purpose\*\*' docs/demo-script.md
+grep -c '^- \[\*Storyboard\*[^]]*\] \*\*Purpose\*\*' docs/demo-script.md
 grep -o '^## Segment [0-9]: .*' docs/demo-script.md
 python3 -I docs/checks/halyard_checks.py . --module 06 --owner-name "$HALYARD_OWNER_NAME"
 gitleaks git --redact -v .
@@ -39,7 +40,7 @@ python3 -I docs/06-demos-trade-offs-and-expectations/labels-to-start.py . docs/0
 The move script ran in two passes from a scratch folder, each with its own removal list, and was then committed with both lists merged into one file; only its usage line and a rule that skips the list's comment line changed.
 
 ## Results
-Taken from: demo script v0.1, v0.3 and v0.4 (as each section says); business context v0.10; decomposition memo v0.5; evaluation plan v0.7; ADR 0001 v0.4; role boundaries v0.10.
+Taken from: demo script v0.1, v0.3, v0.4 and v0.6 (as each section says); business context v0.10; decomposition memo v0.5; evaluation plan v0.7; ADR 0001 v0.4; role boundaries v0.10.
 
 ### Starting point
 ~~~text
@@ -163,13 +164,13 @@ Based on: the engineer's review of demo script v0.2 on 2026-12-03, before the re
 - **What did not change**: segment headings and time windows, inputs, expected outputs, evidence links, stop rules and the stop condition.
 
 ### Demo script checks
-Taken from demo script v0.4.
+Taken from demo script v0.6.
 ~~~text
 $ grep -c '^## Segment' docs/demo-script.md
 7
 $ grep -c 'Status\*\*: Storyboard' docs/demo-script.md
 7
-$ grep -c '^- \*\*Purpose\*\*' docs/demo-script.md
+$ grep -c '^- \[\*Storyboard\*[^]]*\] \*\*Purpose\*\*' docs/demo-script.md
 7
 $ grep -o '^## Segment [0-9]: .*' docs/demo-script.md
 ## Segment 1: User problem and scope (0:00–1:00)
@@ -181,8 +182,33 @@ $ grep -o '^## Segment [0-9]: .*' docs/demo-script.md
 ## Segment 7: Decision and questions (9:00–10:00)
 ~~~
 
+### Pull request review fixes
+Based on: an independent review of the pull request on 2026-12-03, at e878ac5. Each finding was checked against the course text and the files; the engineer approved these fixes.
+- **Owner referral could disclose a hidden document**: the human fallback named "the owner to ask for that policy", which, for a denied request, is the owner of the document the user may not see. The course says the assistant "never confirms that a hidden legal document exists… the user sees the same message for both", and HF-INT-01 Q4 adds "Even confirming that a litigation note exists can be a disclosure". The [human fallback](../eval-plan.md#fixed-wording) now names the policy contact for the asker's own team, chosen before any search runs; G04, G05, G07 and G09 forbid any other referral, and G03, G13, G21, G23 and G24 expect the team contact. The [limitations statement](../limitations-statement.md), question log row 13, the canvas, the memo's Friday demo and segment 4 of the [demo script](../demo-script.md) now say the same.
+- **Segment 2 and G02**: G02 is the ops lead asking "What is the current handling SOP?"; segment 2 keeps Priya's question from the interview and now says it is adapted from G02, with the same approved-version check, and is not itself a golden case.
+- **First owner answers**: the demo's At a glance block, the decision note and option 1 now cite the memo's set (row 1, row 5 and WP3, the legal lead's signed access matrix), as segment 7 already did; the decision note lists the data flow approval (row 8) as the week 2 blocker.
+- **Exact-word search**: [ADR 0001](../adr/0001-permission-aware-policy-pilot.md) now names the probe set's title, version and section lookups as the slice's exact-word (lexical) cases; the course's code example, an account number, is a rate-card lookup (G03) outside the slice. Segment 6 no longer says the experiment covers code lookups.
+- **Smaller fixes**: step 4 above names the stop condition's current place; the scope response splits the "no pilot date" line into a supplied fact and a reading; `CLAUDE.md` lists both one-off label scripts as never to be rerun.
+
+| File | Version before | Version now |
+|---|---|---|
+| [Evaluation plan](../eval-plan.md) | 0.9 | 0.10 |
+| [Limitations statement](../limitations-statement.md) | 0.3 | 0.4 |
+| [Discovery question log](../discovery-question-log.md) | 0.12 | 0.13 |
+| [Discovery canvas](../discovery-canvas.md) | 0.9 | 0.10 |
+| [Decomposition memo](../decomposition-memo.md) | 0.7 | 0.8 |
+| [ADR 0001](../adr/0001-permission-aware-policy-pilot.md) | 0.6 | 0.7 |
+| [Demo script](../demo-script.md) | 0.5 | 0.6 |
+
 ### Rehearsal
-Pending: the embedded engineer's timed self-review has not been held yet. No duration, question or change is recorded until it has.
+Pending: the embedded engineer's timed self-review has not been held yet. No duration, question or change is recorded until it has. Each field below is filled from the rehearsal itself.
+- **Status**: self-review, held alone with a timer; no peer. Date: pending.
+- **Duration**: pending, against the ten minutes planned; segments that overran: pending.
+- **Question 1, the sponsor's challenge**: "Can we include every team, shipment updates and ticket-model training in the same pilot date?" Answer given: pending.
+- **Question 2**: pending; role played and answer given: pending.
+- **Question 3**: pending; role played and answer given: pending.
+- **Changed after the rehearsal**: pending.
+- **Segment most likely to go wrong**: pending; Segment 4 before the rehearsal.
 
 ### Done When
 - **One audience and one decision, seven timed segments marked "storyboard", a stop condition**: [demo script](../demo-script.md), At a glance (Audience, Decision requested), Before you start (Stop condition) and Segments 1 to 7, each with its time window, a Duration line and a Status line reading "Storyboard". Met.
