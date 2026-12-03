@@ -12,7 +12,8 @@ Write a ten-minute, decision-focused demo for Ask Halyard that shows a normal an
 6. Linked every user-facing reply to the evaluation plan's [fixed wording](../eval-plan.md#fixed-wording) and every gate to its home, instead of restating values.
 7. Added the two new artefacts to the check script's list, so their version lines, labels and links are checked.
 8. After the engineer's review of the script, applied one label standard across every artefact (see [Label standard](#label-standard)): labels moved to the end of each line in square brackets, and lines that only describe a file no longer carry one.
-9. Rehearsal: pending; see [Rehearsal](#rehearsal).
+9. Rewrote the script for its reader after the engineer's review (v0.4; see [Script review](#script-review)): a section on how the script is used, the before-you-start rules, and one labelled purpose line per segment with the starter's fields beneath it.
+10. Rehearsal: pending; see [Rehearsal](#rehearsal).
 
 ## Commands
 ~~~bash
@@ -23,6 +24,7 @@ git log --format=%h module-05..780729f -- docs/engagement-charter.md
 git diff module-05 780729f --stat
 grep -c '^## Segment' docs/demo-script.md
 grep -c 'Status\*\*: Storyboard' docs/demo-script.md
+grep -c '^- \*\*Purpose\*\*' docs/demo-script.md
 grep -o '^## Segment [0-9]: .*' docs/demo-script.md
 python3 -I docs/checks/halyard_checks.py . --module 06 --owner-name "$HALYARD_OWNER_NAME"
 gitleaks git --redact -v .
@@ -35,7 +37,7 @@ python3 -I docs/06-demos-trade-offs-and-expectations/move-labels.py . docs/06-de
 The move script ran in two passes from a scratch folder, each with its own removal list, and was then committed with both lists merged into one file; only its usage line and a rule that skips the list's comment line changed.
 
 ## Results
-Taken from: demo script v0.1; business context v0.10; decomposition memo v0.5; evaluation plan v0.7; ADR 0001 v0.4; role boundaries v0.10.
+Taken from: demo script v0.1, v0.3 and v0.4 (as each section says); business context v0.10; decomposition memo v0.5; evaluation plan v0.7; ADR 0001 v0.4; role boundaries v0.10.
 
 ### Starting point
 ~~~text
@@ -116,11 +118,21 @@ docs/demo-script.md: moved 71, removed 3
 ~~~
 The charter and role boundaries each show 10 removed: 8 from the audit and 2 At a glance lines.
 
+### Script review
+Based on: the engineer's review of demo script v0.2 on 2026-12-03, before the rehearsal. The review found the script hard to follow: it was written for three readers at once (the presenter, the sponsor and a reviewer tracing evidence), and every field carried its own label, so each segment read as nine separate claims.
+- **Audience and decision kept**: the sponsor, asked to approve the spike. The script now says that its own reader is the presenter, and that the sponsor only sees the screens and hears the quoted words.
+- **Structure**: "How this script is used" (what it is, who reads it, what it is for, how to run it), "Before you start" (stop condition, opening, thresholds, reply wording, recordings), then seven segments. Each opens with a labelled purpose line taken from the course's timing table, followed by the starter's fields in the starter's order, unlabelled, as the course's "complete starter for one demo segment" shows them.
+- **Wording**: presenter words are plainer and shorter, and segment questions are written as the presenter asks them. The recorded fallback rule now says the presenter calls a recording a recording, never "running now"; it previously said a recording "is never called live".
+- **What did not change**: segment headings and time windows, inputs, expected outputs, evidence links, stop rules and the stop condition.
+
 ### Demo script checks
+Taken from demo script v0.4.
 ~~~text
 $ grep -c '^## Segment' docs/demo-script.md
 7
 $ grep -c 'Status\*\*: Storyboard' docs/demo-script.md
+7
+$ grep -c '^- \*\*Purpose\*\*' docs/demo-script.md
 7
 $ grep -o '^## Segment [0-9]: .*' docs/demo-script.md
 ## Segment 1: User problem and scope (0:00–1:00)
@@ -136,7 +148,7 @@ $ grep -o '^## Segment [0-9]: .*' docs/demo-script.md
 Pending: the embedded engineer's timed self-review has not been held yet. No duration, question or change is recorded until it has.
 
 ### Done When
-- **One audience and one decision, seven timed segments marked "storyboard", a stop condition**: [demo script](../demo-script.md), At a glance (Audience, Decision requested), Stop condition and Segments 1 to 7, each with its time window, a Duration line and a Status line reading "Storyboard". Met.
+- **One audience and one decision, seven timed segments marked "storyboard", a stop condition**: [demo script](../demo-script.md), At a glance (Audience, Decision requested), Before you start (Stop condition) and Segments 1 to 7, each with its time window, a Duration line and a Status line reading "Storyboard". Met.
 - **Rehearsal duration, at least three questions, peer or self-review**: pending; see [Rehearsal](#rehearsal).
 
 ## Observations
