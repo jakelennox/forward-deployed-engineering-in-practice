@@ -15,7 +15,8 @@ Write a ten-minute, decision-focused demo for Ask Halyard that shows a normal an
 9. Rewrote the script for its reader after the engineer's review (v0.4; see [Script review](#script-review)): a section on how the script is used, the before-you-start rules, and one labelled purpose line per segment with the starter's fields beneath it.
 10. After the independent review of the pull request, moved every label to the start of its line or table cell, following module 02's line format (see [Label placement](#label-placement)).
 11. Applied the independent pull request review's fixes (see [Pull request review fixes](#pull-request-review-fixes)).
-12. Rehearsal: pending; see [Rehearsal](#rehearsal).
+12. Marked the spoken fields in each segment, so the briefing and the words said aloud are told apart (v0.7; see [Pull request review fixes](#pull-request-review-fixes)).
+13. Rehearsal: pending; see [Rehearsal](#rehearsal).
 
 ## Commands
 ~~~bash
@@ -40,7 +41,7 @@ python3 -I docs/06-demos-trade-offs-and-expectations/labels-to-start.py . docs/0
 The move script ran in two passes from a scratch folder, each with its own removal list, and was then committed with both lists merged into one file; only its usage line and a rule that skips the list's comment line changed.
 
 ## Results
-Taken from: demo script v0.1, v0.3, v0.4 and v0.6 (as each section says); business context v0.10; decomposition memo v0.5; evaluation plan v0.7; ADR 0001 v0.4; role boundaries v0.10.
+Taken from: demo script v0.1, v0.3, v0.4 and v0.7 (as each section says); business context v0.10; decomposition memo v0.5; evaluation plan v0.7; ADR 0001 v0.4; role boundaries v0.10.
 
 ### Starting point
 ~~~text
@@ -164,7 +165,7 @@ Based on: the engineer's review of demo script v0.2 on 2026-12-03, before the re
 - **What did not change**: segment headings and time windows, inputs, expected outputs, evidence links, stop rules and the stop condition.
 
 ### Demo script checks
-Taken from demo script v0.6.
+Taken from demo script v0.7.
 ~~~text
 $ grep -c '^## Segment' docs/demo-script.md
 7
@@ -189,6 +190,7 @@ Based on: an independent review of the pull request on 2026-12-03, at e878ac5. E
 - **First owner answers**: the demo's At a glance block, the decision note and option 1 now cite the memo's set (row 1, row 5 and WP3, the legal lead's signed access matrix), as segment 7 already did; the decision note lists the data flow approval (row 8) as the week 2 blocker.
 - **Exact-word search**: [ADR 0001](../adr/0001-permission-aware-policy-pilot.md) now names the probe set's title, version and section lookups as the slice's exact-word (lexical) cases; the course's code example, an account number, is a rate-card lookup (G03) outside the slice. Segment 6 no longer says the experiment covers code lookups.
 - **Smaller fixes**: step 4 above names the stop condition's current place; the scope response splits the "no pilot date" line into a supplied fact and a reading; `CLAUDE.md` lists both one-off label scripts as never to be rerun.
+- **Briefing and spoken words**: the review suggested saying aloud that approving the spike approves no pilot; the script said it only in the presenter's briefing. Each segment's spoken fields are now "Presenter (say aloud)" and "Question (ask aloud)", the run rule says only their quoted words are said, and segment 7's spoken words carry the sentence (demo script v0.7).
 
 | File | Version before | Version now |
 |---|---|---|
@@ -198,7 +200,7 @@ Based on: an independent review of the pull request on 2026-12-03, at e878ac5. E
 | [Discovery canvas](../discovery-canvas.md) | 0.9 | 0.10 |
 | [Decomposition memo](../decomposition-memo.md) | 0.7 | 0.8 |
 | [ADR 0001](../adr/0001-permission-aware-policy-pilot.md) | 0.6 | 0.7 |
-| [Demo script](../demo-script.md) | 0.5 | 0.6 |
+| [Demo script](../demo-script.md) | 0.5 | 0.7 |
 
 ### Rehearsal
 Pending: the embedded engineer's timed self-review has not been held yet. No duration, question or change is recorded until it has. Each field below is filled from the rehearsal itself.
@@ -221,4 +223,5 @@ Pending: the embedded engineer's timed self-review has not been held yet. No dur
 - *Normal lookup on a synthetic SOP*: no SOP is approved (question log row 1), so the normal lookup uses a synthetic SOP, labelled as such on screen, as the memo's Friday demo did.
 - *Follow-up date*: given as "Proposed: spike week 3 feasibility review", from the memo's timebox, because no course text or question log row gives a calendar date and an invented date would read as agreed.
 - *Label rules differ from the course text*: module 01 says "End every line with a label in brackets: (assumption)"; module 02, the later module, gives a "line format" with the label first, for the canvas, so its placement wins, and the engineer applies it to every artefact for one standard across the project. Module 06 says "Label every line", but its own segment starter shows Duration, Status and the other fields unlabelled; the engineer narrowed the rule to claims, so each segment carries one labelled purpose line and its fields stay as the starter shows them.
+- *Spoken field names*: the course starter names the fields "Presenter" and "Question"; the script keeps both names and order and adds "(say aloud)" and "(ask aloud)", so the presenter can tell the words said to the sponsor from the stage directions around them.
 - *Push*: the course asks for a push after each exercise; this repository pushes only with the engineer's explicit permission, so the branch is pushed once the module is reviewed.

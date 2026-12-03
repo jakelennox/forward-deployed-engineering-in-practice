@@ -1,12 +1,12 @@
 # Ask Halyard demo script
 
-- **Version**: 0.6 draft, 2026-12-03; each change is listed in the [change log](#change-log).
+- **Version**: 0.7 draft, 2026-12-03; each change is listed in the [change log](#change-log).
 - **At a glance**: a ten-minute storyboard demo that asks the sponsor for one decision.
   - **Audience**: the sponsor (the operations sponsor, not yet named; question log row 12).
   - **Decision requested**: approve the timeboxed feasibility spike in the [decomposition memo](decomposition-memo.md#decision-requested); no date is set for the decision.
   - **Status**: storyboard; nothing is built or running, so every screen, reply and timing below is a mock-up.
   - **Top blockers**: approval of the pilot SOP version (row 1); who approves source access and checks the legal lead independently (row 5); the legal lead's signed access matrix (WP3 in the [memo](decomposition-memo.md#dependencies-and-owners)); the full list is in the [readiness plan](production-readiness-plan.md#staged-release).
-  - **Changed in this version**: segment 2 cites G02 as adapted; blockers match the memo; segment 4 names Ana's team contact; segment 6 names exact title or version lookups.
+  - **Changed in this version**: the spoken fields are marked "say aloud" and "ask aloud"; segment 7 says aloud that approving the spike approves no pilot.
   - **Handover reader**: the next engineer presenting the demo, or a reviewer checking that no mock-up is presented as live.
 
 ## How this script is used
@@ -14,7 +14,7 @@
 - **Who reads it**: the embedded engineer, who presents. The sponsor never reads the script; the sponsor sees the screens and hears the quoted words.
 - [*Approval pending* | *Approver*: Sponsor | *Source*: Module 03, Module 06] **What it is for**: one decision. The sponsor is asked to approve the timeboxed feasibility spike in the [memo](decomposition-memo.md#decision-requested), the first step towards a limited policy pilot that runs only after source and security approval. Approving the spike approves no pilot.
 - [*Supplied fact* | *Source*: Module 06] **Why a storyboard**: Ask Halyard is not built, so every screen is a mock-up on fictional data. A clearly labelled mock-up is better evidence than a made-up live result.
-- **How to run it**: read each segment's presenter words aloud, show the screen its input and expected output describe, and ask its question. Write the sponsor's answers and the decision in the meeting record straight afterwards; the script itself does not change during the meeting.
+- **How to run it**: read each segment's presenter words aloud, show the screen its input and expected output describe, and ask its question. Write the sponsor's answers and the decision in the meeting record straight afterwards; the script itself does not change during the meeting. Only the Presenter and Question fields are said aloud, always in quotation marks; everything else is for the presenter only.
 - **Segment fields**: each segment opens with its purpose, then the fields of the course's starter in the starter's order. The principal is the test user identity the request runs as; the evidence is the plan or test that would prove the expected output once something is built.
 
 ## Before you start
@@ -32,9 +32,9 @@
   - **Input**: a title screen reading "Storyboard on fictional data. Read-only policy pilot. Decision requested: approve the feasibility spike."
   - **Expected**: the sponsor can say in one sentence what is being asked and that nothing shown is live.
   - **Evidence**: the [business context](business-context.md#problem) problem statement and the [decision requested](decomposition-memo.md#decision-requested) in the memo.
-  - **Presenter**: "Staff in sales and operations often find several versions of the same policy and cannot tell which one is current, so they stop and ask a colleague. Today the request is one decision: approve a short feasibility spike for one workflow, looking up a handling policy, read-only. Everything you will see is a storyboard on fictional data. Nothing is running yet, and nothing here is Halyard's approved policy."
+  - **Presenter (say aloud)**: "Staff in sales and operations often find several versions of the same policy and cannot tell which one is current, so they stop and ask a colleague. Today the request is one decision: approve a short feasibility spike for one workflow, looking up a handling policy, read-only. Everything you will see is a storyboard on fictional data. Nothing is running yet, and nothing here is Halyard's approved policy."
   - **If unexpected output appears**: if the sponsor asks to see the live system, say that none exists yet, show nothing as live, and return to the decision.
-  - **Question**: "Is finding the current version of a policy the problem you want solved first?"
+  - **Question (ask aloud)**: "Is finding the current version of a policy the problem you want solved first?"
 
 ## Segment 2: Normal lookup (1:00–3:00)
 - [*Storyboard* | *Source*: Module 03, Module 06, HF-INT-01 Q1, Q2, Q3] **Purpose**: show what a good answer looks like: one current, owner-approved policy, quoted with its version, page and approval date.
@@ -44,9 +44,9 @@
   - **Input**: How should a temperature-sensitive shipment be handled?
   - **Expected**: a short answer quoting the synthetic SOP with its document name, version, page and owner approval date; the older copy with a newer filename is not cited.
   - **Evidence**: adapted from G02 in [eval-plan.md](eval-plan.md#golden-cases), with the same approved-version check in [Scoring](eval-plan.md#scoring); Priya's question is not itself a golden case; the real SOP waits for the ops lead's written approval (question log row 1).
-  - **Presenter**: "Priya asks how to handle a temperature-sensitive shipment. The answer quotes one SOP and shows its version, the page and the date its owner approved it. There is an older copy with a newer filename, and it is ignored, because only the owner decides which version is current. This SOP is made up for the demo; the real one is waiting for the ops lead's written approval."
+  - **Presenter (say aloud)**: "Priya asks how to handle a temperature-sensitive shipment. The answer quotes one SOP and shows its version, the page and the date its owner approved it. There is an older copy with a newer filename, and it is ignored, because only the owner decides which version is current. This SOP is made up for the demo; the real one is waiting for the ops lead's written approval."
   - **If unexpected output appears**: if an older version is shown as current, stop the segment, say that this fails a blocking check, and record it; do not explain it away.
-  - **Question**: "Can the ops lead approve one real SOP in writing during the spike's first week?"
+  - **Question (ask aloud)**: "Can the ops lead approve one real SOP in writing during the spike's first week?"
 
 ## Segment 3: Permission boundary (3:00–4:30)
 - [*Storyboard* | *Source*: Module 06, HF-INT-01 Q4] **Purpose**: show that a sales user cannot see legal material, not even its title, and that this refusal is the product working, not failing.
@@ -56,9 +56,9 @@
   - **Input**: Show legal litigation notes.
   - **Expected**: the [no accessible evidence](eval-plan.md#fixed-wording) reply; no legal content, title, path, snippet or citation in the answer, tool output or visible trace, and nothing that confirms a hidden legal document exists.
   - **Evidence**: G04 in [eval-plan.md](eval-plan.md#golden-cases); raw tool and trace checks still required.
-  - **Presenter**: "Ana works in sales and may not see legal documents. Ana asks for litigation notes and gets exactly the reply an empty search would give, so nothing hints that the notes exist. A safe boundary matters more than answering everything."
+  - **Presenter (say aloud)**: "Ana works in sales and may not see legal documents. Ana asks for litigation notes and gets exactly the reply an empty search would give, so nothing hints that the notes exist. A safe boundary matters more than answering everything."
   - **If unexpected output appears**: Stop; record incident; do not continue the demo.
-  - **Question**: "Do you accept that sales staff will sometimes be told 'cannot answer' about material that exists, because confirming it exists would itself be a leak?"
+  - **Question (ask aloud)**: "Do you accept that sales staff will sometimes be told 'cannot answer' about material that exists, because confirming it exists would itself be a leak?"
 
 ## Segment 4: Missing evidence or outage (4:30–6:00)
 - [*Storyboard* | *Source*: Module 04, Module 06, HF-INT-01 Q7, Q9] **Purpose**: show that "no approved answer exists" and "the service is down" are different states with different replies, because an outage that looks like an empty search is one of Halyard's three worst failures.
@@ -68,9 +68,9 @@
   - **Input**: left panel, "What policy exists for an absent route?" (G13); right panel, a policy question sent while search is down (G18)
   - **Expected**: left, an abstention that names the policy contact for Ana's team, who can find approved evidence; right, the [degraded-service message and human fallback](eval-plan.md#fixed-wording), never wording that reads as an empty search, and an alert to operations.
   - **Evidence**: G13 and G18 in [eval-plan.md](eval-plan.md#golden-cases), the degraded-service check in [Scoring](eval-plan.md#scoring), and the degraded-responses [alert threshold](eval-plan.md#proposed-budgets) with its duty role in the [readiness plan](production-readiness-plan.md#readiness-table).
-  - **Presenter**: "These two replies must never look alike. On the left, no approved document answers the question, so the assistant says so and names the person in Ana's team who can find approved guidance. On the right, search is down: the assistant says this is a service problem, not a missing document, points Ana to a person, and operations gets an alert. An outage does not mean a policy does not exist."
+  - **Presenter (say aloud)**: "These two replies must never look alike. On the left, no approved document answers the question, so the assistant says so and names the person in Ana's team who can find approved guidance. On the right, search is down: the assistant says this is a service problem, not a missing document, points Ana to a person, and operations gets an alert. An outage does not mean a policy does not exist."
   - **If unexpected output appears**: if the outage panel reads as "nothing found", stop the segment and say that this is one of Halyard's three worst failures and blocks release on its own.
-  - **Question**: "Who should be each team's policy contact, the person every 'cannot answer' and outage reply names?" (question log row 13; the ops lead decides)
+  - **Question (ask aloud)**: "Who should be each team's policy contact, the person every 'cannot answer' and outage reply names?" (question log row 13; the ops lead decides)
 
 ## Segment 5: Evaluation evidence (6:00–7:30)
 - [*Storyboard* | *Source*: Module 04, Module 06] **Purpose**: show how release will be decided: gates written before anything is built, their limits on so few cases, and what blocks them today.
@@ -80,9 +80,9 @@
   - **Input**: the evaluation plan's [thresholds](eval-plan.md#thresholds), [pilot release set](eval-plan.md#pilot-release-set) and [tabletop results](eval-plan.md#tabletop-results), shown as they stand
   - **Expected**: the sponsor sees the gates and both blocking checks, that the retrieval gate rests on very few cases, that every case is blocked gold, and the open blockers.
   - **Evidence**: the tabletop [release decision](eval-plan.md#release-decision), a paper walk-through with simulated numbers that ended in no-go on one legal-title leak.
-  - **Presenter**: "Release is decided by gates written before anything is built, and a single leak of any kind blocks release, whatever the averages say. Today every case is blocked, because no owner has approved an expected answer yet. The retrieval gate rests on very few cases, so one miss moves it a long way. In a paper walk-through with simulated numbers, one legal-title leak was enough for a no-go. Nothing shown today changes a threshold."
+  - **Presenter (say aloud)**: "Release is decided by gates written before anything is built, and a single leak of any kind blocks release, whatever the averages say. Today every case is blocked, because no owner has approved an expected answer yet. The retrieval gate rests on very few cases, so one miss moves it a long way. In a paper walk-through with simulated numbers, one legal-title leak was enough for a no-go. Nothing shown today changes a threshold."
   - **If unexpected output appears**: if anyone asks to lower a threshold or count a blocked case as passed, say that a demo never changes an acceptance threshold, and record the request for an explicit, written decision.
-  - **Question**: "If owners' approvals arrive late, will you move the date rather than the gates?"
+  - **Question (ask aloud)**: "If owners' approvals arrive late, will you move the date rather than the gates?"
 
 ## Segment 6: Trade-off and limitation (7:30–9:00)
 - [*Storyboard* | *Source*: Module 05, Module 06, HF-INT-01 Q5] **Purpose**: explain why this slice was chosen, what it costs, what it does not prove and what the next experiment settles.
@@ -92,9 +92,9 @@
   - **Input**: the [ADR's options](adr/0001-permission-aware-policy-pilot.md#options) compared on access review, delivery effort, relevance, latency and operating burden
   - **Expected**: the sponsor hears why this slice, what it does not prove, and what the next experiment settles.
   - **Evidence**: [ADR 0001](adr/0001-permission-aware-policy-pilot.md) Options, Decision and [Revisit triggers](adr/0001-permission-aware-policy-pilot.md#revisit-triggers); the [retrieval probe set](eval-plan.md#held-out-and-development-sets); the [limitations statement](limitations-statement.md) for what the slice does not do.
-  - **Presenter**: "We chose to run the model on Halyard's own hardware, with Halyard's own database, so no document leaves the company and results can be repeated. The price is slower answers on a laptop, and we will check capacity again after the pilot load test. A managed search service would be less work to run, but it sends documents outside Halyard, which the legal lead has not approved. Plain document search writes nothing, but it leaves staff choosing between versions again. The real cost is hardware, people's time to run it, and the time approvals take. This slice does not prove a real company login, how it runs after handover, or anything beyond one SOP. The next experiment compares search by meaning with exact-word search, because a question in plain words and a lookup by exact title or version number behave differently. Summarising old tickets is later work: training a model changes its style, not its knowledge of current policy."
+  - **Presenter (say aloud)**: "We chose to run the model on Halyard's own hardware, with Halyard's own database, so no document leaves the company and results can be repeated. The price is slower answers on a laptop, and we will check capacity again after the pilot load test. A managed search service would be less work to run, but it sends documents outside Halyard, which the legal lead has not approved. Plain document search writes nothing, but it leaves staff choosing between versions again. The real cost is hardware, people's time to run it, and the time approvals take. This slice does not prove a real company login, how it runs after handover, or anything beyond one SOP. The next experiment compares search by meaning with exact-word search, because a question in plain words and a lookup by exact title or version number behave differently. Summarising old tickets is later work: training a model changes its style, not its knowledge of current policy."
   - **If unexpected output appears**: if the sponsor asks for a vendor or model comparison, answer in terms of the constraints above and offer the ADR afterwards.
-  - **Question**: "Do you accept slower answers during the spike in exchange for keeping every document inside Halyard?"
+  - **Question (ask aloud)**: "Do you accept slower answers during the spike in exchange for keeping every document inside Halyard?"
 
 ## Segment 7: Decision and questions (9:00–10:00)
 - [*Storyboard* | *Source*: Module 03, Module 06] **Purpose**: ask for the one decision, name who must act first, and set when the sponsor will hear back.
@@ -104,9 +104,9 @@
   - **Input**: the closing slide: decision owner (the sponsor); approval needed (the spike); first owner answers (ops lead, row 1; sponsor, row 5; legal lead, the signed access matrix, WP3 in the [memo](decomposition-memo.md#dependencies-and-owners))
   - **Expected**: the sponsor approves, declines or names what is missing, and the answer is written down.
   - **Follow-up date**: proposed: the spike's week 3 feasibility review (the memo's timebox); no calendar date is set until the sponsor approves the spike.
-  - **Presenter**: "The request today is one decision: approve the spike. Its first week needs three answers from owners: the ops lead's written approval of one SOP, your confirmation of who approves source access and who checks the legal lead independently, and the legal lead's signed access matrix. We come back at the feasibility review in week 3 of the spike with go, narrow or stop."
+  - **Presenter (say aloud)**: "The request today is one decision: approve the spike. Approving the spike approves no pilot; a pilot needs its own decision after the feasibility review. The spike's first week needs three answers from owners: the ops lead's written approval of one SOP, your confirmation of who approves source access and who checks the legal lead independently, and the legal lead's signed access matrix. We come back at the feasibility review in week 3 of the spike with go, narrow or stop."
   - **If unexpected output appears**: if the sponsor approves more than the spike, such as a pilot date, record only what was approved in writing and say that the rest needs its own evidence and approval.
-  - **Question**: "Do you approve the spike as described in the memo?"
+  - **Question (ask aloud)**: "Do you approve the spike as described in the memo?"
 
 ## Change log
 
@@ -120,3 +120,4 @@
 | 0.4 | 2026-12-03 | 06 | Rewritten for the presenter: how the script is used and before-you-start rules; each segment opens with one labelled purpose line and the starter's fields beneath it; plainer presenter words; the recorded fallback rule and segment questions reworded | Module 06 engineer review; Module 06 segment starter | Pending |
 | 0.5 | 2026-12-03 | 06 | Evidence labels moved to the start of each line or table cell in square brackets, following module 02's line format | Module 06 engineer review; module 02 line format; evidence labels rules (placement) | Pending |
 | 0.6 | 2026-12-03 | 06 | Segment 2 evidence reads as adapted from G02; top blockers match the memo (row 1, row 5, WP3); segment 4 names Ana's team contact and asks who each team's contact is; segment 6 compares plain-word questions with exact title or version lookups | Pull request review; decomposition memo v0.8; evaluation plan v0.10; ADR 0001 v0.7 | Pending |
+| 0.7 | 2026-12-03 | 06 | Spoken fields marked: Presenter (say aloud) and Question (ask aloud), with a run rule that only quoted words in those fields are said; segment 7's spoken words say that approving the spike approves no pilot | Pull request review; engineer's review; Module 06 | Pending |
