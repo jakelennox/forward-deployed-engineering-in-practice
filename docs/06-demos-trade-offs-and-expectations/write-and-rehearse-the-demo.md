@@ -18,7 +18,8 @@ Write a ten-minute, decision-focused demo for Ask Halyard that shows a normal an
 12. Marked the spoken fields in each segment, so the briefing and the words said aloud are told apart (v0.7; see [Pull request review fixes](#pull-request-review-fixes)).
 13. Rewrote segment 4 to show its two replies one after the other, as two paths, in place of left and right panels that the screens never show (v0.8).
 14. Renamed the spoken fields "Presenter script" and "Question for audience" and placed them next to each other in every segment (v0.9).
-15. Rehearsal: pending; see [Rehearsal](#rehearsal).
+15. Made each segment's fields top-level bullets, sharing the purpose line's label under a new evidence labels rule, and named the three paths the demo shows in "What it shows" (v0.10).
+16. Rehearsal: pending; see [Rehearsal](#rehearsal).
 
 ## Commands
 ~~~bash
@@ -43,7 +44,7 @@ python3 -I docs/06-demos-trade-offs-and-expectations/labels-to-start.py . docs/0
 The move script ran in two passes from a scratch folder, each with its own removal list, and was then committed with both lists merged into one file; only its usage line and a rule that skips the list's comment line changed.
 
 ## Results
-Taken from: demo script v0.1, v0.3, v0.4 and v0.9 (as each section says); business context v0.10; decomposition memo v0.5; evaluation plan v0.7; ADR 0001 v0.4; role boundaries v0.10.
+Taken from: demo script v0.1, v0.3, v0.4 and v0.10 (as each section says); business context v0.10; decomposition memo v0.5; evaluation plan v0.7; ADR 0001 v0.4; role boundaries v0.10.
 
 ### Starting point
 ~~~text
@@ -79,7 +80,7 @@ The module 05 evidence graded "Owners and separation" as "Met" in the [record-th
 
 ### Reference document changes
 - **Glossary**: added the key terms Storyboard, Tabletop, Recorded fallback, Degraded, Trade-off, Revisit trigger, Local inference, Throughput, Lexical search and Limitation, verbatim. "Degraded" agrees with the existing "Degraded status", so neither is listed under terms with more than one meaning.
-- **Evidence labels**: no new label. Added rules that the course's "storyboard" and "tabletop" markings use the Storyboard and Tabletop labels; that "self-review" and "peer" are rehearsal statuses, not labels; and that no recorded fallback exists. The provisional-rules re-check now covers module 06.
+- **Evidence labels**: no new label. Added rules that the course's "storyboard" and "tabletop" markings use the Storyboard and Tabletop labels; that "self-review" and "peer" are rehearsal statuses, not labels; and that no recorded fallback exists. The provisional-rules re-check now covers module 06. In v0.10 of the demo script, a rule that a segment's fields, written as top-level bullets as in the course starter, share the label on the segment's purpose line.
 - **Business context** (v0.10): the expanded-pilot challenge; one message for missing and denied evidence; outage is not absence; ticket-model work as later scope; a demo never changes an acceptance threshold.
 
 ### Label standard
@@ -167,7 +168,7 @@ Based on: the engineer's review of demo script v0.2 on 2026-12-03, before the re
 - **What did not change**: segment headings and time windows, inputs, expected outputs, evidence links, stop rules and the stop condition.
 
 ### Demo script checks
-Taken from demo script v0.9.
+Taken from demo script v0.10.
 ~~~text
 $ grep -c '^## Segment' docs/demo-script.md
 7
@@ -215,7 +216,7 @@ Pending: the embedded engineer's timed self-review has not been held yet. No dur
 - **Segment most likely to go wrong**: pending; Segment 4 before the rehearsal.
 
 ### Done When
-- **One audience and one decision, seven timed segments marked "storyboard", a stop condition**: [demo script](../demo-script.md), At a glance (Audience, Decision requested), Before you start (Stop condition) and Segments 1 to 7, each with its time window, a Duration line and a Status line reading "Storyboard". Met.
+- **One audience and one decision, seven timed segments marked "storyboard", a stop condition**: [demo script](../demo-script.md), At a glance (Audience, Decision requested), Before you start (Stop condition) and Segments 1 to 7, each with its time window, a Duration line and a Status line reading "Storyboard"; How this script is used (What it shows) names the normal, permission-boundary and degraded paths in segments 2, 3 and 4. Met.
 - **Rehearsal duration, at least three questions, peer or self-review**: pending; see [Rehearsal](#rehearsal).
 
 ## Observations
