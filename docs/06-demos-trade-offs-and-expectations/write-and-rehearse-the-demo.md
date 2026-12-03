@@ -16,7 +16,8 @@ Write a ten-minute, decision-focused demo for Ask Halyard that shows a normal an
 10. After the independent review of the pull request, moved every label to the start of its line or table cell, following module 02's line format (see [Label placement](#label-placement)).
 11. Applied the independent pull request review's fixes (see [Pull request review fixes](#pull-request-review-fixes)).
 12. Marked the spoken fields in each segment, so the briefing and the words said aloud are told apart (v0.7; see [Pull request review fixes](#pull-request-review-fixes)).
-13. Rehearsal: pending; see [Rehearsal](#rehearsal).
+13. Rewrote segment 4 to show its two replies one after the other, as two paths, in place of left and right panels that the screens never show (v0.8).
+14. Rehearsal: pending; see [Rehearsal](#rehearsal).
 
 ## Commands
 ~~~bash
@@ -41,7 +42,7 @@ python3 -I docs/06-demos-trade-offs-and-expectations/labels-to-start.py . docs/0
 The move script ran in two passes from a scratch folder, each with its own removal list, and was then committed with both lists merged into one file; only its usage line and a rule that skips the list's comment line changed.
 
 ## Results
-Taken from: demo script v0.1, v0.3, v0.4 and v0.7 (as each section says); business context v0.10; decomposition memo v0.5; evaluation plan v0.7; ADR 0001 v0.4; role boundaries v0.10.
+Taken from: demo script v0.1, v0.3, v0.4 and v0.8 (as each section says); business context v0.10; decomposition memo v0.5; evaluation plan v0.7; ADR 0001 v0.4; role boundaries v0.10.
 
 ### Starting point
 ~~~text
@@ -165,7 +166,7 @@ Based on: the engineer's review of demo script v0.2 on 2026-12-03, before the re
 - **What did not change**: segment headings and time windows, inputs, expected outputs, evidence links, stop rules and the stop condition.
 
 ### Demo script checks
-Taken from demo script v0.7.
+Taken from demo script v0.8.
 ~~~text
 $ grep -c '^## Segment' docs/demo-script.md
 7

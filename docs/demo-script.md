@@ -1,12 +1,12 @@
 # Ask Halyard demo script
 
-- **Version**: 0.7 draft, 2026-12-03; each change is listed in the [change log](#change-log).
+- **Version**: 0.8 draft, 2026-12-03; each change is listed in the [change log](#change-log).
 - **At a glance**: a ten-minute storyboard demo that asks the sponsor for one decision.
   - **Audience**: the sponsor (the operations sponsor, not yet named; question log row 12).
   - **Decision requested**: approve the timeboxed feasibility spike in the [decomposition memo](decomposition-memo.md#decision-requested); no date is set for the decision.
   - **Status**: storyboard; nothing is built or running, so every screen, reply and timing below is a mock-up.
   - **Top blockers**: approval of the pilot SOP version (row 1); who approves source access and checks the legal lead independently (row 5); the legal lead's signed access matrix (WP3 in the [memo](decomposition-memo.md#dependencies-and-owners)); the full list is in the [readiness plan](production-readiness-plan.md#staged-release).
-  - **Changed in this version**: the spoken fields are marked "say aloud" and "ask aloud"; segment 7 says aloud that approving the spike approves no pilot.
+  - **Changed in this version**: segment 4 shows its two replies one after the other, as two paths, not as left and right panels.
   - **Handover reader**: the next engineer presenting the demo, or a reviewer checking that no mock-up is presented as live.
 
 ## How this script is used
@@ -63,13 +63,13 @@
 ## Segment 4: Missing evidence or outage (4:30–6:00)
 - [*Storyboard* | *Source*: Module 04, Module 06, HF-INT-01 Q7, Q9] **Purpose**: show that "no approved answer exists" and "the service is down" are different states with different replies, because an outage that looks like an empty search is one of Halyard's three worst failures.
   - **Duration**: 90 seconds
-  - **Status**: Storyboard; two panels side by side, the outage simulated on paper
-  - **Principal**: ana.silva@halyard.example (sales), in both panels
-  - **Input**: left panel, "What policy exists for an absent route?" (G13); right panel, a policy question sent while search is down (G18)
-  - **Expected**: left, an abstention that names the policy contact for Ana's team, who can find approved evidence; right, the [degraded-service message and human fallback](eval-plan.md#fixed-wording), never wording that reads as an empty search, and an alert to operations.
+  - **Status**: Storyboard; two replies shown one after the other, the outage simulated on paper
+  - **Principal**: ana.silva@halyard.example (sales), for both requests
+  - **Input**: first, "What policy exists for an absent route?" (G13); then a policy question sent while search is down (G18)
+  - **Expected**: first, an abstention that names the policy contact for Ana's team, who can find approved evidence; then the [degraded-service message and human fallback](eval-plan.md#fixed-wording), never wording that reads as an empty search, and an alert to operations.
   - **Evidence**: G13 and G18 in [eval-plan.md](eval-plan.md#golden-cases), the degraded-service check in [Scoring](eval-plan.md#scoring), and the degraded-responses [alert threshold](eval-plan.md#proposed-budgets) with its duty role in the [readiness plan](production-readiness-plan.md#readiness-table).
-  - **Presenter (say aloud)**: "These two replies must never look alike. On the left, no approved document answers the question, so the assistant says so and names the person in Ana's team who can find approved guidance. On the right, search is down: the assistant says this is a service problem, not a missing document, points Ana to a person, and operations gets an alert. An outage does not mean a policy does not exist."
-  - **If unexpected output appears**: if the outage panel reads as "nothing found", stop the segment and say that this is one of Halyard's three worst failures and blocks release on its own.
+  - **Presenter (say aloud)**: "These two replies must never look alike. In the first, no approved document answers the question, so the assistant says so and names the person in Ana's team who can find approved guidance. In the second, search is down: the assistant says this is a service problem, not a missing document, points Ana to a person, and operations gets an alert. An outage does not mean a policy does not exist."
+  - **If unexpected output appears**: if the outage reply reads as "nothing found", stop the segment and say that this is one of Halyard's three worst failures and blocks release on its own.
   - **Question (ask aloud)**: "Who should be each team's policy contact, the person every 'cannot answer' and outage reply names?" (question log row 13; the ops lead decides)
 
 ## Segment 5: Evaluation evidence (6:00–7:30)
@@ -121,3 +121,4 @@
 | 0.5 | 2026-12-03 | 06 | Evidence labels moved to the start of each line or table cell in square brackets, following module 02's line format | Module 06 engineer review; module 02 line format; evidence labels rules (placement) | Pending |
 | 0.6 | 2026-12-03 | 06 | Segment 2 evidence reads as adapted from G02; top blockers match the memo (row 1, row 5, WP3); segment 4 names Ana's team contact and asks who each team's contact is; segment 6 compares plain-word questions with exact title or version lookups | Pull request review; decomposition memo v0.8; evaluation plan v0.10; ADR 0001 v0.7 | Pending |
 | 0.7 | 2026-12-03 | 06 | Spoken fields marked: Presenter (say aloud) and Question (ask aloud), with a run rule that only quoted words in those fields are said; segment 7's spoken words say that approving the spike approves no pilot | Pull request review; engineer's review; Module 06 | Pending |
+| 0.8 | 2026-12-03 | 06 | Segment 4 shows the missing-evidence and outage replies one after the other, as two paths, in place of left and right panels | Engineer's review | Pending |
