@@ -1,17 +1,17 @@
 # Ask Halyard limitations statement
 
-- [*Decision* | *Source*: No source] **Version**: 0.1 draft, 2026-12-02; each change is listed in the [change log](#change-log).
-- [*Decision* | *Source*: Module 06] **At a glance**: what Ask Halyard will not do in the first slice, and what removes each limit.
+- **Version**: 0.2 draft, 2026-12-03; each change is listed in the [change log](#change-log).
+- **At a glance**: what Ask Halyard will not do in the first slice, and what removes each limit.
   - **Purpose**: ten concrete limitations, each with its effect on a user, how that effect is reduced, who owns it and what would remove it.
   - **Decision needed**: the sponsor accepts these limits as the terms of the spike and any pilot that follows; the ops lead, Tom Reyes, and the legal lead, Lena Vogel, approve the wording users see (question log row 13); no date is set.
   - **Status**: draft; nothing built, so every limit is stated from the plan, not observed.
   - **Top open rows**: 1 (pilot SOP approver), 3 (how fast an old version must stop being cited), 4 (production identity), 13 (user-facing wording), 21 (staff numbers and question volume).
-  - **Changed in this version**: first version.
+  - **Changed in this version**: evidence labels moved to the end of each line; lines that only describe this file no longer carry one.
   - **Handover reader**: anyone explaining Ask Halyard to its users, or the team deciding which limit to lift next.
 
-- [*Supplied fact* | *Source*: Module 06] "AI can be wrong" helps nobody. A usable limitation is concrete and names the user impact, the mitigation, the owner and the condition for removing it.
-- [*Decision* | *Source*: Module 06] The first row is the course's starter, made specific to the first slice; the others cover the course's list: refresh interval, supported formats, excluded legal advice, read-only tools, unresolved production identity, lab load limits, expected abstention and human review, plus degraded service, which users meet as a separate state. Terms are in the [glossary](glossary.md); open questions are tracked by row number in the [question log](discovery-question-log.md).
-- [*Decision* | *Source*: Module 06, Module 02] The last column gives each row's evidence label and source, because the rows rest on different kinds of evidence; values that have a home elsewhere (wording, budgets, thresholds) are linked, never restated.
+- "AI can be wrong" helps nobody. A usable limitation is concrete and names the user impact, the mitigation, the owner and the condition for removing it. [*Supplied fact* | *Source*: Module 06]
+- The first row is the course's starter, made specific to the first slice; the others cover the course's list: refresh interval, supported formats, excluded legal advice, read-only tools, unresolved production identity, lab load limits, expected abstention and human review, plus degraded service, which users meet as a separate state. Terms are in the [glossary](glossary.md); open questions are tracked by row number in the [question log](discovery-question-log.md).
+- The last column gives each row's evidence label and source, because the rows rest on different kinds of evidence; values that have a home elsewhere (wording, budgets, thresholds) are linked, never restated.
 
 | Limitation | User impact | Mitigation | Owner | Removed when | Label |
 |---|---|---|---|---|---|
@@ -28,8 +28,9 @@
 
 ## Change log
 
-- [*Decision* | *Source*: No source] One row per commit that changed this file, oldest first. Versions stay below 1.0 while nothing is approved, and no version below is approved.
+- One row per commit that changed this file, oldest first. Versions stay below 1.0 while nothing is approved, and no version below is approved.
 
 | Version | Date | Module | Change | Based on | Approval |
 |---|---|---|---|---|---|
 | 0.1 | 2026-12-02 | 06 | First version: ten limitations with user impact, mitigation, owner, removal condition and label | Module 06; evaluation plan v0.7; readiness plan v0.7; question log rows 1 to 4, 9 to 11, 13, 14, 17, 19, 21 | Pending |
+| 0.2 | 2026-12-03 | 06 | Evidence labels moved to the end of each line in square brackets; labels removed from the version line, the At a glance block, the change log's lead line and lines that only describe this file | Module 06 engineer review; evidence labels rules (placement, which lines carry a label) | Pending |

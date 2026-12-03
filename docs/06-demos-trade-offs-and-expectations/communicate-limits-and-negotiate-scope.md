@@ -33,65 +33,65 @@ $ awk -F' \\| ' '/^\| [A-Z][a-z]/ && !/^\| Limitation/ && !/^\| Version/ {print 
 Ten table rows, each splitting into six fields: the five starter columns and the label.
 
 ### Scope response
-- [*Supplied fact* | *Source*: Module 06] **The challenge**: "Can we include every team, shipment updates and ticket-model training in the same pilot date?"
-- [*Decision* | *Source*: HF-BRIEF-01] **No pilot date is set yet**: the sponsor has not approved a production date, so "the same pilot date" is read as whichever date the sponsor sets for the first pilot; the response holds for any date.
-- [*Decision* | *Source*: Module 06, HF-INT-01 Q1, Q9] **The value**: each addition answers a real need. Every team means legal and finance staff get the same help as sales and ops; shipment updates would save the step that often follows a policy lookup; a ticket summariser would shorten the time spent reading old cases. None of these is a bad idea.
-- [*Decision* | *Source*: Module 06, HF-INT-01 Q4, Q9] **Why each needs its own evidence and approval**:
+- **The challenge**: "Can we include every team, shipment updates and ticket-model training in the same pilot date?" [*Supplied fact* | *Source*: Module 06]
+- **No pilot date is set yet**: the sponsor has not approved a production date, so "the same pilot date" is read as whichever date the sponsor sets for the first pilot; the response holds for any date. [*Decision* | *Source*: HF-BRIEF-01]
+- **The value**: each addition answers a real need. Every team means legal and finance staff get the same help as sales and ops; shipment updates would save the step that often follows a policy lookup; a ticket summariser would shorten the time spent reading old cases. None of these is a bad idea. [*Decision* | *Source*: Module 06, HF-INT-01 Q1, Q9]
+- **Why each needs its own evidence and approval**: [*Decision* | *Source*: Module 06, HF-INT-01 Q4, Q9]
   - **Every team**: each new team brings its own documents and access rules; legal and finance users need their own permission tests and owners' approval of what they may see (rows 5, 17), and finance and legal documents have no approved owner list.
   - **Shipment updates**: reading shipment status needs the CRM, which has no named data owner (row 15) and whose case, G16, is outside the current slice; making changes breaks the read-only boundary the ops lead set, and is already its own discovery item (row 14).
   - **Ticket-model training**: tickets have no named owner or approved retention (row 16); fine-tuning changes a model's style, not its knowledge of current policy, and needs curated data, privacy controls, held-out evaluation and rollback, so the course treats it as later scope unless feasibility evidence and customer approval say otherwise.
-- [*Decision* | *Source*: Module 04, Module 05, Module 06] **Fixed in every option**: the permission and evaluation gates stay exactly as written: the [thresholds](../eval-plan.md#thresholds) and both [blocking checks](../eval-plan.md#scoring) in the evaluation plan, and the stage gates in the [readiness plan](../production-readiness-plan.md#staged-release). No option lowers a threshold, drops a permission or leak test, or counts a blocked case as passed.
+- **Fixed in every option**: the permission and evaluation gates stay exactly as written: the [thresholds](../eval-plan.md#thresholds) and both [blocking checks](../eval-plan.md#scoring) in the evaluation plan, and the stage gates in the [readiness plan](../production-readiness-plan.md#staged-release). No option lowers a threshold, drops a permission or leak test, or counts a blocked case as passed. [*Decision* | *Source*: Module 04, Module 05, Module 06]
 
 #### Option 1: Keep the date and narrow the scope
-- [*Decision* | *Source*: Module 01, Module 03] The pilot keeps the date and delivers the current slice: a read-only handling-policy lookup over the one approved SOP, for ops and sales coordinators, with cited answers, safe abstention and the degraded message.
-- [*Decision* | *Source*: Module 01, Module 06] What is cut, told to the sponsor in writing: legal and finance users, shipment status lookups, shipment changes and ticket summaries; each stays open as its own question log row (rows 14, 15, 16, 17).
-- [*Decision* | *Source*: Module 06] Permission and eval gates: unchanged.
-- [*Decision* | *Source*: Module 06] Consequence: the date is realistic only if the spike's owner answers arrive (rows 1, 5, 8); if they do not, the date moves, not the gates.
+- The pilot keeps the date and delivers the current slice: a read-only handling-policy lookup over the one approved SOP, for ops and sales coordinators, with cited answers, safe abstention and the degraded message. [*Decision* | *Source*: Module 01, Module 03]
+- What is cut, told to the sponsor in writing: legal and finance users, shipment status lookups, shipment changes and ticket summaries; each stays open as its own question log row (rows 14, 15, 16, 17). [*Decision* | *Source*: Module 01, Module 06]
+- Permission and eval gates: unchanged. [*Decision* | *Source*: Module 06]
+- Consequence: the date is realistic only if the spike's owner answers arrive (rows 1, 5, 8); if they do not, the date moves, not the gates. [*Decision* | *Source*: Module 06]
 
 #### Option 2: Expand the scope and re-estimate after discovery
-- [*Decision* | *Source*: Module 03, Module 06] Run discovery for each addition first (team access rules and owners, the CRM data owner, the ticket owner and retention, the write-capability assessment), then re-estimate the pilot with all of them in it.
-- [*Decision* | *Source*: Module 04, Module 06] Permission and eval gates: unchanged. The pilot release set grows to include each addition's cases (for example G16 and G19, now reported as not run, outside slice), and every one of them must meet the same thresholds and blocking checks.
-- [*Decision* | *Source*: HF-BRIEF-01, Module 06] Consequence: no date can be given until discovery reports, so the sponsor's date is given up; three or more new owners must answer before anything is estimated.
+- Run discovery for each addition first (team access rules and owners, the CRM data owner, the ticket owner and retention, the write-capability assessment), then re-estimate the pilot with all of them in it. [*Decision* | *Source*: Module 03, Module 06]
+- Permission and eval gates: unchanged. The pilot release set grows to include each addition's cases (for example G16 and G19, now reported as not run, outside slice), and every one of them must meet the same thresholds and blocking checks. [*Decision* | *Source*: Module 04, Module 06]
+- Consequence: no date can be given until discovery reports, so the sponsor's date is given up; three or more new owners must answer before anything is estimated. [*Decision* | *Source*: HF-BRIEF-01, Module 06]
 
 #### Option 3: Run a separate timeboxed experiment
-- [*Decision* | *Source*: Module 03, Module 06] Keep the pilot as in option 1, and run one addition as its own timeboxed experiment on synthetic data, for example a prompted (not fine-tuned) ticket summary on generated tickets, with its own question, timebox, owner and stop rule.
-- [*Decision* | *Source*: Module 06] Permission and eval gates: unchanged for the pilot; the experiment's results never count towards the pilot's release decision, and it needs its own owner and data rules (row 16) before it touches real data.
-- [*Decision* | *Source*: Module 06] Consequence: the date holds, but the experiment competes with the spike for the same owners' time and the embedded engineer's days.
+- Keep the pilot as in option 1, and run one addition as its own timeboxed experiment on synthetic data, for example a prompted (not fine-tuned) ticket summary on generated tickets, with its own question, timebox, owner and stop rule. [*Decision* | *Source*: Module 03, Module 06]
+- Permission and eval gates: unchanged for the pilot; the experiment's results never count towards the pilot's release decision, and it needs its own owner and data rules (row 16) before it touches real data. [*Decision* | *Source*: Module 06]
+- Consequence: the date holds, but the experiment competes with the spike for the same owners' time and the embedded engineer's days. [*Decision* | *Source*: Module 06]
 
 #### Recommendation
-- [*Decision* | *Source*: Module 01, Module 03, Module 06] **Recommend option 1**: keep the date and narrow the scope to the current slice. It keeps the user outcome (a current, approved, cited answer) and is the only option where every gate can be met with evidence that can exist by the date. Option 3 is the natural next step after the spike's feasibility review, once the pilot slice has passed its gates and an owner exists for the addition chosen; running it now would split the owners' time that the spike is already waiting on.
+- **Recommend option 1**: keep the date and narrow the scope to the current slice. It keeps the user outcome (a current, approved, cited answer) and is the only option where every gate can be met with evidence that can exist by the date. Option 3 is the natural next step after the spike's feasibility review, once the pilot slice has passed its gates and an owner exists for the addition chosen; running it now would split the owners' time that the spike is already waiting on. [*Decision* | *Source*: Module 01, Module 03, Module 06]
 
 ### Decision note
-- [*Decision* | *Source*: Module 06] One page for the sponsor, standing on its own.
+- One page for the sponsor, standing on its own. [*Decision* | *Source*: Module 06]
 
 #### Requested approval
-- [*Approval pending* | *Approver*: Sponsor | *Source*: Module 03, Module 06] Approve option 1: the pilot keeps the date and covers only the read-only handling-policy lookup for ops and sales coordinators, reached through the timeboxed feasibility spike in the [memo](../decomposition-memo.md#decision-requested); every team, shipment updates and ticket-model training stay open as separate items.
+- Approve option 1: the pilot keeps the date and covers only the read-only handling-policy lookup for ops and sales coordinators, reached through the timeboxed feasibility spike in the [memo](../decomposition-memo.md#decision-requested); every team, shipment updates and ticket-model training stay open as separate items. [*Approval pending* | *Approver*: Sponsor | *Source*: Module 03, Module 06]
 
 #### Evidence shown
-- [*Storyboard* | *Source*: Module 06] The [demo script](../demo-script.md): a normal lookup, a permission boundary, missing evidence and an outage, all storyboards on synthetic data.
-- [*Tabletop* | *Source*: Module 04] The evaluation plan's [tabletop release decision](../eval-plan.md#release-decision), with simulated numbers: no-go on one legal-title leak.
-- [*Planned / not verified* | *Source*: Module 05, Module 06] The [readiness plan](../production-readiness-plan.md), the [ADR](../adr/0001-permission-aware-policy-pilot.md) and the [limitations statement](../limitations-statement.md), all designed and none verified.
+- The [demo script](../demo-script.md): a normal lookup, a permission boundary, missing evidence and an outage, all storyboards on synthetic data. [*Storyboard* | *Source*: Module 06]
+- The evaluation plan's [tabletop release decision](../eval-plan.md#release-decision), with simulated numbers: no-go on one legal-title leak. [*Tabletop* | *Source*: Module 04]
+- The [readiness plan](../production-readiness-plan.md), the [ADR](../adr/0001-permission-aware-policy-pilot.md) and the [limitations statement](../limitations-statement.md), all designed and none verified. [*Planned / not verified* | *Source*: Module 05, Module 06]
 
 #### What it proves
-- [*Decision* | *Source*: Module 04, Module 06] The design states, before anything is built, what each of the three worst failures looks like, which test catches it and that any one of them blocks release.
-- [*Decision* | *Source*: Module 06] Every limitation has an owner and a condition for lifting it, so the narrowed scope is a list of open decisions, not silent cuts.
+- The design states, before anything is built, what each of the three worst failures looks like, which test catches it and that any one of them blocks release. [*Decision* | *Source*: Module 04, Module 06]
+- Every limitation has an owner and a condition for lifting it, so the narrowed scope is a list of open decisions, not silent cuts. [*Decision* | *Source*: Module 06]
 
 #### What it does not prove
-- [*Planned / not verified* | *Source*: Module 06] That anything works: no system has run, no case has been scored and every case is blocked gold.
-- [*Requires customer validation* | *Owner*: Sponsor | *Source*: Module 06] That a real user can log in, that the pilot SOP is approved, or that anyone will operate the service (rows 1, 4, 9).
-- [*Decision* | *Source*: Module 06] Anything about the three additions, which have no evidence yet.
+- That anything works: no system has run, no case has been scored and every case is blocked gold. [*Planned / not verified* | *Source*: Module 06]
+- That a real user can log in, that the pilot SOP is approved, or that anyone will operate the service (rows 1, 4, 9). [*Requires customer validation* | *Owner*: Sponsor | *Source*: Module 06]
+- Anything about the three additions, which have no evidence yet. [*Decision* | *Source*: Module 06]
 
 #### Unresolved blockers
-- [*Requires customer validation* | *Owner*: Ops lead (row 1), sponsor (row 5), legal lead (row 8) | *Source*: Module 03, Module 05] Written approval of the pilot SOP version (row 1); who approves source access and checks the legal lead independently (row 5); the data flow approval (row 8); the full list is in the [readiness plan](../production-readiness-plan.md#staged-release) and the memo's [register](../decomposition-memo.md#blocker-and-risk-register).
+- Written approval of the pilot SOP version (row 1); who approves source access and checks the legal lead independently (row 5); the data flow approval (row 8); the full list is in the [readiness plan](../production-readiness-plan.md#staged-release) and the memo's [register](../decomposition-memo.md#blocker-and-risk-register). [*Requires customer validation* | *Owner*: Ops lead (row 1), sponsor (row 5), legal lead (row 8) | *Source*: Module 03, Module 05]
 
 #### Owners
-- [*Approval pending* | *Approver*: Sponsor | *Source*: Module 01, Module 06] Scope and date: the sponsor.
-- [*Approval pending* | *Approver*: Ops lead | *Source*: Module 01] Pilot SOP approval and pilot acceptance: the ops lead, Tom Reyes.
-- [*Approval pending* | *Approver*: Legal lead | *Source*: Module 02, HF-INT-01 Q4] Access boundary and data flow: the legal lead, Lena Vogel, as assumed customer security (row 5).
-- [*Decision* | *Source*: Module 01] The evidence for each gate: the embedded engineer, who approves nothing on Halyard's behalf.
+- Scope and date: the sponsor. [*Approval pending* | *Approver*: Sponsor | *Source*: Module 01, Module 06]
+- Pilot SOP approval and pilot acceptance: the ops lead, Tom Reyes. [*Approval pending* | *Approver*: Ops lead | *Source*: Module 01]
+- Access boundary and data flow: the legal lead, Lena Vogel, as assumed customer security (row 5). [*Approval pending* | *Approver*: Legal lead | *Source*: Module 02, HF-INT-01 Q4]
+- The evidence for each gate: the embedded engineer, who approves nothing on Halyard's behalf. [*Decision* | *Source*: Module 01]
 
 #### Next review date
-- [*Assumption* | *Owner*: Sponsor | *Source*: Module 03] Proposed: spike week 3 feasibility review (the memo's timebox); no calendar date is set until the sponsor approves the spike.
+- Proposed: spike week 3 feasibility review (the memo's timebox); no calendar date is set until the sponsor approves the spike. [*Assumption* | *Owner*: Sponsor | *Source*: Module 03]
 
 The scope response and decision note use level-four headings: three options, the recommendation and the seven decision-note headings.
 

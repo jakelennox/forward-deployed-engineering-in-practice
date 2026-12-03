@@ -128,20 +128,32 @@ def main():
             prose = re.sub(r"https?://\S+", "", line)  # the GitHub username in URLs is exempt
             if owner and owner.lower() in prose.lower(): fail(f"{where}: repo owner named")
 
-    # 5. Labels: every top-level bullet in an artefact carries an allowed label
-    lab = re.compile(r"^- \[\*(%s)\*" % "|".join(map(re.escape, LABELS)))
-    lab01 = re.compile(r"\(\*(%s)\* \|" % "|".join(map(re.escape, LABELS)))
-    for p in arts:
-        for i, line in enumerate(p.read_text().splitlines(), 1):
-            if line.startswith("- ") and not (lab.match(line) or lab01.search(line)):
-                warn(f"{p.relative_to(root)}:{i}: top-level bullet without an allowed label")
-            if line.startswith("- ") and "*Source*: No source" in line and re.search(r"\d", line.split("]", 1)[-1]) \
-                    and not line.startswith("- [*Assumption*") and "Version" not in line \
-                    and "One row per commit" not in line:
-                warn(f"{p.relative_to(root)}:{i}: number with 'No source' but not labelled Assumption")
-            if re.search(r"\b\d+/\d+\b|\b0\.\d\d\b", line) and "Tabletop" in p.read_text() \
-                    and line.startswith("- [*Decision*") and "tabletop" in line.lower():
-                warn(f"{p.relative_to(root)}:{i}: simulated number under a Decision label (needs Tabletop)")
+    # 5. Labels: every label is well formed and sits at the end of its line.
+    #    Whether a line is a claim is a judgement, so unlabelled lines are a
+    #    pre-tag hand check, not a script check.
+    names = "|".join(map(re.escape, LABELS))
+    any_label = re.compile(r"\[\*([A-Z][a-z /]+)\* (?:\\)?\|([^\]]*)\]")
+    old_form = re.compile(r"^\s*(?:- |\d+\. )?\[\*(?:%s)\*|\(\*(?:%s)\* \|" % (names, names))
+    ev = [p for p in all_md if p.parent.name[:2].isdigit()]
+    for p in arts + ev:
+        for i, line in enumerate(strip_fences(p.read_text()).splitlines(), 1):
+            where = f"{p.relative_to(root)}:{i}"
+            if old_form.search(line):
+                warn(f"{where}: label not at the end of the line in square brackets")
+            for m in any_label.finditer(line):
+                if m.group(1) not in LABELS:
+                    warn(f"{where}: unknown label '{m.group(1)}'")
+                if "*Source*:" not in m.group(2):
+                    warn(f"{where}: label without a Source")
+                rest = line[m.end():].strip()
+                if rest not in ("", "|") and not rest.startswith("| "):
+                    warn(f"{where}: text after the label; the label ends the line or cell")
+            if line.startswith("- ") and "*Source*: No source" in line and "[*Assumption*" not in line \
+                    and re.search(r"\d", line.split(" [*", 1)[0]):
+                warn(f"{where}: number with 'No source' but not labelled Assumption")
+            if re.search(r"\b\d+/\d+\b|\b0\.\d\d\b", line) and "[*Decision*" in line \
+                    and "tabletop" in line.lower():
+                warn(f"{where}: simulated number under a Decision label (needs Tabletop)")
 
     # 6. Forward references to modules not yet started
     for p in all_md:
