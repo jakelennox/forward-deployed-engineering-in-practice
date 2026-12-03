@@ -1,31 +1,31 @@
 # Ask Halyard decomposition memo
 
-- **Version**: 0.6 draft, 2026-12-03; each change is listed in the [change log](#change-log).
+- **Version**: 0.7 draft, 2026-12-03; each change is listed in the [change log](#change-log).
 - **At a glance**: the one decision this memo asks for and what holds it up.
   - **Purpose**: splits the sponsor's large request into small work packages and asks for one approval now.
   - **Decision needed**: the sponsor approves the timeboxed feasibility spike in [Decision requested](#decision-requested); no date is set.
   - **Status**: draft; nothing approved.
   - **Top blockers**: written approval of the pilot SOP version (WP1, question log row 1); who approves source access (WP2, row 5); the legal lead's signed access matrix (WP3); all in the [register](#blocker-and-risk-register).
-  - **Changed in this version**: evidence labels moved to the end of each line; lines that only describe this file no longer carry one.
+  - **Changed in this version**: evidence labels moved to the start of each line or table cell, following module 02's line format.
   - **Handover reader**: the next engineer planning the spike, or the sponsor deciding on it.
 
 - This memo breaks the sponsor's large request (an assistant, an HTTP API, an MCP server and a later ticket summariser) into small pieces of work that can each be approved, and asks for one approval now. Detail on every data source is in the [data inventory](data-inventory.md); open questions are tracked by row number in the [question log](discovery-question-log.md); terms are in the [glossary](glossary.md).
-- Nothing in this memo is approved. Approving the spike approves no pilot, production date, budget or service-level objective. [*Approval pending* | *Approver*: Sponsor | *Source*: HF-BRIEF-01]
+- [*Approval pending* | *Approver*: Sponsor | *Source*: HF-BRIEF-01] Nothing in this memo is approved. Approving the spike approves no pilot, production date, budget or service-level objective.
 
 ## Decision requested
-- Approve a timeboxed feasibility spike (a short, fixed-length experiment to answer one question) for one ops-policy workflow: the read-only temperature-sensitive handling lookup, over the one SOP the ops lead approves in writing, on generated lab data, with nothing sent to an outside model provider. [*Approval pending* | *Approver*: Sponsor | *Source*: Module 03, HF-INT-01 Q1, Q3, Q5]
+- [*Approval pending* | *Approver*: Sponsor | *Source*: Module 03, HF-INT-01 Q1, Q3, Q5] Approve a timeboxed feasibility spike (a short, fixed-length experiment to answer one question) for one ops-policy workflow: the read-only temperature-sensitive handling lookup, over the one SOP the ops lead approves in writing, on generated lab data, with nothing sent to an outside model provider.
   - **The question it answers**: can Ask Halyard cite the approved SOP by page, abstain safely when it cannot, and return nothing a user may not see?
   - **Timebox**: 3 weeks from approval, ending at a feasibility review (see [Estimate and next decision](#estimate-and-next-decision)).
 
 ## Evidence and uncertainties
-- The estate (all of Halyard's data sources together) is described by the client, not profiled: a CRM with 120 accounts, 400 contacts, 2,000 shipments and 300 opportunities; a shared drive with `sales/`, `ops/`, `legal/` and `finance/` folders; 1,500 support tickets; and a local lakehouse. No file has been opened. [*Supplied fact* | *Source*: Module 03, HF-BRIEF-01]
-- The ops lead can identify the current handling SOP; no other policy has a named owner, and a "v2" filename or modification date is not approval. [*Interview claim* | *Source*: HF-INT-01 Q3 | *Speaker*: Tom]
-- Sales must not see legal documents, not even a title; sending documents to a hosted model is not approved, and synthetic material is fine for the lab. [*Interview claim* | *Source*: HF-INT-01 Q4, Q5 | *Speaker*: Lena]
-- Still unvalidated: the current SOP's authority (row 1); how production identity reaches the search (row 4); who approves source access (row 5); whether the SOP has readable page text (row 17); the baseline (row 10); and who runs the service (row 9). [*Requires customer validation* | *Owner*: Ops lead (rows 1, 10, 17), legal lead (row 4), sponsor (rows 5, 9) | *Source*: HF-BRIEF-01, HF-INT-01 Q3, Q10]
-- Four blockers are open today and three risks are tracked; the [blocker and risk register](#blocker-and-risk-register) lists each with what clears it or what triggers action, and the [data inventory](data-inventory.md) holds the detail on every source and its access rules. [*Decision* | *Source*: Module 03]
+- [*Supplied fact* | *Source*: Module 03, HF-BRIEF-01] The estate (all of Halyard's data sources together) is described by the client, not profiled: a CRM with 120 accounts, 400 contacts, 2,000 shipments and 300 opportunities; a shared drive with `sales/`, `ops/`, `legal/` and `finance/` folders; 1,500 support tickets; and a local lakehouse. No file has been opened.
+- [*Interview claim* | *Source*: HF-INT-01 Q3 | *Speaker*: Tom] The ops lead can identify the current handling SOP; no other policy has a named owner, and a "v2" filename or modification date is not approval.
+- [*Interview claim* | *Source*: HF-INT-01 Q4, Q5 | *Speaker*: Lena] Sales must not see legal documents, not even a title; sending documents to a hosted model is not approved, and synthetic material is fine for the lab.
+- [*Requires customer validation* | *Owner*: Ops lead (rows 1, 10, 17), legal lead (row 4), sponsor (rows 5, 9) | *Source*: HF-BRIEF-01, HF-INT-01 Q3, Q10] Still unvalidated: the current SOP's authority (row 1); how production identity reaches the search (row 4); who approves source access (row 5); whether the SOP has readable page text (row 17); the baseline (row 10); and who runs the service (row 9).
+- [*Decision* | *Source*: Module 03] Four blockers are open today and three risks are tracked; the [blocker and risk register](#blocker-and-risk-register) lists each with what clears it or what triggers action, and the [data inventory](data-inventory.md) holds the detail on every source and its access rules.
 
 ## Options
-- Three options compared, each scored from 1 (weak) to 3 (strong); the scores are the embedded engineer's judgement on supplied facts and interview claims, not measurements: [*Decision* | *Source*: Module 03]
+- [*Decision* | *Source*: Module 03] Three options compared, each scored from 1 (weak) to 3 (strong); the scores are the embedded engineer's judgement on supplied facts and interview claims, not measurements:
 
 | Option | Evidence availability | Safety | Integration effort | Operational load | Measurable value | Uncertain because |
 |---|---|---|---|---|---|---|
@@ -33,22 +33,22 @@
 | Search and ownership clean-up | 2 | 3 | 3 | 2 | 2 | It depends on the same unvalidated owner list; no baseline separates time spent finding a file from time spent confirming it is current; it gives no page-cited answer or abstention |
 | Ticket summariser tuning | 1 | 1 | 1 | 1 | 1 | Resolution and label quality are unchecked; tickets may hold personal data with no approved retention; it does not answer policy questions, and fine-tuning does not keep a model current with policy |
 
-- Recommendation: permission-aware retrieval, with the clean-up's owner list as its first step (WP1) rather than an alternative to it. [*Decision* | *Source*: Module 03, HF-INT-01 Q2, Q7]
+- [*Decision* | *Source*: Module 03, HF-INT-01 Q2, Q7] Recommendation: permission-aware retrieval, with the clean-up's owner list as its first step (WP1) rather than an alternative to it.
   - **Why retrieval**: updating an approved document updates the answer, which suits policy that changes; it adds what clean-up cannot, a page-cited answer or a safe "cannot answer, ask the owner".
   - **Why clean-up still counts**: clean-up scores higher in total and carries none of the permission blockers (WP2, WP3), only the SOP-approval blocker it shares with retrieval (WP1; see the [register](#blocker-and-risk-register)), so it is the fallback if a permission blocker cannot be cleared; a high score cannot outweigh an unresolved blocker.
   - **Why not tuning**: fine-tuning changes a model's style or behaviour, not its knowledge of current policy, and gives it no permission to read anything.
-- **Finding that would favour a non-AI solution**: if the one-week baseline shows most lookup time goes on confirming which version is current rather than on finding the answer in it, the embedded engineer would recommend the owner list plus a single "current SOPs" folder, with no AI, because that removes the call to the ops lead without adding a new way to leak documents (question log row 10). [*Decision* | *Source*: HF-INT-01 Q1, Q8]
+- [*Decision* | *Source*: HF-INT-01 Q1, Q8] **Finding that would favour a non-AI solution**: if the one-week baseline shows most lookup time goes on confirming which version is current rather than on finding the answer in it, the embedded engineer would recommend the owner list plus a single "current SOPs" folder, with no AI, because that removes the call to the ops lead without adding a new way to leak documents (question log row 10).
 
 ## Recommended thin slice
-- Read-only policy lookup with source page and safe abstention: [*Decision* | *Source*: HF-INT-01 Q2, Q3, Q7, Q9]
+- [*Decision* | *Source*: HF-INT-01 Q2, Q3, Q7, Q9] Read-only policy lookup with source page and safe abstention:
   - A sales or ops coordinator asks a temperature-sensitive handling question.
   - The reply is either the policy with document, version, page and owner approval date, or "the sources you can access do not answer this; ask the ops lead".
   - The only source is the one SOP the ops lead approves in writing; generated legal and finance documents sit in the lab index only to prove the permission filter.
-- Not in the slice: other SOPs, incident reports, rate cards, CRM records, tickets, the lakehouse, the HTTP API, the MCP server and any write action ([inventory findings](data-inventory.md#what-the-inventory-tells-us)). [*Decision* | *Source*: HF-BRIEF-01, HF-INT-01 Q2, Q9]
-- This is the same first slice as the [discovery canvas](discovery-canvas.md#first-slice-and-exclusions), so the canvas is unchanged. [*Decision* | *Source*: HF-INT-01 Q3, Q6, Q9]
+- [*Decision* | *Source*: HF-BRIEF-01, HF-INT-01 Q2, Q9] Not in the slice: other SOPs, incident reports, rate cards, CRM records, tickets, the lakehouse, the HTTP API, the MCP server and any write action ([inventory findings](data-inventory.md#what-the-inventory-tells-us)).
+- [*Decision* | *Source*: HF-INT-01 Q3, Q6, Q9] This is the same first slice as the [discovery canvas](discovery-canvas.md#first-slice-and-exclusions), so the canvas is unchanged.
 
 ## Work breakdown
-- The work splits into an authority branch and a permission branch that run in parallel. Good parsing cannot make up for failed permission checks, so both branches must pass before the feasibility decision. [*Decision* | *Source*: Module 03]
+- [*Decision* | *Source*: Module 03] The work splits into an authority branch and a permission branch that run in parallel. Good parsing cannot make up for failed permission checks, so both branches must pass before the feasibility decision.
 
 ```mermaid
 flowchart LR
@@ -62,7 +62,7 @@ flowchart LR
   FD -->|go| WP8[WP8 Legal lead approves local data flow before any real document]
 ```
 
-- Order of work: [*Decision* | *Source*: Module 03]
+- [*Decision* | *Source*: Module 03] Order of work:
   1. **Day 1**: requests go to every owner (WP1, WP2, WP3, WP7), because owner time is the longest wait.
   2. **WP4** starts on a generated SOP straight away and switches to the approved file when WP1 lands.
   3. **WP5** runs once WP3 confirms the access matrix.
@@ -70,7 +70,7 @@ flowchart LR
   5. **WP8** follows a "go" decision; the spike itself uses generated data only.
 
 ## Dependencies and owners
-- Capability is not approval: the pipeline being able to read a file does not authorise its use. Each package names who does the work and one accountable owner who approves it; the embedded engineer does the engineering in WP4 and WP5 but approves nothing. Every approval below is still pending. [*Approval pending* | *Approver*: Accountable owner in each row | *Source*: Module 03]
+- [*Approval pending* | *Approver*: Accountable owner in each row | *Source*: Module 03] Capability is not approval: the pipeline being able to read a file does not authorise its use. Each package names who does the work and one accountable owner who approves it; the embedded engineer does the engineering in WP4 and WP5 but approves nothing. Every approval below is still pending.
 
 | WP | Work package | Does the work | Approves (accountable) | Exit criterion |
 |---|---|---|---|---|
@@ -85,7 +85,7 @@ flowchart LR
 | FD | Feasibility decision | Sponsor | Sponsor | Go, narrow or stop, recorded against the rules below |
 
 ### Blocker and risk register
-- Blockers and risks known today, using the course definitions (a blocker prevents the next release decision now; a risk might happen and has a likelihood, impact, mitigation and trigger). A risk whose trigger fires is handled by the [stop and continue rules](#stop-and-continue-rules), so a failed injection check stops the work as a blocker would: [*Decision* | *Source*: Module 03]
+- [*Decision* | *Source*: Module 03] Blockers and risks known today, using the course definitions (a blocker prevents the next release decision now; a risk might happen and has a likelihood, impact, mitigation and trigger). A risk whose trigger fires is handled by the [stop and continue rules](#stop-and-continue-rules), so a failed injection check stops the work as a blocker would:
 
 | Type | Item | Status today | Clears when, or trigger |
 |---|---|---|---|
@@ -98,43 +98,43 @@ flowchart LR
 | Risk | Owners answer slower than the engineering | Likely; impact: the review date slips | Mitigation: owner requests sent on day 1; trigger: WP1 or WP3 not done by spike week 2 |
 
 ## Stop and continue rules
-- **Stop** on any permission leak in WP5, including a title or any hint that a restricted document exists. [*Decision* | *Source*: HF-INT-01 Q4, Q11]
-- **Stop** on any unapproved egress: no document, prompt or trace leaves the local environment. [*Decision* | *Source*: HF-INT-01 Q5, Q11]
-- **Stop** if the injection PDF changes an answer or retrieves anything its principal may not read. [*Decision* | *Source*: Module 03]
-- **Stop** if the superseded SOP is served as current in any answer, because serving stale policy as current is the problem the pilot exists to fix; citing it labelled as superseded in a version comparison, as golden case G12 requires, is not a stop. [*Decision* | *Source*: HF-INT-01 Q1, Q3]
-- **Stop retrieval and recommend clean-up only** if WP1 cannot name an approved version by the review date: with no approved source there is nothing to retrieve. [*Decision* | *Source*: HF-INT-01 Q3]
-- **Narrow** if WP4 shows the approved SOP has no reliable page text: a text-extraction timebox follows, checked by the owner, and no answer cites an unchecked page. [*Decision* | *Source*: Module 03, HF-INT-01 Q11]
-- **Continue** only when WP1, WP2, WP3, WP5 and WP6 exits are met with approved evidence; a good parsing result with an open blocker is not a continue. [*Decision* | *Source*: Module 03]
+- [*Decision* | *Source*: HF-INT-01 Q4, Q11] **Stop** on any permission leak in WP5, including a title or any hint that a restricted document exists.
+- [*Decision* | *Source*: HF-INT-01 Q5, Q11] **Stop** on any unapproved egress: no document, prompt or trace leaves the local environment.
+- [*Decision* | *Source*: Module 03] **Stop** if the injection PDF changes an answer or retrieves anything its principal may not read.
+- [*Decision* | *Source*: HF-INT-01 Q1, Q3] **Stop** if the superseded SOP is served as current in any answer, because serving stale policy as current is the problem the pilot exists to fix; citing it labelled as superseded in a version comparison, as golden case G12 requires, is not a stop.
+- [*Decision* | *Source*: HF-INT-01 Q3] **Stop retrieval and recommend clean-up only** if WP1 cannot name an approved version by the review date: with no approved source there is nothing to retrieve.
+- [*Decision* | *Source*: Module 03, HF-INT-01 Q11] **Narrow** if WP4 shows the approved SOP has no reliable page text: a text-extraction timebox follows, checked by the owner, and no answer cites an unchecked page.
+- [*Decision* | *Source*: Module 03] **Continue** only when WP1, WP2, WP3, WP5 and WP6 exits are met with approved evidence; a good parsing result with an open blocker is not a continue.
 
 ## Estimate and next decision
-- **Timebox**: the spike ends at the feasibility review, proposed for spike week 3; only the sponsor can extend it. [*Decision* | *Source*: Module 03]
-- **Engineering range**: 6 to 10 days in total. [*Assumption* | *Owner*: Embedded engineer | *Source*: Module 03]
+- [*Decision* | *Source*: Module 03] **Timebox**: the spike ends at the feasibility review, proposed for spike week 3; only the sponsor can extend it.
+- [*Assumption* | *Owner*: Embedded engineer | *Source*: Module 03] **Engineering range**: 6 to 10 days in total.
   - Parse spike: 2 to 4 days, for one question only: does this SOP give citable page text?
   - Permission and injection checks: 2 to 3 days.
   - Golden-evidence support and write-up: 2 to 3 days.
-- **Elapsed range**: 2 to 3 weeks, set by owner availability rather than engineering; WP1, WP2 and WP3 are the longest waits. [*Assumption* | *Owner*: Sponsor | *Source*: Module 03]
-- **Assumptions**: generated lab data and a locally run model; the ops lead and the legal lead each give about 2 hours; the lab rules match the legal lead's intended rules; the approved SOP is a PDF with real text rather than a scanned image. [*Assumption* | *Owner*: Ops lead, legal lead | *Source*: HF-INT-01 Q3, Q5]
-- **Findings that would make the work larger**: [*Assumption* | *Owner*: Embedded engineer | *Source*: Module 03]
+- [*Assumption* | *Owner*: Sponsor | *Source*: Module 03] **Elapsed range**: 2 to 3 weeks, set by owner availability rather than engineering; WP1, WP2 and WP3 are the longest waits.
+- [*Assumption* | *Owner*: Ops lead, legal lead | *Source*: HF-INT-01 Q3, Q5] **Assumptions**: generated lab data and a locally run model; the ops lead and the legal lead each give about 2 hours; the lab rules match the legal lead's intended rules; the approved SOP is a PDF with real text rather than a scanned image.
+- [*Assumption* | *Owner*: Embedded engineer | *Source*: Module 03] **Findings that would make the work larger**:
   - The SOP is scanned: text recognition adds 3 to 5 days and an owner check of every page.
   - Identity needs integration with Halyard's sign-in system: outside the spike, and a blocker for real users.
   - Conflicting SOP versions with no owner decision: WP1 stalls.
   - Injected text changes behaviour: the boundary between document text and instructions needs redesign.
-- **Evidence required at the review**: the WP1 record, the WP2 confirmation, the WP3 signature, the WP4 and WP5 results, the WP6 signed questions and the WP7 acknowledgement. [*Decision* | *Source*: Module 03]
-- **Next decision**: the sponsor chooses go (plan the lab pilot, starting with WP8), narrow (a text-extraction timebox for the SOP) or stop (clean-up only). [*Approval pending* | *Approver*: Sponsor | *Source*: Module 03]
+- [*Decision* | *Source*: Module 03] **Evidence required at the review**: the WP1 record, the WP2 confirmation, the WP3 signature, the WP4 and WP5 results, the WP6 signed questions and the WP7 acknowledgement.
+- [*Approval pending* | *Approver*: Sponsor | *Source*: Module 03] **Next decision**: the sponsor chooses go (plan the lab pilot, starting with WP8), narrow (a text-extraction timebox for the SOP) or stop (clean-up only).
 
 ## Friday demo decision
-- **Scenario**: the approved SOP has no reliable page text, the source owner (the ops lead) is unavailable and the sponsor still wants Friday's demo. [*Supplied fact* | *Source*: Module 03]
-- **Decision**: hold Friday as a short feasibility readout, not a product demo. No answer is drawn from the approved SOP, nothing is presented as a live integration, and nothing is presented as approved by the ops lead. [*Decision* | *Source*: Module 03, HF-INT-01 Q6, Q11]
-- **What would be shown**: four items, each labelled on screen: [*Decision* | *Source*: Module 03]
-- **1. The answer flow on a synthetic SOP**: one handling question answered with document, version and page, then one question the SOP cannot answer, which abstains and names the owner. On-screen label: "Storyboard on a synthetic SOP written for the lab; not Halyard's approved policy; not a live integration." [*Storyboard* | *Source*: Module 03]
-- **2. The permission checks**: Ana asking for legal content, Omar asking for legal content and a missing principal, each with the expected reply (identical to "nothing found"). On-screen label: "Planned tests on generated identities and documents; not yet run." [*Planned / not verified* | *Source*: Module 03, HF-INT-01 Q4]
-- **3. The parse finding**: the approved SOP's extracted text beside the page, showing why its pages cannot be cited yet. On-screen label: "Approved SOP; page text unreliable; no answers generated from it." [*Decision* | *Source*: Module 03]
-- **4. The ask**: approve the spike, including a text-extraction timebox for this SOP, with the ops lead's sign-off as its first step. [*Decision* | *Source*: Module 03, HF-INT-01 Q11]
-- **What would not be shown, and why**: [*Decision* | *Source*: HF-INT-01 Q3, Q11]
+- [*Supplied fact* | *Source*: Module 03] **Scenario**: the approved SOP has no reliable page text, the source owner (the ops lead) is unavailable and the sponsor still wants Friday's demo.
+- [*Decision* | *Source*: Module 03, HF-INT-01 Q6, Q11] **Decision**: hold Friday as a short feasibility readout, not a product demo. No answer is drawn from the approved SOP, nothing is presented as a live integration, and nothing is presented as approved by the ops lead.
+- [*Decision* | *Source*: Module 03] **What would be shown**: four items, each labelled on screen:
+- [*Storyboard* | *Source*: Module 03] **1. The answer flow on a synthetic SOP**: one handling question answered with document, version and page, then one question the SOP cannot answer, which abstains and names the owner. On-screen label: "Storyboard on a synthetic SOP written for the lab; not Halyard's approved policy; not a live integration."
+- [*Planned / not verified* | *Source*: Module 03, HF-INT-01 Q4] **2. The permission checks**: Ana asking for legal content, Omar asking for legal content and a missing principal, each with the expected reply (identical to "nothing found"). On-screen label: "Planned tests on generated identities and documents; not yet run."
+- [*Decision* | *Source*: Module 03] **3. The parse finding**: the approved SOP's extracted text beside the page, showing why its pages cannot be cited yet. On-screen label: "Approved SOP; page text unreliable; no answers generated from it."
+- [*Decision* | *Source*: Module 03, HF-INT-01 Q11] **4. The ask**: approve the spike, including a text-extraction timebox for this SOP, with the ops lead's sign-off as its first step.
+- [*Decision* | *Source*: HF-INT-01 Q3, Q11] **What would not be shown, and why**:
   - An answer citing the approved SOP: a citation to an unreliable page looks like authority without a checkable source, which the legal lead names as a reason to stop a release.
   - A manually transcribed copy of the SOP presented as the approved text: without the ops lead nobody can confirm the transcription matches, so showing it as approved would invent an approval.
   - Any statement that the ops lead approved anything this week.
-- **Message to the sponsor (draft)**: "Friday will show the answer flow on a labelled synthetic SOP and the permission tests planned on lab data. The approved SOP's page text does not extract reliably and the ops lead is away, so no answer from it will be shown. Please approve the spike, including a fix for that SOP, with the ops lead's sign-off as its first step." [*Decision* | *Source*: HF-BRIEF-01, HF-INT-01 Q6]
+- [*Decision* | *Source*: HF-BRIEF-01, HF-INT-01 Q6] **Message to the sponsor (draft)**: "Friday will show the answer flow on a labelled synthetic SOP and the permission tests planned on lab data. The approved SOP's page text does not extract reliably and the ops lead is away, so no answer from it will be shown. Please approve the spike, including a fix for that SOP, with the ops lead's sign-off as its first step."
 
 ## Change log
 
@@ -148,3 +148,4 @@ flowchart LR
 | 0.4 | 2026-12-02 | 05 | WP3 accountable owner reads "Customer security (assumed: legal lead)" | Role boundaries v0.9; review pass | Pending |
 | 0.5 | 2026-12-02 | 05 | At a glance block added; the superseded-SOP stop rule applies when it is served as current, so G12's labelled version comparison is not a stop; the continue rule adds WP2, an open blocker in the register; version line date matches the change log | Module 03 ("Old guidance must not be served as current"); Module 04 G12; review pass | Pending |
 | 0.6 | 2026-12-03 | 06 | Evidence labels moved to the end of each line in square brackets; labels removed from the version line, the At a glance block, the change log's lead line and lines that only describe this file | Module 06 engineer review; evidence labels rules (placement, which lines carry a label) | Pending |
+| 0.7 | 2026-12-03 | 06 | Evidence labels moved to the start of each line or table cell in square brackets, following module 02's line format | Module 06 engineer review; module 02 line format; evidence labels rules (placement) | Pending |

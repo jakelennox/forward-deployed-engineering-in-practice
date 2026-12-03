@@ -11,9 +11,10 @@ Write a ten-minute, decision-focused demo for Ask Halyard that shows a normal an
 5. Scripted the seven segments of the course's timing table, each with the starter's fields in the starter's order and each marked "Storyboard".
 6. Linked every user-facing reply to the evaluation plan's [fixed wording](../eval-plan.md#fixed-wording) and every gate to its home, instead of restating values.
 7. Added the two new artefacts to the check script's list, so their version lines, labels and links are checked.
-8. After the engineer's review of the script, applied one label standard across every artefact (see [Label standard](#label-standard)): labels moved to the end of each line in square brackets, and lines that only describe a file no longer carry one.
+8. After the engineer's review of the script, applied one label standard across every artefact (see [Label standard](#label-standard)): labels moved to the end of each line in square brackets (later moved to the start, step 10), and lines that only describe a file no longer carry one.
 9. Rewrote the script for its reader after the engineer's review (v0.4; see [Script review](#script-review)): a section on how the script is used, the before-you-start rules, and one labelled purpose line per segment with the starter's fields beneath it.
-10. Rehearsal: pending; see [Rehearsal](#rehearsal).
+10. After the independent review of the pull request, moved every label to the start of its line or table cell, following module 02's line format (see [Label placement](#label-placement)).
+11. Rehearsal: pending; see [Rehearsal](#rehearsal).
 
 ## Commands
 ~~~bash
@@ -32,6 +33,7 @@ gitleaks dir --redact .
 export HALYARD_OWNER_NAME="$(git config user.name)"
 python3 -I docs/06-demos-trade-offs-and-expectations/move-labels.py . docs/06-demos-trade-offs-and-expectations/labels-removed.txt docs/engagement-charter.md docs/role-boundaries.md docs/discovery-canvas.md docs/discovery-question-log.md docs/data-inventory.md docs/decomposition-memo.md docs/eval-plan.md docs/production-readiness-plan.md docs/adr/0001-permission-aware-policy-pilot.md docs/limitations-statement.md docs/06-demos-trade-offs-and-expectations/communicate-limits-and-negotiate-scope.md
 python3 -I docs/06-demos-trade-offs-and-expectations/move-labels.py . docs/06-demos-trade-offs-and-expectations/labels-removed.txt docs/demo-script.md
+python3 -I docs/06-demos-trade-offs-and-expectations/labels-to-start.py . docs/06-demos-trade-offs-and-expectations/communicate-limits-and-negotiate-scope.md docs/adr/0001-permission-aware-policy-pilot.md docs/data-inventory.md docs/decomposition-memo.md docs/demo-script.md docs/discovery-canvas.md docs/discovery-question-log.md docs/engagement-charter.md docs/eval-plan.md docs/evidence-labels.md docs/limitations-statement.md docs/production-readiness-plan.md docs/role-boundaries.md
 ~~~
 
 The move script ran in two passes from a scratch folder, each with its own removal list, and was then committed with both lists merged into one file; only its usage line and a rule that skips the list's comment line changed.
@@ -79,7 +81,7 @@ The module 05 evidence graded "Owners and separation" as "Met" in the [record-th
 ### Label standard
 Based on: the engineer's review of demo script v0.2 on 2026-12-03. Three rule changes, each recorded in [evidence labels](../evidence-labels.md) and `CLAUDE.md`:
 - **Which lines carry a label**: only claims, meaning lines about Halyard, its people, data, systems or approvals, or the engagement's plans, decisions, results or simulated numbers. Applied course rules and lines mixing a pointer with a claim keep theirs. The course asks to "Label every line" and gives the purpose as "every line you write says how you know it"; a version line or a "how to read this table" line has nothing to know, so its label told the reader nothing.
-- **One placement**: the label ends the line in square brackets in every artefact. The course set two forms (module 01: "End every line with a label in brackets"; module 02: a "line format" with the label first, for the canvas); the engineer chose one form so reviewers and stakeholders read the claim first and find its evidence in the same place in every file. The module tags keep the earlier forms.
+- **One placement**: the label ends the line in square brackets in every artefact (superseded: labels now start the line; see [Label placement](#label-placement)). The course set two forms (module 01: "End every line with a label in brackets"; module 02: a "line format" with the label first, for the canvas); the engineer chose one form so reviewers and stakeholders read the claim first and find its evidence in the same place in every file. The module tags keep the earlier forms.
 - **Artefact**: "the document you would hand the client" (module 01); labels apply to artefacts and to Results answers with no artefact of their own, such as the scope response and decision note.
 
 A line-by-line audit of the 408 labelled lines outside the demo script found 320 claims, 17 applied course rules, 12 mixed lines, 22 metadata lines and 37 that only describe the file. Of those 37, three were not changed: two show label syntax as examples in the evidence labels file and one introduces course definitions. Labels were removed from the remaining 56, from the four At a glance lines in the module 01 files that the audit had counted as claims, and from three lines in the demo script; [labels-removed.txt](labels-removed.txt) lists all 63. The [move script](move-labels.py) moved every other label. The check script now checks each label's name, source and position, and no longer warns on unlabelled bullets, because whether a line is a claim is a judgement; the pre-tag checklist checks that by hand.
@@ -117,6 +119,41 @@ $ python3 -I docs/06-demos-trade-offs-and-expectations/move-labels.py . docs/06-
 docs/demo-script.md: moved 71, removed 3
 ~~~
 The charter and role boundaries each show 10 removed: 8 from the audit and 2 At a glance lines.
+
+### Label placement
+Based on: the independent review of the pull request on 2026-12-03, which found that module 02 sets the canvas "line format" with the label first, and the engineer's decision that every artefact follows it. The label now starts each line in square brackets, after the bullet and before any field name, or starts its table cell: `- [*Decision* | *Source*: Module 06] Text.` The rule is in [evidence labels](../evidence-labels.md) (Placement) and `CLAUDE.md`. The [placement script](labels-to-start.py) moved every label and changed no claim's wording, label or source; the three lines that describe where labels sit (charter, canvas, data inventory) now say they start the line. The check script now warns on a label at the end of a line, in round brackets, or with text before it.
+
+| File | Version before | Version now |
+|---|---|---|
+| [Engagement charter](../engagement-charter.md) | 0.12 | 0.13 |
+| [Role boundaries](../role-boundaries.md) | 0.11 | 0.12 |
+| [Discovery canvas](../discovery-canvas.md) | 0.8 | 0.9 |
+| [Discovery question log](../discovery-question-log.md) | 0.11 | 0.12 |
+| [Data inventory](../data-inventory.md) | 0.6 | 0.7 |
+| [Decomposition memo](../decomposition-memo.md) | 0.6 | 0.7 |
+| [Evaluation plan](../eval-plan.md) | 0.8 | 0.9 |
+| [Production readiness plan](../production-readiness-plan.md) | 0.8 | 0.9 |
+| [ADR 0001](../adr/0001-permission-aware-policy-pilot.md) | 0.5 | 0.6 |
+| [Demo script](../demo-script.md) | 0.4 | 0.5 |
+| [Limitations statement](../limitations-statement.md) | 0.2 | 0.3 |
+
+~~~text
+$ python3 -I docs/06-demos-trade-offs-and-expectations/labels-to-start.py . docs/06-demos-trade-offs-and-expectations/communicate-limits-and-negotiate-scope.md ... docs/role-boundaries.md
+docs/06-demos-trade-offs-and-expectations/communicate-limits-and-negotiate-scope.md: moved 32
+docs/adr/0001-permission-aware-policy-pilot.md: moved 18
+docs/data-inventory.md: moved 156
+docs/decomposition-memo.md: moved 40
+docs/demo-script.md: moved 14
+docs/discovery-canvas.md: moved 48
+docs/discovery-question-log.md: moved 6
+docs/engagement-charter.md: moved 42
+docs/eval-plan.md: moved 120
+docs/evidence-labels.md: moved 4
+docs/limitations-statement.md: moved 1
+docs/production-readiness-plan.md: moved 27
+docs/role-boundaries.md: moved 36
+~~~
+The demo script moved 14, not 71, because the v0.4 rewrite left the segment fields under each labelled purpose line unlabelled. The evidence labels file moved its four provisional rule lines; its rule examples in inline code were edited by hand.
 
 ### Script review
 Based on: the engineer's review of demo script v0.2 on 2026-12-03, before the rehearsal. The review found the script hard to follow: it was written for three readers at once (the presenter, the sponsor and a reviewer tracing evidence), and every field carried its own label, so each segment read as nine separate claims.
@@ -157,4 +194,5 @@ Pending: the embedded engineer's timed self-review has not been held yet. No dur
 - *Abstention wording*: the course reports the reply as "the assistant cannot answer from accessible sources". The script links the evaluation plan's fixed wording, which already chose one of the course's two earlier wordings, so a third version is not introduced.
 - *Normal lookup on a synthetic SOP*: no SOP is approved (question log row 1), so the normal lookup uses a synthetic SOP, labelled as such on screen, as the memo's Friday demo did.
 - *Follow-up date*: given as "Proposed: spike week 3 feasibility review", from the memo's timebox, because no course text or question log row gives a calendar date and an invented date would read as agreed.
+- *Label rules differ from the course text*: module 01 says "End every line with a label in brackets: (assumption)"; module 02, the later module, gives a "line format" with the label first, for the canvas, so its placement wins, and the engineer applies it to every artefact for one standard across the project. Module 06 says "Label every line", but its own segment starter shows Duration, Status and the other fields unlabelled; the engineer narrowed the rule to claims, so each segment carries one labelled purpose line and its fields stay as the starter shows them.
 - *Push*: the course asks for a push after each exercise; this repository pushes only with the engineer's explicit permission, so the branch is pushed once the module is reviewed.

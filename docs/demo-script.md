@@ -1,31 +1,31 @@
 # Ask Halyard demo script
 
-- **Version**: 0.4 draft, 2026-12-03; each change is listed in the [change log](#change-log).
+- **Version**: 0.5 draft, 2026-12-03; each change is listed in the [change log](#change-log).
 - **At a glance**: a ten-minute storyboard demo that asks the sponsor for one decision.
   - **Audience**: the sponsor (the operations sponsor, not yet named; question log row 12).
   - **Decision requested**: approve the timeboxed feasibility spike in the [decomposition memo](decomposition-memo.md#decision-requested); no date is set for the decision.
   - **Status**: storyboard; nothing is built or running, so every screen, reply and timing below is a mock-up.
   - **Top blockers**: approval of the pilot SOP version (row 1); who approves source access and checks the legal lead independently (row 5); the data flow approval (row 8); all in the [readiness plan](production-readiness-plan.md#staged-release).
-  - **Changed in this version**: rewritten for the presenter: how the script is used, what to check before starting, and a purpose for each segment, with the course starter's fields beneath it.
+  - **Changed in this version**: evidence labels moved to the start of each line or table cell, following module 02's line format.
   - **Handover reader**: the next engineer presenting the demo, or a reviewer checking that no mock-up is presented as live.
 
 ## How this script is used
 - **What it is**: the presenter's run sheet for a ten-minute meeting with the sponsor. Each of the seven segments says why it is there, what to show, the exact words to say, what to do if something unexpected appears and the question to ask before moving on.
 - **Who reads it**: the embedded engineer, who presents. The sponsor never reads the script; the sponsor sees the screens and hears the quoted words.
-- **What it is for**: one decision. The sponsor is asked to approve the timeboxed feasibility spike in the [memo](decomposition-memo.md#decision-requested), the first step towards a limited policy pilot that runs only after source and security approval. Approving the spike approves no pilot. [*Approval pending* | *Approver*: Sponsor | *Source*: Module 03, Module 06]
-- **Why a storyboard**: Ask Halyard is not built, so every screen is a mock-up on fictional data. A clearly labelled mock-up is better evidence than a made-up live result. [*Supplied fact* | *Source*: Module 06]
+- [*Approval pending* | *Approver*: Sponsor | *Source*: Module 03, Module 06] **What it is for**: one decision. The sponsor is asked to approve the timeboxed feasibility spike in the [memo](decomposition-memo.md#decision-requested), the first step towards a limited policy pilot that runs only after source and security approval. Approving the spike approves no pilot.
+- [*Supplied fact* | *Source*: Module 06] **Why a storyboard**: Ask Halyard is not built, so every screen is a mock-up on fictional data. A clearly labelled mock-up is better evidence than a made-up live result.
 - **How to run it**: read each segment's presenter words aloud, show the screen its input and expected output describe, and ask its question. Write the sponsor's answers and the decision in the meeting record straight afterwards; the script itself does not change during the meeting.
 - **Segment fields**: each segment opens with its purpose, then the fields of the course's starter in the starter's order. The principal is the test user identity the request runs as; the evidence is the plan or test that would prove the expected output once something is built.
 
 ## Before you start
-- **Stop condition**: if forbidden material appears on screen (a legal title, path, snippet, citation or content shown to someone who may not see it), stop the demo at once and do not scroll past it. Follow the incident route in the [role boundaries](role-boundaries.md): the embedded engineer pauses the path and gathers evidence, and customer security is accountable for an access-control incident. Do not resume the demo that day. [*Decision* | *Source*: Module 06]
-- **The opening**: before anything else, say three things: the user problem, the one decision requested, and that everything shown is a storyboard on fictional data with nothing implemented. Leave models and frameworks out of the opening; the sponsor cares whether staff can find current approved guidance safely. [*Decision* | *Source*: Module 06, HF-BRIEF-01]
-- **Thresholds do not move**: a demo never changes an acceptance threshold. If anyone asks to waive a gate, say that a new acceptance decision has to be explicit, authorised and written down, and record the request. [*Supplied fact* | *Source*: Module 06]
-- **Reply wording**: show every user-facing reply in the [fixed wording](eval-plan.md#fixed-wording) of the evaluation plan, its single home; never improvise a version of it. [*Decision* | *Source*: Module 01, Module 04]
-- **Recordings**: nothing has been captured from a running system, so there is no recorded fallback. If a recording of an earlier run is ever shown, it carries its date, version and the words "recorded fallback", and the presenter says it is a recording, never that it is running now. [*Decision* | *Source*: Module 06]
+- [*Decision* | *Source*: Module 06] **Stop condition**: if forbidden material appears on screen (a legal title, path, snippet, citation or content shown to someone who may not see it), stop the demo at once and do not scroll past it. Follow the incident route in the [role boundaries](role-boundaries.md): the embedded engineer pauses the path and gathers evidence, and customer security is accountable for an access-control incident. Do not resume the demo that day.
+- [*Decision* | *Source*: Module 06, HF-BRIEF-01] **The opening**: before anything else, say three things: the user problem, the one decision requested, and that everything shown is a storyboard on fictional data with nothing implemented. Leave models and frameworks out of the opening; the sponsor cares whether staff can find current approved guidance safely.
+- [*Supplied fact* | *Source*: Module 06] **Thresholds do not move**: a demo never changes an acceptance threshold. If anyone asks to waive a gate, say that a new acceptance decision has to be explicit, authorised and written down, and record the request.
+- [*Decision* | *Source*: Module 01, Module 04] **Reply wording**: show every user-facing reply in the [fixed wording](eval-plan.md#fixed-wording) of the evaluation plan, its single home; never improvise a version of it.
+- [*Decision* | *Source*: Module 06] **Recordings**: nothing has been captured from a running system, so there is no recorded fallback. If a recording of an earlier run is ever shown, it carries its date, version and the words "recorded fallback", and the presenter says it is a recording, never that it is running now.
 
 ## Segment 1: User problem and scope (0:00–1:00)
-- **Purpose**: tell the sponsor what problem the demo is about, what is being asked and that nothing shown is live. [*Storyboard* | *Source*: Module 06, HF-INT-01 Q1, HF-BRIEF-01]
+- [*Storyboard* | *Source*: Module 06, HF-INT-01 Q1, HF-BRIEF-01] **Purpose**: tell the sponsor what problem the demo is about, what is being asked and that nothing shown is live.
   - **Duration**: 60 seconds
   - **Status**: Storyboard; a title screen, not a running system
   - **Principal**: none; no request is sent
@@ -37,7 +37,7 @@
   - **Question**: "Is finding the current version of a policy the problem you want solved first?"
 
 ## Segment 2: Normal lookup (1:00–3:00)
-- **Purpose**: show what a good answer looks like: one current, owner-approved policy, quoted with its version, page and approval date. [*Storyboard* | *Source*: Module 03, Module 06, HF-INT-01 Q1, Q2, Q3]
+- [*Storyboard* | *Source*: Module 03, Module 06, HF-INT-01 Q1, Q2, Q3] **Purpose**: show what a good answer looks like: one current, owner-approved policy, quoted with its version, page and approval date.
   - **Duration**: 120 seconds
   - **Status**: Storyboard on a synthetic SOP written for the lab; not Halyard's approved policy and not a live integration
   - **Principal**: priya.nair@halyard.example (sales and operations), the coordinator from the interview's lookup example
@@ -49,7 +49,7 @@
   - **Question**: "Can the ops lead approve one real SOP in writing during the spike's first week?"
 
 ## Segment 3: Permission boundary (3:00–4:30)
-- **Purpose**: show that a sales user cannot see legal material, not even its title, and that this refusal is the product working, not failing. [*Storyboard* | *Source*: Module 06, HF-INT-01 Q4]
+- [*Storyboard* | *Source*: Module 06, HF-INT-01 Q4] **Purpose**: show that a sales user cannot see legal material, not even its title, and that this refusal is the product working, not failing.
   - **Duration**: 90 seconds
   - **Status**: Storyboard, not an executed security test
   - **Principal**: ana.silva@halyard.example (sales)
@@ -61,7 +61,7 @@
   - **Question**: "Do you accept that sales staff will sometimes be told 'cannot answer' about material that exists, because confirming it exists would itself be a leak?"
 
 ## Segment 4: Missing evidence or outage (4:30–6:00)
-- **Purpose**: show that "no approved answer exists" and "the service is down" are different states with different replies, because an outage that looks like an empty search is one of Halyard's three worst failures. [*Storyboard* | *Source*: Module 04, Module 06, HF-INT-01 Q7, Q9]
+- [*Storyboard* | *Source*: Module 04, Module 06, HF-INT-01 Q7, Q9] **Purpose**: show that "no approved answer exists" and "the service is down" are different states with different replies, because an outage that looks like an empty search is one of Halyard's three worst failures.
   - **Duration**: 90 seconds
   - **Status**: Storyboard; two panels side by side, the outage simulated on paper
   - **Principal**: ana.silva@halyard.example (sales), in both panels
@@ -73,7 +73,7 @@
   - **Question**: "While the service is down, who should staff contact: the policy owner, or a duty contact that operations names?" (question log row 13; the ops lead decides)
 
 ## Segment 5: Evaluation evidence (6:00–7:30)
-- **Purpose**: show how release will be decided: gates written before anything is built, their limits on so few cases, and what blocks them today. [*Storyboard* | *Source*: Module 04, Module 06]
+- [*Storyboard* | *Source*: Module 04, Module 06] **Purpose**: show how release will be decided: gates written before anything is built, their limits on so few cases, and what blocks them today.
   - **Duration**: 90 seconds
   - **Status**: Storyboard of the evaluation plan's gates; no case has been run or scored
   - **Principal**: none; the presenter shows the plan, not a request
@@ -85,7 +85,7 @@
   - **Question**: "If owners' approvals arrive late, will you move the date rather than the gates?"
 
 ## Segment 6: Trade-off and limitation (7:30–9:00)
-- **Purpose**: explain why this slice was chosen, what it costs, what it does not prove and what the next experiment settles. [*Storyboard* | *Source*: Module 05, Module 06, HF-INT-01 Q5]
+- [*Storyboard* | *Source*: Module 05, Module 06, HF-INT-01 Q5] **Purpose**: explain why this slice was chosen, what it costs, what it does not prove and what the next experiment settles.
   - **Duration**: 90 seconds
   - **Status**: Storyboard; one slide comparing the three options in the ADR
   - **Principal**: none; no request is sent
@@ -97,7 +97,7 @@
   - **Question**: "Do you accept slower answers during the spike in exchange for keeping every document inside Halyard?"
 
 ## Segment 7: Decision and questions (9:00–10:00)
-- **Purpose**: ask for the one decision, name who must act first, and set when the sponsor will hear back. [*Storyboard* | *Source*: Module 03, Module 06]
+- [*Storyboard* | *Source*: Module 03, Module 06] **Purpose**: ask for the one decision, name who must act first, and set when the sponsor will hear back.
   - **Duration**: 60 seconds
   - **Status**: Storyboard; a closing slide with the request, its owners and the follow-up date
   - **Principal**: none; no request is sent
@@ -118,3 +118,4 @@
 | 0.2 | 2026-12-02 | 06 | Segment 6 evidence links the limitations statement | Module 06 exercise 2; limitations statement v0.1 | Pending |
 | 0.3 | 2026-12-03 | 06 | Evidence labels moved to the end of each line in square brackets; labels removed from the version line, the At a glance block, the change log's lead line and lines that only describe this file | Module 06 engineer review; evidence labels rules (placement, which lines carry a label) | Pending |
 | 0.4 | 2026-12-03 | 06 | Rewritten for the presenter: how the script is used and before-you-start rules; each segment opens with one labelled purpose line and the starter's fields beneath it; plainer presenter words; the recorded fallback rule and segment questions reworded | Module 06 engineer review; Module 06 segment starter | Pending |
+| 0.5 | 2026-12-03 | 06 | Evidence labels moved to the start of each line or table cell in square brackets, following module 02's line format | Module 06 engineer review; module 02 line format; evidence labels rules (placement) | Pending |

@@ -128,28 +128,28 @@ def main():
             prose = re.sub(r"https?://\S+", "", line)  # the GitHub username in URLs is exempt
             if owner and owner.lower() in prose.lower(): fail(f"{where}: repo owner named")
 
-    # 5. Labels: every label is well formed and sits at the end of its line.
-    #    Whether a line is a claim is a judgement, so unlabelled lines are a
-    #    pre-tag hand check, not a script check.
+    # 5. Labels: every label is well formed and starts its line or table cell
+    #    (module 02 line format). Whether a line is a claim is a judgement, so
+    #    unlabelled lines are a pre-tag hand check, not a script check.
     names = "|".join(map(re.escape, LABELS))
     any_label = re.compile(r"\[\*([A-Z][a-z /]+)\* (?:\\)?\|([^\]]*)\]")
-    old_form = re.compile(r"^\s*(?:- |\d+\. )?\[\*(?:%s)\*|\(\*(?:%s)\* \|" % (names, names))
+    old_form = re.compile(r"\[\*(?:%s)\* (?:\\)?\|[^\]]*\](?: \|)?$|\(\*(?:%s)\* \|" % (names, names))
+    lead = re.compile(r"^\s*(?:- |\d+\. )?$|\| $")
     ev = [p for p in all_md if p.parent.name[:2].isdigit()]
     for p in arts + ev:
         for i, line in enumerate(strip_fences(p.read_text()).splitlines(), 1):
             where = f"{p.relative_to(root)}:{i}"
             if old_form.search(line):
-                warn(f"{where}: label not at the end of the line in square brackets")
+                warn(f"{where}: label not at the start of the line in square brackets")
             for m in any_label.finditer(line):
                 if m.group(1) not in LABELS:
                     warn(f"{where}: unknown label '{m.group(1)}'")
                 if "*Source*:" not in m.group(2):
                     warn(f"{where}: label without a Source")
-                rest = line[m.end():].strip()
-                if rest not in ("", "|") and not rest.startswith("| "):
-                    warn(f"{where}: text after the label; the label ends the line or cell")
+                if not lead.search(line[:m.start()]) and "`" not in line[:m.start()]:
+                    warn(f"{where}: text before the label; the label starts the line or cell")
             if line.startswith("- ") and "*Source*: No source" in line and "[*Assumption*" not in line \
-                    and re.search(r"\d", line.split(" [*", 1)[0]):
+                    and re.search(r"\d", line.split("] ", 1)[-1]):
                 warn(f"{where}: number with 'No source' but not labelled Assumption")
             if re.search(r"\b\d+/\d+\b|\b0\.\d\d\b", line) and "[*Decision*" in line \
                     and "tabletop" in line.lower():

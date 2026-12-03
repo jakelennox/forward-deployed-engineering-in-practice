@@ -1,17 +1,17 @@
 # Ask Halyard discovery question log
 
-- **Version**: 0.11 draft, 2026-12-03; each change is listed in the [change log](#change-log).
+- **Version**: 0.12 draft, 2026-12-03; each change is listed in the [change log](#change-log).
 - **At a glance**: what is still unknown about Halyard and who can answer it.
   - **Purpose**: every open unknown, its owner at Halyard, the evidence that would settle it and what happens while it stays open.
   - **Decision needed**: each row's owner answers it; first the ops lead, Tom Reyes, for rows 1 and 10, and the sponsor for rows 5 and 20, because no release stage past stage 1 starts without them; every date is a proposal in weeks, none agreed.
   - **Status**: draft; no row answered.
   - **Top open rows**: 1 (pilot SOP approver), 5 (who approves source access), 8 (data flow), 10 (ops SME and baseline), 20 (which team makes production changes).
-  - **Changed in this version**: evidence labels moved to the end of each line; lines that only describe this file no longer carry one.
+  - **Changed in this version**: evidence labels moved to the start of each line or table cell, following module 02's line format.
   - **Handover reader**: the next engineer chasing answers from Halyard's owners.
 
 - This log lists what discovery has not yet established about Halyard. Each row says who at Halyard can answer it, what evidence would settle it, when the embedded engineer proposes to have it, which decision changes when the answer arrives, and what happens if it is never answered. The [discovery canvas](discovery-canvas.md) summarises rows 1 to 14 under "Questions to validate"; rows 15 to 18 came from the [data inventory](data-inventory.md), which cites each of them; rows 19 to 21 came from the [production readiness plan](production-readiness-plan.md) and its review; terms are in the [glossary](glossary.md).
-- Every date is the embedded engineer's proposal, counted in weeks from the start of discovery; none has been agreed with Halyard. An owner marked "(to confirm)" is a role the sources do not name, so the role itself is part of the question. [*Decision* | *Source*: Module 02]
-- The sponsor is a known role (the person who requested Ask Halyard) whose name is not yet recorded. Rows owned by the sponsor (5, 9, 12, 14 to 16 and 18 to 21) are asked of the requesting sponsor; any approval given is recorded only once row 12 confirms the sponsor's name and authority. [*Assumption* | *Owner*: Sponsor | *Source*: Module 01, Module 02]
+- [*Decision* | *Source*: Module 02] Every date is the embedded engineer's proposal, counted in weeks from the start of discovery; none has been agreed with Halyard. An owner marked "(to confirm)" is a role the sources do not name, so the role itself is part of the question.
+- [*Assumption* | *Owner*: Sponsor | *Source*: Module 01, Module 02] The sponsor is a known role (the person who requested Ask Halyard) whose name is not yet recorded. Rows owned by the sponsor (5, 9, 12, 14 to 16 and 18 to 21) are asked of the requesting sponsor; any approval given is recorded only once row 12 confirms the sponsor's name and authority.
 
 ## Questions
 
@@ -41,11 +41,11 @@
 
 ## Scope request response
 
-- The sponsor asked for Ask Halyard to make shipment changes "because the tool already knows the shipment". [*Supplied fact* | *Source*: Module 02]
+- [*Supplied fact* | *Source*: Module 02] The sponsor asked for Ask Halyard to make shipment changes "because the tool already knows the shipment".
 
-1. **The value of the request**: A coordinator who finds the right handling policy often has to act on a shipment next, so removing that second step could be worth more than speeding up the first. The request deserves a proper assessment, not a quick yes or no. [*Decision* | *Source*: Module 02]
-2. **The read-only boundary and why it exists**: The pilot stays read-only. The ops lead was explicit: "No. Read-only initially. Escalation to a person is part of the workflow, not a failure to hide.", and the brief puts changing shipments out of scope for the first concept. A wrong answer can be checked against its citation before anyone acts on it, but a wrong shipment change has already happened; a write needs its own authorisation rules, audit trail, rollback and approvals, none of which exist yet. [*Decision* | *Source*: HF-INT-01 Q9, HF-BRIEF-01]
-3. **A separate discovery item**: Shipment changes are opened as their own question, row 14 above, and assessed on their own rather than added to the pilot. Until that work reports, when an answer implies an action, the assistant says so and the person makes the change in the existing system. If the assessment shows value and a safe design, it returns to the sponsor as its own scope proposal, with its own evaluation and security approval. [*Decision* | *Source*: Module 02, HF-INT-01 Q9]
+1. [*Decision* | *Source*: Module 02] **The value of the request**: A coordinator who finds the right handling policy often has to act on a shipment next, so removing that second step could be worth more than speeding up the first. The request deserves a proper assessment, not a quick yes or no.
+2. [*Decision* | *Source*: HF-INT-01 Q9, HF-BRIEF-01] **The read-only boundary and why it exists**: The pilot stays read-only. The ops lead was explicit: "No. Read-only initially. Escalation to a person is part of the workflow, not a failure to hide.", and the brief puts changing shipments out of scope for the first concept. A wrong answer can be checked against its citation before anyone acts on it, but a wrong shipment change has already happened; a write needs its own authorisation rules, audit trail, rollback and approvals, none of which exist yet.
+3. [*Decision* | *Source*: Module 02, HF-INT-01 Q9] **A separate discovery item**: Shipment changes are opened as their own question, row 14 above, and assessed on their own rather than added to the pilot. Until that work reports, when an answer implies an action, the assistant says so and the person makes the change in the existing system. If the assessment shows value and a safe design, it returns to the sponsor as its own scope proposal, with its own evaluation and security approval.
 
 ## Change log
 
@@ -64,3 +64,4 @@
 | 0.9 | 2026-12-02 | 05 | At a glance block added; row 5 links the readiness plan for the rows the legal lead owns, which now number eight, instead of restating four | Readiness plan v0.7; review pass | Pending |
 | 0.10 | 2026-12-02 | 05 | Row 20 decides who is responsible for Deployment, because the ops lead is now accountable for it | Role boundaries v0.10; review pass | Pending |
 | 0.11 | 2026-12-03 | 06 | Evidence labels moved to the end of each line in square brackets; labels removed from the version line, the At a glance block, the change log's lead line and lines that only describe this file | Module 06 engineer review; evidence labels rules (placement, which lines carry a label) | Pending |
+| 0.12 | 2026-12-03 | 06 | Evidence labels moved to the start of each line or table cell in square brackets, following module 02's line format | Module 06 engineer review; module 02 line format; evidence labels rules (placement) | Pending |
