@@ -22,7 +22,7 @@ gitleaks dir --redact .
 ~~~
 
 ## Results
-Taken from: limitations statement v0.4; demo script v0.8; evaluation plan v0.10; production readiness plan v0.9; question log v0.13; decomposition memo v0.8 (recommendation unchanged).
+Taken from: limitations statement v0.4; demo script v0.9; evaluation plan v0.10; production readiness plan v0.9; question log v0.13; decomposition memo v0.8 (recommendation unchanged).
 
 ### Limitations statement
 The [limitations statement](../limitations-statement.md) has ten rows, each with all five starter columns filled plus a label.
