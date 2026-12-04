@@ -8,7 +8,7 @@ Write a ten-minute, decision-focused demo for Ask Halyard that shows a normal an
 2. Added the module's ten key terms to the [glossary](../glossary.md), three rule lines to the [evidence labels](../evidence-labels.md) and five course facts to the [business context](../business-context.md) (v0.10); see [Reference document changes](#reference-document-changes).
 3. Chose one audience, the sponsor, and one decision, approval of the timeboxed feasibility spike already requested in the [decomposition memo](../decomposition-memo.md#decision-requested), and wrote both at the top of the [demo script](../demo-script.md).
 4. Wrote the stop condition near the top of the script (in "Before you start" from v0.4), linking the incident route in the [role boundaries](../role-boundaries.md).
-5. Scripted the seven segments of the course's timing table, each with the starter's fields in the starter's order and each marked "Storyboard".
+5. Scripted the seven segments of the course's timing table, each with the starter's fields in the starter's order (the question later moved after the presenter script; see Observations) and each marked "Storyboard".
 6. Linked every user-facing reply to the evaluation plan's [fixed wording](../eval-plan.md#fixed-wording) and every gate to its home, instead of restating values.
 7. Added the two new artefacts to the check script's list, so their version lines, labels and links are checked.
 8. After the engineer's review of the script, applied one label standard across every artefact (see [Label standard](#label-standard)): labels moved to the end of each line in square brackets (later moved to the start, step 10), and lines that only describe a file no longer carry one.
@@ -34,10 +34,10 @@ grep -c '^## Segment' docs/demo-script.md
 grep -c 'Status\*\*: Storyboard' docs/demo-script.md
 grep -c '^- \[\*Storyboard\*[^]]*\] \*\*Purpose\*\*' docs/demo-script.md
 grep -o '^## Segment [0-9]: .*' docs/demo-script.md
+export HALYARD_OWNER_NAME="$(git config user.name)"
 python3 -I docs/checks/halyard_checks.py . --module 06 --owner-name "$HALYARD_OWNER_NAME"
 gitleaks git --redact -v .
 gitleaks dir --redact .
-export HALYARD_OWNER_NAME="$(git config user.name)"
 python3 -I docs/06-demos-trade-offs-and-expectations/move-labels.py . docs/06-demos-trade-offs-and-expectations/labels-removed.txt docs/engagement-charter.md docs/role-boundaries.md docs/discovery-canvas.md docs/discovery-question-log.md docs/data-inventory.md docs/decomposition-memo.md docs/eval-plan.md docs/production-readiness-plan.md docs/adr/0001-permission-aware-policy-pilot.md docs/limitations-statement.md docs/06-demos-trade-offs-and-expectations/communicate-limits-and-negotiate-scope.md
 python3 -I docs/06-demos-trade-offs-and-expectations/move-labels.py . docs/06-demos-trade-offs-and-expectations/labels-removed.txt docs/demo-script.md
 python3 -I docs/06-demos-trade-offs-and-expectations/labels-to-start.py . docs/06-demos-trade-offs-and-expectations/communicate-limits-and-negotiate-scope.md docs/adr/0001-permission-aware-policy-pilot.md docs/data-inventory.md docs/decomposition-memo.md docs/demo-script.md docs/discovery-canvas.md docs/discovery-question-log.md docs/engagement-charter.md docs/eval-plan.md docs/evidence-labels.md docs/limitations-statement.md docs/production-readiness-plan.md docs/role-boundaries.md
@@ -46,7 +46,7 @@ python3 -I docs/06-demos-trade-offs-and-expectations/labels-to-start.py . docs/0
 The move script ran in two passes from a scratch folder, each with its own removal list, and was then committed with both lists merged into one file; only its usage line and a rule that skips the list's comment line changed.
 
 ## Results
-Taken from: demo script v0.1, v0.3, v0.4, v0.10 and v0.11 (as each section says); evaluation plan v0.11 and limitations statement v0.5 (Rehearsal); business context v0.10; decomposition memo v0.5; evaluation plan v0.7; ADR 0001 v0.4; role boundaries v0.10.
+Taken from: demo script v0.1, v0.3, v0.4, v0.10 and v0.11 (as each section says); evaluation plan v0.11 and limitations statement v0.5 (Rehearsal); evaluation plan v0.12, limitations statement v0.6, question log v0.14, readiness plan v0.10 and discovery canvas v0.11 (Pre-tag review fixes); business context v0.10; decomposition memo v0.5; evaluation plan v0.7; ADR 0001 v0.4; role boundaries v0.10.
 
 ### Starting point
 ~~~text
@@ -91,7 +91,7 @@ Based on: the engineer's review of demo script v0.2 on 2026-12-03. Three rule ch
 - **One placement**: the label ends the line in square brackets in every artefact (superseded: labels now start the line; see [Label placement](#label-placement)). The course set two forms (module 01: "End every line with a label in brackets"; module 02: a "line format" with the label first, for the canvas); the engineer chose one form so reviewers and stakeholders read the claim first and find its evidence in the same place in every file. The module tags keep the earlier forms.
 - **Artefact**: "the document you would hand the client" (module 01); labels apply to artefacts and to Results answers with no artefact of their own, such as the scope response and decision note.
 
-A line-by-line audit of the 408 labelled lines outside the demo script found 320 claims, 17 applied course rules, 12 mixed lines, 22 metadata lines and 37 that only describe the file. Of those 37, three were not changed: two show label syntax as examples in the evidence labels file and one introduces course definitions. Labels were removed from the remaining 56, from the four At a glance lines in the module 01 files that the audit had counted as claims, and from three lines in the demo script; [labels-removed.txt](labels-removed.txt) lists all 63. The [move script](move-labels.py) moved every other label. The check script now checks each label's name, source and position, and no longer warns on unlabelled bullets, because whether a line is a claim is a judgement; the pre-tag checklist checks that by hand.
+A line-by-line audit of the 408 labelled lines outside the demo script found 320 claims, 17 applied course rules, 12 mixed lines, 22 metadata lines and 37 that only describe the file. Of those 59 (22 metadata lines and 37 description lines), three were not changed: two show label syntax as examples in the evidence labels file and one introduces course definitions. Labels were removed from the remaining 56, from the four At a glance lines in the module 01 files that the audit had counted as claims, and from three lines in the demo script; [labels-removed.txt](labels-removed.txt) lists all 63. The [move script](move-labels.py) moved every other label. The check script now checks each label's name, source and position, and no longer warns on unlabelled bullets, because whether a line is a claim is a judgement; the pre-tag checklist checks that by hand.
 
 | File | Version before | Version now |
 |---|---|---|
@@ -228,6 +228,23 @@ Based on: the embedded engineer's self-review rehearsal of [demo script](../demo
 
 - **Segment most likely to go wrong**: Segment 4, unchanged from before the rehearsal; see Observations.
 
+### Pre-tag review fixes
+Based on: two independent reviews on 2026-12-04, at e2a7fd1: one against the course text, one for consistency between files. Neither found a blocker. Each finding was checked against the files; the engineer approved these fixes.
+- **Decision note blockers**: the data flow approval (row 8) comes after a go at the feasibility review, before any real document is indexed (WP8 in the memo), not in spike week 2; row 8's "week 2" counts from the start of discovery.
+- **Scope response and owners**: the cut items cite their own rows (users rows 4 and 5, not row 17); the legal lead owns the data flow in their own right (row 8), not as assumed customer security.
+- **Limitations statement**: the degraded service row gives a removal condition; the line mapping the rows to the course's list carries a label.
+- **Owner vocabulary**: "ops SME" reads "operations SME", as the role boundaries' owner vocabulary spells it.
+- **Labels and sources**: the degraded-service placeholder and the canvas scope recommendation cite Module 06; the decision note's "one page" line, which only describes the note, carries no label.
+- **Evidence**: step 5, the push lines, the label audit's arithmetic, the rehearsal Observations, the command order and the release commands now match what happened.
+
+| File | Version before | Version now |
+|---|---|---|
+| [Evaluation plan](../eval-plan.md) | 0.11 | 0.12 |
+| [Limitations statement](../limitations-statement.md) | 0.5 | 0.6 |
+| [Discovery question log](../discovery-question-log.md) | 0.13 | 0.14 |
+| [Production readiness plan](../production-readiness-plan.md) | 0.9 | 0.10 |
+| [Discovery canvas](../discovery-canvas.md) | 0.10 | 0.11 |
+
 ### Done When
 - **One audience and one decision, seven timed segments marked "storyboard", a stop condition**: [demo script](../demo-script.md), At a glance (Audience, Decision requested), Before you start (Stop condition) and Segments 1 to 7, each with its time window, a Duration line and a Status line reading "Storyboard"; How this script is used (What it shows) names the normal, permission-boundary and degraded paths in segments 2, 3 and 4. Met.
 - **Rehearsal duration, at least three questions, peer or self-review**: [Rehearsal](#rehearsal): self-review, 9:30, three questions with the role and answer for each. Met.
@@ -239,8 +256,9 @@ Based on: the embedded engineer's self-review rehearsal of [demo script](../demo
 - *Normal lookup on a synthetic SOP*: no SOP is approved (question log row 1), so the normal lookup uses a synthetic SOP, labelled as such on screen, as the memo's Friday demo did.
 - *Follow-up date*: given as "Proposed: spike week 3 feasibility review", from the memo's timebox, because no course text or question log row gives a calendar date and an invented date would read as agreed.
 - *Label rules differ from the course text*: module 01 says "End every line with a label in brackets: (assumption)"; module 02, the later module, gives a "line format" with the label first, for the canvas, so its placement wins, and the engineer applies it to every artefact for one standard across the project. Module 06 says "Label every line", but its own segment starter shows Duration, Status and the other fields unlabelled; the engineer narrowed the rule to claims, so each segment carries one labelled purpose line and its fields stay as the starter shows them.
-- *Spoken fields*: the course starter names the fields "Presenter" and "Question", with "If unexpected output appears" between them. The script names them "Presenter script" and "Question for audience" and places the question straight after the presenter script, so the words said to the sponsor sit together and are told apart from the stage directions; every other field keeps the starter's name and order.
-- *Rehearsal answers*: the answer to question 1 looked for room to add scope, while the recommendation keeps the date by narrowing scope; segment 7 now gives the presenter that answer. The answer to question 2 was a general commitment that did not name the planned checks (G04 across every layer, no_leak 16 of 16, caches and logs behind the permission filter), which is where a legal lead would press; segment 3's evidence line now names them.
+- *Spoken fields*: the course starter names the fields "Presenter" and "Question", with "If unexpected output appears" between them. The script names them "Presenter script" and "Question for audience" and places the question straight after the presenter script, so the words said to the sponsor sit together and are told apart from the stage directions; every other field keeps the starter's name and order. Each segment also opens with a labelled Purpose line, and segment 7 adds a Follow-up date field, because the course's timing table lists "follow-up date" for that segment.
+- *Rehearsal answers*: the answer to question 1 looked for room to add scope, while the recommendation keeps the date by narrowing scope; segment 7 now gives the presenter that answer. The answer to question 2 was a general commitment that did not name the planned checks (G04 across every layer, no_leak 16 of 16, caches and logs behind the permission filter), which is where a legal lead would press; segment 3's evidence line now names G04, the readiness plan's ACLs and Change control rows and proposed G24. The spoken "more than twenty eval cases" overstated the design: nine cases have the no-leak pass type (G04, G05, G07 to G10, G21, G23, G24; see the [golden cases](../eval-plan.md#golden-cases)), although no_leak is scored on every case.
 - *Degraded message shortened*: the course requires an outage reply that differs from an empty or denied search ("An outage does not show that the policy does not exist") but sets no words. The engineer judged the sentence "This is a service problem, not a missing document" unnecessary; "right now" and the referral keep the reply apart from the no accessible evidence reply, and the ops lead still approves the final wording (question log row 13).
 - *No invented peer*: the course says to rehearse alone with a timer if no peer is available and not to invent one, so the three questions are recorded as the engineer's own, raised in each role after the timed run.
-- *Push*: the course asks for a push after each exercise; this repository pushes only with the engineer's explicit permission, so the branch is pushed once the module is reviewed.
+- *Owner referral*: segment 4 names the policy contact for Ana's team, not "which owner can supply approved evidence" as the course words it; the reason is in the Exercise 2 evidence's Observations ("Owner referral names the team contact").
+- *Push*: the course asks for a push after each exercise; this repository pushes only with the engineer's explicit permission, so the branch was pushed for [PR #5](https://github.com/jakelennox/forward-deployed-engineering-in-practice/pull/5) on the engineer's instruction; only the merge and the module-06 tag remain.

@@ -20,10 +20,13 @@ grep -c '^#### ' docs/06-demos-trade-offs-and-expectations/communicate-limits-an
 python3 -I docs/checks/halyard_checks.py . --module 06 --owner-name "$HALYARD_OWNER_NAME"
 gitleaks git --redact -v .
 gitleaks dir --redact .
+git push -u origin 06-demos-trade-offs-and-expectations
+gh pr create --draft --base main --head 06-demos-trade-offs-and-expectations --title "..." --body-file "..."
+gh pr view 5 --json number,isDraft,baseRefName,headRefName,state,createdAt
 ~~~
 
 ## Results
-Taken from: limitations statement v0.5; demo script v0.11; evaluation plan v0.11; production readiness plan v0.9; question log v0.13; decomposition memo v0.8 (recommendation unchanged).
+Taken from: limitations statement v0.6; demo script v0.11; evaluation plan v0.12; production readiness plan v0.10; question log v0.14; decomposition memo v0.8 (recommendation unchanged).
 
 ### Limitations statement
 The [limitations statement](../limitations-statement.md) has ten rows, each with all five starter columns filled plus a label.
@@ -47,7 +50,7 @@ Ten table rows, each splitting into six fields: the five starter columns and the
 
 #### Option 1: Keep the date and narrow the scope
 - [*Decision* | *Source*: Module 01, Module 03] The pilot keeps the date and delivers the current slice: a read-only handling-policy lookup over the one approved SOP, for ops and sales coordinators, with cited answers, safe abstention and the degraded message.
-- [*Decision* | *Source*: Module 01, Module 06] What is cut, told to the sponsor in writing: legal and finance users, shipment status lookups, shipment changes and ticket summaries; each stays open as its own question log row (rows 14, 15, 16, 17).
+- [*Decision* | *Source*: Module 01, Module 06] What is cut, told to the sponsor in writing: legal and finance users, shipment status lookups, shipment changes and ticket summaries; each stays open in the question log (users: rows 4 and 5; status lookups: row 15; changes: row 14; ticket summaries: row 16).
 - [*Decision* | *Source*: Module 06] Permission and eval gates: unchanged.
 - [*Decision* | *Source*: Module 06] Consequence: the date is realistic only if the spike's first owner answers arrive (row 1, row 5 and WP3 in the [memo](../decomposition-memo.md#dependencies-and-owners)); if they do not, the date moves, not the gates.
 
@@ -65,7 +68,7 @@ Ten table rows, each splitting into six fields: the five starter columns and the
 - [*Decision* | *Source*: Module 01, Module 03, Module 06] **Recommend option 1**: keep the date and narrow the scope to the current slice. It keeps the user outcome (a current, approved, cited answer) and is the only option where every gate can be met with evidence that can exist by the date. Option 3 is the natural next step after the spike's feasibility review, once the pilot slice has passed its gates and an owner exists for the addition chosen; running it now would split the owners' time that the spike is already waiting on.
 
 ### Decision note
-- [*Decision* | *Source*: Module 06] One page for the sponsor, standing on its own.
+- One page for the sponsor, standing on its own.
 
 #### Requested approval
 - [*Approval pending* | *Approver*: Sponsor | *Source*: Module 03, Module 06] Approve option 1: the pilot keeps the date and covers only the read-only handling-policy lookup for ops and sales coordinators, reached through the timeboxed feasibility spike in the [memo](../decomposition-memo.md#decision-requested); every team, shipment updates and ticket-model training stay open as separate items.
@@ -85,12 +88,12 @@ Ten table rows, each splitting into six fields: the five starter columns and the
 - [*Decision* | *Source*: Module 06] Anything about the three additions, which have no evidence yet.
 
 #### Unresolved blockers
-- [*Requires customer validation* | *Owner*: Ops lead (row 1), sponsor (row 5), legal lead (WP3, row 8) | *Source*: Module 03, Module 05] First, in spike week 1: written approval of the pilot SOP version (row 1); who approves source access and checks the legal lead independently (row 5); the legal lead's signed access matrix (WP3 in the [memo](../decomposition-memo.md#dependencies-and-owners)). Next, in week 2: the data flow approval (row 8). The full list is in the [readiness plan](../production-readiness-plan.md#staged-release) and the memo's [register](../decomposition-memo.md#blocker-and-risk-register).
+- [*Requires customer validation* | *Owner*: Ops lead (row 1), sponsor (row 5), legal lead (WP3, row 8) | *Source*: Module 03, Module 05] First, in spike week 1: written approval of the pilot SOP version (row 1); who approves source access and checks the legal lead independently (row 5); the legal lead's signed access matrix (WP3 in the [memo](../decomposition-memo.md#dependencies-and-owners)). Then, after a go at the feasibility review and before any real document is indexed: the legal lead's data flow approval (WP8 in the memo, row 8). The full list is in the [readiness plan](../production-readiness-plan.md#staged-release) and the memo's [register](../decomposition-memo.md#blocker-and-risk-register).
 
 #### Owners
 - [*Approval pending* | *Approver*: Sponsor | *Source*: Module 01, Module 06] Scope and date: the sponsor.
 - [*Approval pending* | *Approver*: Ops lead | *Source*: Module 01] Pilot SOP approval and pilot acceptance: the ops lead, Tom Reyes.
-- [*Approval pending* | *Approver*: Legal lead | *Source*: Module 02, HF-INT-01 Q4] Access boundary and data flow: the legal lead, Lena Vogel, as assumed customer security (row 5).
+- [*Approval pending* | *Approver*: Legal lead | *Source*: Module 02, HF-INT-01 Q4] Access boundary and data flow: the legal lead, Lena Vogel, for the access boundary as assumed customer security (row 5) and for the data flow in their own right (row 8).
 - [*Decision* | *Source*: Module 01] The evidence for each gate: the embedded engineer, who approves nothing on Halyard's behalf.
 
 #### Next review date
@@ -104,13 +107,41 @@ $ grep -c '^#### ' docs/06-demos-trade-offs-and-expectations/communicate-limits-
 ~~~
 
 ### Pre-tag check summary
-Pending: recorded before the tag.
+Run on 2026-12-04, after the pre-tag review fixes; the owner name comes from the shell, never a file.
+~~~text
+$ python3 -I docs/checks/halyard_checks.py . --module 06 --owner-name "$HALYARD_OWNER_NAME"
+Owner/approver strings in use (merge near-duplicates): (list omitted; 31 lines)
+
+0 fail, 0 warn
+$ gitleaks git --redact -v .
+83 commits scanned.
+no leaks found
+$ gitleaks dir --redact .
+no leaks found
+~~~
+
+### Release
+The branch was pushed and the draft pull request opened on the engineer's instruction on 2026-12-03; later commits were pushed to it the same way.
+~~~text
+$ gh pr view 5 --json number,isDraft,baseRefName,headRefName,state,createdAt
+{"baseRefName":"main","createdAt":"2026-12-03T12:12:47Z","headRefName":"06-demos-trade-offs-and-expectations","isDraft":true,"number":5,"state":"OPEN"}
+~~~
+Planned, on the engineer's "tag", and recorded before they run:
+~~~bash
+git switch main
+git merge --ff-only 06-demos-trade-offs-and-expectations
+git tag module-06
+git push origin main
+git push origin module-06
+gh pr view 5 --json state
+git ls-remote --tags origin
+~~~
 
 ### Done When
 - **At least eight limitations, each with user impact, mitigation, owner and removal condition**: [limitations statement](../limitations-statement.md), ten rows. Met.
 - **The scope response with three options and a recommendation, and the decision note with seven headings**: [Scope response](#scope-response) (options 1 to 3 and [Recommendation](#recommendation)) and [Decision note](#decision-note) (Requested approval, Evidence shown, What it proves, What it does not prove, Unresolved blockers, Owners, Next review date). Met.
 - **Permission and eval gates are unchanged in every option**: the "Fixed in every option" line, and a "Permission and eval gates: unchanged" line in each option. Met.
-- **Everything is pushed and the tag module-06 is on GitHub**: pending the engineer's permission to push and "tag".
+- **Everything is pushed and the tag module-06 is on GitHub**: the branch is pushed for [PR #5](https://github.com/jakelennox/forward-deployed-engineering-in-practice/pull/5); the merge and the module-06 tag wait for the engineer's "tag" (see [Release](#release)).
 
 ## Observations
 - *Limitation a user is most likely to be surprised by*: expected abstention, because a denied request gets the same "cannot answer" reply as an empty search. A user who knows a document exists will read the reply as the assistant failing, not as the boundary working; the reply naming the policy contact for the user's own team is what keeps that user moving.
@@ -119,3 +150,5 @@ Pending: recorded before the tag.
 - *"Shipment updates" read two ways*: as reading shipment status (needs the CRM, row 15) and as making changes (row 14); the response covers both, because the challenge does not say which.
 - *Label column*: the course starter has five columns; a sixth gives each row its own evidence label, because the rows rest on different kinds of evidence and the course asks to "Label every line".
 - *Degraded service as a tenth row*: not in the course's list, but users meet it as a state separate from abstention, and an outage shown as an empty search is one of Halyard's three worst failures.
+- *Next review date*: the course asks to "recommend one with owners and next review date". No course text or question log row gives a calendar date, and the spike is not yet approved, so the date is the memo's proposed week 3 feasibility review; an invented date would read as agreed. The demo's follow-up date follows the same rule.
+- *Degraded service removal condition*: the course asks each limitation for "the condition for removing it". Outages cannot be removed outright, so the row is lifted as a limitation once recovery targets are approved, the restore is rehearsed and G18 and proposed G25 pass, while the degraded reply itself stays.

@@ -1,12 +1,12 @@
 # Ask Halyard discovery question log
 
-- **Version**: 0.13 draft, 2026-12-03; each change is listed in the [change log](#change-log).
+- **Version**: 0.14 draft, 2026-12-04; each change is listed in the [change log](#change-log).
 - **At a glance**: what is still unknown about Halyard and who can answer it.
   - **Purpose**: every open unknown, its owner at Halyard, the evidence that would settle it and what happens while it stays open.
   - **Decision needed**: each row's owner answers it; first the ops lead, Tom Reyes, for rows 1 and 10, and the sponsor for rows 5 and 20, because no release stage past stage 1 starts without them; every date is a proposal in weeks, none agreed.
   - **Status**: draft; no row answered.
-  - **Top open rows**: 1 (pilot SOP approver), 5 (who approves source access), 8 (data flow), 10 (ops SME and baseline), 20 (which team makes production changes).
-  - **Changed in this version**: row 13 asks for one policy contact per team.
+  - **Top open rows**: 1 (pilot SOP approver), 5 (who approves source access), 8 (data flow), 10 (operations SME and baseline), 20 (which team makes production changes).
+  - **Changed in this version**: the operations SME follows the owner vocabulary.
   - **Handover reader**: the next engineer chasing answers from Halyard's owners.
 
 - This log lists what discovery has not yet established about Halyard. Each row says who at Halyard can answer it, what evidence would settle it, when the embedded engineer proposes to have it, which decision changes when the answer arrives, and what happens if it is never answered. The [discovery canvas](discovery-canvas.md) summarises rows 1 to 14 under "Questions to validate"; rows 15 to 18 came from the [data inventory](data-inventory.md), which cites each of them; rows 19 to 21 came from the [production readiness plan](production-readiness-plan.md) and its review; terms are in the [glossary](glossary.md).
@@ -66,3 +66,4 @@
 | 0.11 | 2026-12-03 | 06 | Evidence labels moved to the end of each line in square brackets; labels removed from the version line, the At a glance block, the change log's lead line and lines that only describe this file | Module 06 engineer review; evidence labels rules (placement, which lines carry a label) | Pending |
 | 0.12 | 2026-12-03 | 06 | Evidence labels moved to the start of each line or table cell in square brackets, following module 02's line format | Module 06 engineer review; module 02 line format; evidence labels rules (placement) | Pending |
 | 0.13 | 2026-12-03 | 06 | Row 13 asks the ops lead for one policy contact per team, in place of an owner per SOP | Pull request review; evaluation plan v0.10 (human fallback) | Pending |
+| 0.14 | 2026-12-04 | 06 | "Operations SME" follows the owner vocabulary in role boundaries | Pre-tag independent reviews | Pending |

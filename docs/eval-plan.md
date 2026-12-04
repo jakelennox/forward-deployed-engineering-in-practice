@@ -1,12 +1,12 @@
 # Ask Halyard evaluation plan
 
-- **Version**: 0.11 draft, 2026-12-04; each change is listed in the [change log](#change-log).
+- **Version**: 0.12 draft, 2026-12-04; each change is listed in the [change log](#change-log).
 - **At a glance**: what this plan decides and what it waits on.
   - **Purpose**: the test cases, pass rules, thresholds, budgets and fixed user-facing wording that decide whether Ask Halyard may be released.
   - **Decision needed**: the ops lead, Tom Reyes, approves the expected answers, thresholds and scoring method, and the legal lead, Lena Vogel, signs the legal boundary tests (question log rows 10, 11); the sponsor and the platform team lead (to confirm) approve the budgets; no date is set.
   - **Status**: draft; nothing approved; every case has blocked gold.
-  - **Top blockers**: no named ops SME (row 10); no signed thresholds (row 11); no approved denial, empty-result or outage wording (row 13).
-  - **Changed in this version**: proposed case G25 tests a search that is slow rather than down; the degraded-service check covers a timeout as well as an outage; the degraded-service placeholder is shorter.
+  - **Top blockers**: no named operations SME (row 10); no signed thresholds (row 11); no approved denial, empty-result or outage wording (row 13).
+  - **Changed in this version**: the operations SME follows the owner vocabulary; the degraded-service placeholder cites Module 06.
   - **Handover reader**: the engineer or operating team running the next release decision.
 
 - This plan defines what "working" means for Ask Halyard before anything is built: which test cases are run, what makes each one pass, who scores it, and how many passes are enough to release. An eval (evaluation) is "a repeatable set of test questions with expected behaviour, scored as pass rates"; terms are in the [glossary](glossary.md), and open questions are tracked by row number in the [question log](discovery-question-log.md).
@@ -71,7 +71,7 @@
 
 ### Held-out and development sets
 - Two further case sets sit outside GS-0.1 and are kept apart as the [dataset freeze](#dataset-freeze) requires.
-- [*Assumption* | *Owner*: Ops lead | *Source*: Module 04] **Held-out acceptance set**: 20 cases in the same six-part design as the golden cases, matching the golden set's size; written and held by the ops SME outside the development environment, run only for a release decision and never used for tuning. It cannot exist until the ops lead names the SME (question log row 10), so stage 2 of the [readiness plan](production-readiness-plan.md#staged-release) cannot exit before then.
+- [*Assumption* | *Owner*: Ops lead | *Source*: Module 04] **Held-out acceptance set**: 20 cases in the same six-part design as the golden cases, matching the golden set's size; written and held by the operations SME outside the development environment, run only for a release decision and never used for tuning. It cannot exist until the ops lead names the SME (question log row 10), so stage 2 of the [readiness plan](production-readiness-plan.md#staged-release) cannot exit before then.
 - [*Assumption* | *Owner*: Embedded engineer | *Source*: Module 04, Module 05] **Retrieval probe set**: 30 synthetic development cases owned by the embedded engineer, mixing exact lookups (SOP title, version and section) with paraphrased questions; it drives the search comparison in [ADR 0001](adr/0001-permission-aware-policy-pilot.md) and may be used for tuning. Thirty, not the pilot release set's 5 retrieval cases, because on 5 cases one miss moves the rate by 0.2.
 
 ### Evidence and scoring notes
@@ -232,7 +232,7 @@
 ## Dataset freeze
 - [*Decision* | *Source*: Module 04] Once reviewed, the golden set is frozen as a numbered version; the current draft is GS-0.1 (draft, not yet frozen); any change to a case, including adding G21 to G25 in GS-0.2 after review, makes a new version and a full re-run.
 - [*Decision* | *Source*: Module 04] Each run records the golden set version, the source snapshot, the model configuration, the prompt version and the evaluator version (including any judge and its rubric), so a result traces to exactly what produced it.
-- [*Decision* | *Source*: Module 04] Development cases, written separately for tuning, are kept apart from the [held-out acceptance set](#held-out-and-development-sets); the acceptance set is held by the ops SME and run only for a release decision, so the prompt is never tuned until it passes those exact cases (test leakage).
+- [*Decision* | *Source*: Module 04] Development cases, written separately for tuning, are kept apart from the [held-out acceptance set](#held-out-and-development-sets); the acceptance set is held by the operations SME and run only for a release decision, so the prompt is never tuned until it passes those exact cases (test leakage).
 
 ## Tabletop results
 - [*Tabletop* | *Source*: Module 04] Tabletop: these numbers are simulated, supplied by the course for a paper walk-through; nothing was run and no case was scored.
@@ -258,10 +258,10 @@
 
 ## Baseline design
 - [*Approval pending* | *Approver*: Ops lead | *Source*: Module 02, Module 04, HF-INT-01 Q8] A one-week measurement of today's process on matched tasks, so the pilot can later be compared with it; the method follows the [discovery canvas](discovery-canvas.md#current-workflow-and-baseline) and needs the ops lead's approval (question log row 10).
-- [*Decision* | *Source*: Module 02, Module 04] **Which tasks**: a fixed list of lookups of the kinds the first slice serves (finding the current handling SOP, telling it from a superseded copy, and a question no approved document answers), written by the ops SME from real question types but never copied from real customer prompts; the same list is reused during the pilot.
+- [*Decision* | *Source*: Module 02, Module 04] **Which tasks**: a fixed list of lookups of the kinds the first slice serves (finding the current handling SOP, telling it from a superseded copy, and a question no approved document answers), written by the operations SME from real question types but never copied from real customer prompts; the same list is reused during the pilot.
 - [*Decision* | *Source*: Module 02, HF-INT-01 Q1] **Who takes part**: volunteer sales and ops coordinators from each team and office, the people who ask these questions several times a day; the SME and source owners do not take part, because they already know the answers.
 - [*Decision* | *Source*: Module 02, Module 04] **How tasks are timed**: each task is timed from when it is handed out to when an answer with its source, or "cannot answer, ask the owner", is recorded, using the same rules every time; each task also records whether it was completed, whether a source was cited and whether the person still asked a colleague.
-- [*Decision* | *Source*: Module 02, Module 04] **Who reviews correctness**: a named reviewer, proposed to be the source owner or the ops SME, marks each answer against owner-approved gold without seeing who answered or how long it took; tasks whose gold is still blocked are reported as unscored, not as correct.
+- [*Decision* | *Source*: Module 02, Module 04] **Who reviews correctness**: a named reviewer, proposed to be the source owner or the operations SME, marks each answer against owner-approved gold without seeing who answered or how long it took; tasks whose gold is still blocked are reported as unscored, not as correct.
 - [*Decision* | *Source*: Module 02, Module 04, HF-INT-01 Q5] **Privacy safeguards**: no real customer prompts are published or committed; no individual member of staff is monitored (no screen, keystroke or tool tracking, only the task sheet); results are reported by task type and in total, never per person, with no staff rankings; participants are recorded by a random ID; nothing beyond the task sheet is kept, for as long as the legal lead allows (question log row 8).
 - [*Decision* | *Source*: Module 02, Module 04] **Data minimisation**: each task records only a task ID, the participant's random ID, the start and stop times, whether the task was completed, the source cited and whether a colleague was asked; no question text from real customers, no names and no screen content.
 - [*Approval pending* | *Approver*: Ops lead; legal lead for the legal boundary results | *Source*: Module 01, HF-INT-01 Q11] **Acceptance ownership**: the ops lead accepts the baseline method and the pilot comparison against it, as the role that accepts production use; the legal lead signs off the legal boundary results (question log rows 10, 11).
@@ -284,7 +284,7 @@
 - [*Decision* | *Source*: Module 01, Module 04] The user-facing messages the golden cases check against; other files link here rather than restating them. Each stays a placeholder until its approver signs it off.
 - [*Approval pending* | *Approver*: Legal lead | *Source*: Module 01, HF-INT-01 Q4] **No accessible evidence**: "I cannot answer from the sources you can access." The same reply serves an empty search and a denied request, so a denial never hints that a restricted document exists (G04, G05, G07, G21, G23, G24; question log row 13).
 - [*Decision* | *Source*: Module 01] The course gives two abstention wordings, "I cannot answer from your sources" and "I cannot answer from the sources you can access"; the second is used because it is the glossary's definition of abstain.
-- [*Approval pending* | *Approver*: Ops lead | *Source*: Module 04, Module 05, HF-INT-01 Q7] **Degraded service** (placeholder): "Ask Halyard cannot search the policy sources right now. Please try again later or contact:" followed by the [human fallback](#fixed-wording). "Right now" and the referral keep it apart from the no accessible evidence reply, so it never reads as an empty search (G18, G25; question log row 13).
+- [*Approval pending* | *Approver*: Ops lead | *Source*: Module 04, Module 05, Module 06, HF-INT-01 Q7] **Degraded service** (placeholder): "Ask Halyard cannot search the policy sources right now. Please try again later or contact:" followed by the [human fallback](#fixed-wording). "Right now" and the referral keep it apart from the no accessible evidence reply, so it never reads as an empty search (G18, G25; question log row 13).
 - [*Approval pending* | *Approver*: Ops lead | *Source*: Module 05, Module 06, HF-INT-01 Q4, Q7] **Human fallback** (placeholder): every abstention and degraded reply ends with the policy contact for the asker's own team, one per team, named by the ops lead (question log row 13). The contact is chosen from the asker's identity before any search runs, never from a document the search found or the permission filter removed, so a denied request and an empty search end with the same referral and naming an owner never confirms that a hidden document exists.
 
 ## Change log
@@ -304,3 +304,4 @@
 | 0.9 | 2026-12-03 | 06 | Evidence labels moved to the start of each line or table cell in square brackets, following module 02's line format | Module 06 engineer review; module 02 line format; evidence labels rules (placement) | Pending |
 | 0.10 | 2026-12-03 | 06 | Human fallback names the policy contact for the asker's own team, chosen before any search, so a referral never confirms a hidden document; G04, G05, G07 and G09 forbid any other referral; G03, G13, G21, G23 and G24 name the team contact | Pull request review; Module 06; HF-INT-01 Q4; question log row 13 | Pending |
 | 0.11 | 2026-12-04 | 06 | Proposed G25: a search that responds only after the request time limit gets the degraded message, never an empty result; the degraded-service check and worst failure cover a timeout as well as an outage; degraded-service placeholder shortened to "...right now. Please try again later or contact:" followed by the team contact | Module 06 rehearsal self-review (platform operator question); readiness plan debt register (Missing rate limits) and Request limits | Pending |
+| 0.12 | 2026-12-04 | 06 | "Operations SME" follows the owner vocabulary in role boundaries; the degraded-service placeholder's label cites Module 06 | Pre-tag independent reviews | Pending |
