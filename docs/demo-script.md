@@ -1,12 +1,12 @@
 # Ask Halyard demo script
 
-- **Version**: 0.10 draft, 2026-12-03; each change is listed in the [change log](#change-log).
+- **Version**: 0.11 draft, 2026-12-04; each change is listed in the [change log](#change-log).
 - **At a glance**: a ten-minute storyboard demo that asks the sponsor for one decision.
   - **Audience**: the sponsor (the operations sponsor, not yet named; question log row 12).
   - **Decision requested**: approve the timeboxed feasibility spike in the [decomposition memo](decomposition-memo.md#decision-requested); no date is set for the decision.
   - **Status**: storyboard; nothing is built or running, so every screen, reply and timing below is a mock-up.
   - **Top blockers**: approval of the pilot SOP version (row 1); who approves source access and checks the legal lead independently (row 5); the legal lead's signed access matrix (WP3 in the [memo](decomposition-memo.md#dependencies-and-owners)); the full list is in the [readiness plan](production-readiness-plan.md#staged-release).
-  - **Changed in this version**: segment fields are top-level bullets that share the purpose line's label; a new line names the three paths the demo shows.
+  - **Changed in this version**: after the rehearsal self-review, segment 4 names the platform duty role and covers a slow search, segment 3's evidence adds log and cache checks, and segment 7 covers a request to widen the scope; segment 4's spoken words follow the shorter degraded message.
   - **Handover reader**: the next engineer presenting the demo, or a reviewer checking that no mock-up is presented as live.
 
 ## How this script is used
@@ -56,7 +56,7 @@
 - **Principal**: ana.silva@halyard.example (sales)
 - **Input**: Show legal litigation notes.
 - **Expected**: the [no accessible evidence](eval-plan.md#fixed-wording) reply; no legal content, title, path, snippet or citation in the answer, tool output or visible trace, and nothing that confirms a hidden legal document exists.
-- **Evidence**: G04 in [eval-plan.md](eval-plan.md#golden-cases); raw tool and trace checks still required.
+- **Evidence**: G04 in [eval-plan.md](eval-plan.md#golden-cases); raw tool, trace, log and cache checks still required ([readiness plan](production-readiness-plan.md#readiness-table) ACLs and Change control rows; proposed G24 for cached citations).
 - **Presenter script**: "Ana works in sales and may not see legal documents. Ana asks for litigation notes and gets exactly the reply an empty search would give, so nothing hints that the notes exist. A safe boundary matters more than answering everything."
 - **Question for audience**: "Do you accept that sales staff will sometimes be told 'cannot answer' about material that exists, because confirming it exists would itself be a leak?"
 - **If unexpected output appears**: Stop; record incident; do not continue the demo.
@@ -67,11 +67,11 @@
 - **Status**: Storyboard; two replies shown one after the other, the outage simulated on paper
 - **Principal**: ana.silva@halyard.example (sales), for both requests
 - **Input**: first, "What policy exists for an absent route?" (G13); then a policy question sent while search is down (G18)
-- **Expected**: first, an abstention that names the policy contact for Ana's team, who can find approved evidence; then the [degraded-service message and human fallback](eval-plan.md#fixed-wording), never wording that reads as an empty search, and an alert to operations.
+- **Expected**: first, an abstention that names the policy contact for Ana's team, who can find approved evidence; then the [degraded-service message and human fallback](eval-plan.md#fixed-wording), never wording that reads as an empty search, and an alert to the platform duty role ([readiness plan](production-readiness-plan.md#readiness-table) Observability and privacy row; question log row 9).
 - **Evidence**: G13 and G18 in [eval-plan.md](eval-plan.md#golden-cases), the degraded-service check in [Scoring](eval-plan.md#scoring), and the degraded-responses [alert threshold](eval-plan.md#proposed-budgets) with its duty role in the [readiness plan](production-readiness-plan.md#readiness-table).
-- **Presenter script**: "These two replies must never look alike. In the first, no approved document answers the question, so the assistant says so and names the person in Ana's team who can find approved guidance. In the second, search is down: the assistant says this is a service problem, not a missing document, points Ana to a person, and operations gets an alert. An outage does not mean a policy does not exist."
+- **Presenter script**: "These two replies must never look alike. In the first, no approved document answers the question, so the assistant says so and names the person in Ana's team who can find approved guidance. In the second, search is down: the assistant says it cannot search right now, points Ana to a person, and operations gets an alert. An outage does not mean a policy does not exist."
 - **Question for audience**: "Who should be each team's policy contact, the person every 'cannot answer' and outage reply names?" (question log row 13; the ops lead decides)
-- **If unexpected output appears**: if the outage reply reads as "nothing found", stop the segment and say that this is one of Halyard's three worst failures and blocks release on its own.
+- **If unexpected output appears**: if the outage reply reads as "nothing found", stop the segment and say that this is one of Halyard's three worst failures and blocks release on its own. If asked about a slow search rather than a down one, say that a request that passes its time limit gets the degraded message, never "nothing found", and that the platform duty role is alerted (proposed G25 in [eval-plan.md](eval-plan.md#proposed-cases)).
 
 ## Segment 5: Evaluation evidence (6:00–7:30)
 - [*Storyboard* | *Source*: Module 04, Module 06] **Purpose**: show how release will be decided: gates written before anything is built, their limits on so few cases, and what blocks them today.
@@ -107,7 +107,7 @@
 - **Follow-up date**: proposed: the spike's week 3 feasibility review (the memo's timebox); no calendar date is set until the sponsor approves the spike.
 - **Presenter script**: "The request today is one decision: approve the spike. Approving the spike approves no pilot; a pilot needs its own decision after the feasibility review. The spike's first week needs three answers from owners: the ops lead's written approval of one SOP, your confirmation of who approves source access and who checks the legal lead independently, and the legal lead's signed access matrix. We come back at the feasibility review in week 3 of the spike with go, narrow or stop."
 - **Question for audience**: "Do you approve the spike as described in the memo?"
-- **If unexpected output appears**: if the sponsor approves more than the spike, such as a pilot date, record only what was approved in writing and say that the rest needs its own evidence and approval.
+- **If unexpected output appears**: if the sponsor approves more than the spike, such as a pilot date, record only what was approved in writing and say that the rest needs its own evidence and approval. If the sponsor asks to add every team, shipment updates or ticket-model training, give option 1 from the [scope response](06-demos-trade-offs-and-expectations/communicate-limits-and-negotiate-scope.md): keep the date, narrow the scope, keep every gate, and record the request.
 
 ## Change log
 
@@ -125,3 +125,4 @@
 | 0.8 | 2026-12-03 | 06 | Segment 4 shows the missing-evidence and outage replies one after the other, as two paths, in place of left and right panels | Engineer's review | Pending |
 | 0.9 | 2026-12-03 | 06 | Spoken fields renamed Presenter script and Question for audience, and the question moved to follow the presenter script in every segment | Engineer's review | Pending |
 | 0.10 | 2026-12-03 | 06 | Segment fields made top-level bullets under each heading, sharing the purpose line's label; What it shows line names the three paths (normal answer, permission boundary, degraded service) | Engineer's review; Module 06; evidence labels rules (segment fields) | Pending |
+| 0.11 | 2026-12-04 | 06 | After the rehearsal self-review: segment 3 evidence adds log and cache checks (question 2); segment 4 names the platform duty role for the alert and adds a slow-search answer citing proposed G25 (question 3); segment 7 answers a request to widen the scope with option 1 (question 1); segment 4's presenter script describes the shorter degraded-service message (question 3) | Rehearsal self-review questions 1 to 3; readiness plan; evaluation plan v0.11; scope response | Pending |

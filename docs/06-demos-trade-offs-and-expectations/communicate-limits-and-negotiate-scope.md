@@ -11,6 +11,7 @@ State Ask Halyard's first-slice limits so that each one has a user impact, a mit
 5. Kept the [decomposition memo](../decomposition-memo.md) recommendation, because it has not changed: the read-only handling-policy slice, reached through the spike.
 6. Linked the limitations statement from segment 6 of the [demo script](../demo-script.md#segment-6-trade-off-and-limitation-730900) (v0.2).
 7. Applied the independent pull request review's fixes, recorded in the Exercise 1 evidence's [Pull request review fixes](write-and-rehearse-the-demo.md#pull-request-review-fixes): the limitations statement's referral rows, the decision note's blockers, option 1's consequence and the split "no pilot date" line.
+8. After the demo rehearsal, updated the limitations statement's degraded service row to the shorter degraded-service message and proposed G25 (v0.5), as recorded in the Exercise 1 evidence's [Rehearsal](write-and-rehearse-the-demo.md#rehearsal); the scope response and decision note are unchanged.
 
 ## Commands
 ~~~bash
@@ -22,7 +23,7 @@ gitleaks dir --redact .
 ~~~
 
 ## Results
-Taken from: limitations statement v0.4; demo script v0.10; evaluation plan v0.10; production readiness plan v0.9; question log v0.13; decomposition memo v0.8 (recommendation unchanged).
+Taken from: limitations statement v0.5; demo script v0.11; evaluation plan v0.11; production readiness plan v0.9; question log v0.13; decomposition memo v0.8 (recommendation unchanged).
 
 ### Limitations statement
 The [limitations statement](../limitations-statement.md) has ten rows, each with all five starter columns filled plus a label.

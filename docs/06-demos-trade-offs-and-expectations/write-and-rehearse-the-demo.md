@@ -19,7 +19,9 @@ Write a ten-minute, decision-focused demo for Ask Halyard that shows a normal an
 13. Rewrote segment 4 to show its two replies one after the other, as two paths, in place of left and right panels that the screens never show (v0.8).
 14. Renamed the spoken fields "Presenter script" and "Question for audience" and placed them next to each other in every segment (v0.9).
 15. Made each segment's fields top-level bullets, sharing the purpose line's label under a new evidence labels rule, and named the three paths the demo shows in "What it shows" (v0.10).
-16. Rehearsal: pending; see [Rehearsal](#rehearsal).
+16. Rehearsed demo script v0.10 aloud with a timer, alone, as a self-review on 2026-12-04, then raised three questions in role and answered each aloud (see [Rehearsal](#rehearsal)).
+17. Applied the changes the questions raised: demo script v0.11, evaluation plan v0.11 (proposed G25 and a shorter degraded-service message) and limitations statement v0.5.
+18. Added a rule to `CLAUDE.md` that artefact bullets stay top level unless a course criterion defines the nesting, the rule applied in step 15.
 
 ## Commands
 ~~~bash
@@ -44,7 +46,7 @@ python3 -I docs/06-demos-trade-offs-and-expectations/labels-to-start.py . docs/0
 The move script ran in two passes from a scratch folder, each with its own removal list, and was then committed with both lists merged into one file; only its usage line and a rule that skips the list's comment line changed.
 
 ## Results
-Taken from: demo script v0.1, v0.3, v0.4 and v0.10 (as each section says); business context v0.10; decomposition memo v0.5; evaluation plan v0.7; ADR 0001 v0.4; role boundaries v0.10.
+Taken from: demo script v0.1, v0.3, v0.4, v0.10 and v0.11 (as each section says); evaluation plan v0.11 and limitations statement v0.5 (Rehearsal); business context v0.10; decomposition memo v0.5; evaluation plan v0.7; ADR 0001 v0.4; role boundaries v0.10.
 
 ### Starting point
 ~~~text
@@ -206,25 +208,39 @@ Based on: an independent review of the pull request on 2026-12-03, at e878ac5. E
 | [Demo script](../demo-script.md) | 0.5 | 0.7 |
 
 ### Rehearsal
-Pending: the embedded engineer's timed self-review has not been held yet. No duration, question or change is recorded until it has. Each field below is filled from the rehearsal itself.
-- **Status**: self-review, held alone with a timer; no peer. Date: pending.
-- **Duration**: pending, against the ten minutes planned; segments that overran: pending.
-- **Question 1, the sponsor's challenge**: "Can we include every team, shipment updates and ticket-model training in the same pilot date?" Answer given: pending.
-- **Question 2**: pending; role played and answer given: pending.
-- **Question 3**: pending; role played and answer given: pending.
-- **Changed after the rehearsal**: pending.
-- **Segment most likely to go wrong**: pending; Segment 4 before the rehearsal.
+Based on: the embedded engineer's self-review rehearsal of [demo script](../demo-script.md) v0.10. Each field records what was done and said; nothing below was said by anyone else.
+- **Status**: self-review, spoken aloud, held alone with a timer on 2026-12-04; no peer.
+- **Duration**: 9:30 for segments 1 to 7, against the ten minutes planned. Segments were not timed one by one, so no overrun is recorded. The three questions came after the timed run and are not included in it.
+- **Questions**: raised by the embedded engineer in the role of each person after the timed run, one per role the course suggests, the first being the supplied challenge; each was answered aloud, untimed.
+- **Question 1, sponsor (supplied challenge)**: "Can we include every team, shipment updates and ticket-model training in the same pilot date?" Answer given: weighed which changes in scope could allow some of the additions before answering, cautious that any change in scope would probably move the timeline.
+- **Question 2, legal lead**: "Segment 3 shows a mock-up. How will you know that a cached answer, a trace or a log never shows Ana a legal title once something is actually running?" Answer given: permission-based access and leaks are at the top of the analysis for this product, and more than twenty eval cases are designed around them; nothing can be promised, but every effort will be made to implement the security the client requires.
+- **Question 3, platform operator**: "If search is slow rather than down, what does Ana see, and who gets the alert?" Answer given: in place of an answer, the engineer questioned whether the degraded message needs "This is a service problem, not a missing document".
+- **Changed after the rehearsal**: each change below was raised by a question, not by the timed run.
+  - Question 1: segment 7's "If unexpected output appears" now answers a request to widen the scope with option 1 from the [scope response](communicate-limits-and-negotiate-scope.md#scope-response).
+  - Question 2: segment 3's evidence line now names log and cache checks, the readiness plan rows that require them and proposed G24.
+  - Question 3: segment 4 names the platform duty role for the alert and adds a slow-search answer; the [evaluation plan](../eval-plan.md#proposed-cases) adds proposed G25 (a search that responds only after the time limit) and the degraded-service check covers a timeout as well as an outage; the degraded-service placeholder is shortened to "Ask Halyard cannot search the policy sources right now. Please try again later or contact:" followed by the team contact, and segment 4's presenter script and the [limitations statement](../limitations-statement.md)'s degraded service row follow it.
+
+| File | Version before | Version now |
+|---|---|---|
+| [Demo script](../demo-script.md) | 0.10 | 0.11 |
+| [Evaluation plan](../eval-plan.md) | 0.10 | 0.11 |
+| [Limitations statement](../limitations-statement.md) | 0.4 | 0.5 |
+
+- **Segment most likely to go wrong**: Segment 4, unchanged from before the rehearsal; see Observations.
 
 ### Done When
 - **One audience and one decision, seven timed segments marked "storyboard", a stop condition**: [demo script](../demo-script.md), At a glance (Audience, Decision requested), Before you start (Stop condition) and Segments 1 to 7, each with its time window, a Duration line and a Status line reading "Storyboard"; How this script is used (What it shows) names the normal, permission-boundary and degraded paths in segments 2, 3 and 4. Met.
-- **Rehearsal duration, at least three questions, peer or self-review**: pending; see [Rehearsal](#rehearsal).
+- **Rehearsal duration, at least three questions, peer or self-review**: [Rehearsal](#rehearsal): self-review, 9:30, three questions with the role and answer for each. Met.
 
 ## Observations
-- *Segment most likely to go wrong in front of a real audience*: Segment 4, missing evidence or outage. Its two replies differ only in wording, and the difference is the point: if a live outage is ever shown, a timeout that falls through to an empty result would read as "no policy exists", one of Halyard's three worst failures, in front of the sponsor. Segment 3 carries the higher stakes, but its expected reply is a single fixed message and its stop rule is unambiguous.
+- *Segment most likely to go wrong in front of a real audience*: Segment 4, missing evidence or outage. Its two replies differ only in wording, and the difference is the point: if a live outage is ever shown, a timeout that falls through to an empty result would read as "no policy exists", one of Halyard's three worst failures, in front of the sponsor. Segment 3 carries the higher stakes, but its expected reply is a single fixed message and its stop rule is unambiguous. The rehearsal kept this view: the platform operator's question added a third state, a slow search, that the script did not cover. The view rests on the questions and the script, not on anything that went wrong in the timed run.
 - *Audience and decision differ from the course's sponsor example*: the course suggests asking the sponsor to "Fund a limited policy pilot after source and security approval". The memo says approving the spike "approves no pilot", so the demo asks for the spike, which is the first step on that path; the pilot stays gated on source and security approval.
 - *Abstention wording*: the course reports the reply as "the assistant cannot answer from accessible sources". The script links the evaluation plan's fixed wording, which already chose one of the course's two earlier wordings, so a third version is not introduced.
 - *Normal lookup on a synthetic SOP*: no SOP is approved (question log row 1), so the normal lookup uses a synthetic SOP, labelled as such on screen, as the memo's Friday demo did.
 - *Follow-up date*: given as "Proposed: spike week 3 feasibility review", from the memo's timebox, because no course text or question log row gives a calendar date and an invented date would read as agreed.
 - *Label rules differ from the course text*: module 01 says "End every line with a label in brackets: (assumption)"; module 02, the later module, gives a "line format" with the label first, for the canvas, so its placement wins, and the engineer applies it to every artefact for one standard across the project. Module 06 says "Label every line", but its own segment starter shows Duration, Status and the other fields unlabelled; the engineer narrowed the rule to claims, so each segment carries one labelled purpose line and its fields stay as the starter shows them.
 - *Spoken fields*: the course starter names the fields "Presenter" and "Question", with "If unexpected output appears" between them. The script names them "Presenter script" and "Question for audience" and places the question straight after the presenter script, so the words said to the sponsor sit together and are told apart from the stage directions; every other field keeps the starter's name and order.
+- *Rehearsal answers*: the answer to question 1 looked for room to add scope, while the recommendation keeps the date by narrowing scope; segment 7 now gives the presenter that answer. The answer to question 2 was a general commitment that did not name the planned checks (G04 across every layer, no_leak 16 of 16, caches and logs behind the permission filter), which is where a legal lead would press; segment 3's evidence line now names them.
+- *Degraded message shortened*: the course requires an outage reply that differs from an empty or denied search ("An outage does not show that the policy does not exist") but sets no words. The engineer judged the sentence "This is a service problem, not a missing document" unnecessary; "right now" and the referral keep the reply apart from the no accessible evidence reply, and the ops lead still approves the final wording (question log row 13).
+- *No invented peer*: the course says to rehearse alone with a timer if no peer is available and not to invent one, so the three questions are recorded as the engineer's own, raised in each role after the timed run.
 - *Push*: the course asks for a push after each exercise; this repository pushes only with the engineer's explicit permission, so the branch is pushed once the module is reviewed.
