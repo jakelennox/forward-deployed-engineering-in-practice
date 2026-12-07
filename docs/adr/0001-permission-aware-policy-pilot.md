@@ -1,12 +1,12 @@
 # 0001: Permission-aware policy pilot
 
-- **Version**: 0.7 draft, 2026-12-03; each change is listed in the [change log](#change-log).
+- **Version**: 0.8 draft, 2026-12-07; each change is listed in the [change log](#change-log).
 - **At a glance**: what this record decides and what would reopen it.
   - **Purpose**: records why the pilot recommends the local PostgreSQL-first slice with hybrid search, and the observable triggers that would reopen the choice.
   - **Decision needed**: the sponsor approves the scope, the legal lead, Lena Vogel, the data flow, and the platform team lead (to confirm) the operation (question log rows 8, 9, 12); no date is set.
   - **Status**: proposed; approval pending.
   - **Top blockers**: no company login connected (row 4); data flow not approved (row 8); no team has agreed to operate the service (row 9).
-  - **Changed in this version**: the probe set's exact lookups are the slice's exact-word cases; code lookups wait for rate cards.
+  - **Changed in this version**: the platform team's agreement is on the path to the pilot as well as broader release; stage approvals named acceptance of production use.
   - **Handover reader**: the next engineer or operating team deciding whether to change the search method or the deployment.
 - [*Approval pending* | *Approver*: Sponsor for scope; legal lead for the data flow; platform team lead (to confirm) for operation | *Source*: Module 05, HF-INT-01 Q5, Q10] Status: Proposed; approval pending (question log rows 8, 9, 12).
 - An architecture decision record (ADR) is a short note of one decision, its alternatives and when to revisit it. This one is written for a reader who was not in the room: the next engineer or operating team, who needs to know why the pilot is built this way and what would reopen the choice. Terms are in the [glossary](../glossary.md); open questions are tracked by row in the [question log](../discovery-question-log.md).
@@ -43,7 +43,7 @@
 ## Consequences
 - [*Decision* | *Source*: Module 05] One permission chokepoint simplifies review but needs query tests: every route and tool must call it, and one convenience endpoint that skips it defeats the design.
 - [*Decision* | *Source*: Module 05] Local inference constrains throughput; no availability claim is implied.
-- [*Decision* | *Source*: HF-INT-01 Q10, Module 01] Operating the database, the index and the local model becomes Halyard's work after handover, so the platform team's agreement (row 9) is on the path to any broader release. At each release stage the ops lead approves as business acceptance and customer IT (assumed: platform team; row 20) makes the change.
+- [*Decision* | *Source*: HF-INT-01 Q10, Module 01, Module 07] Operating the database, the index and the local model becomes Halyard's work after handover, so the platform team's agreement (row 9) is on the path to the pilot and any broader release. At each release stage the ops lead approves as acceptance of production use and customer IT (assumed: platform team; row 20) makes the change.
 - [*Decision* | *Source*: Module 05] **Citation cache, changed after the [citation cache leak tabletop](../production-readiness-plan.md#tabletop-citation-cache-leak)**: each saved citation is keyed by the principal, the permission version and the model, prompt and index versions, and any change to one of them invalidates it. Fewer requests are served from the cache, but a saved copy can no longer cross a permission boundary or outlive an approved version.
 
 ## Verification
@@ -73,3 +73,4 @@
 | 0.5 | 2026-12-03 | 06 | Evidence labels moved to the end of each line in square brackets; labels removed from the version line, the At a glance block, the change log's lead line and lines that only describe this file | Module 06 engineer review; evidence labels rules (placement, which lines carry a label) | Pending |
 | 0.6 | 2026-12-03 | 06 | Evidence labels moved to the start of each line or table cell in square brackets, following module 02's line format | Module 06 engineer review; module 02 line format; evidence labels rules (placement) | Pending |
 | 0.7 | 2026-12-03 | 06 | Exact-word cases line: the probe set's title, version and section lookups are the slice's lexical cases; code lookups such as an account number (G03) wait for rate cards | Pull request review; Module 06 | Pending |
+| 0.8 | 2026-12-07 | 07 | The platform team's agreement (row 9) is on the path to the pilot and any broader release; stage approvals read "acceptance of production use", because the course's "Business acceptance" is the sponsor's scope decision | Module 07 ("operational ownership is a release blocker"); Module 01 | Pending |

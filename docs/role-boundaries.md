@@ -1,12 +1,12 @@
 # Ask Halyard role boundaries
 
-- **Version**: 0.12 draft, 2026-12-03; each change is listed in the [change log](#change-log).
+- **Version**: 0.13 draft, 2026-12-07; each change is listed in the [change log](#change-log).
 - **At a glance**: Who does the work and who approves it for each activity.
   - **Purpose**: Separates the doer (responsible) from the approver (accountable) for 5 activities, so nobody approves their own work.
   - **Decision needed**: The sponsor confirms who approves source access and who checks the legal lead independently (question log row 5), and which team makes production changes (row 20); no date is set.
   - **Status**: Draft; every row approval pending.
   - **Top open rows**: 5 (source access approver), 9 (operating team), 20 (customer IT and the platform team).
-  - **Changed in this version**: evidence labels moved to the start of each line or table cell, following module 02's line format.
+  - **Changed in this version**: the acceptance row is named for production use; the owner vocabulary adds the handover roles and backups.
   - **Handover reader**: Anyone at Halyard or on the next team asking who signs what.
 - **What this file is**: Who does the work (responsible) and who approves it (accountable) for the 5 activities module 01 names: discovery, source approval, deployment, incident response and acceptance. Labels and sources are explained in [evidence-labels.md](evidence-labels.md).
 - [*Supplied fact* | *Source*: Module 01] **Job titles**: The titles in brackets in the table show who holds each role; a made-up title is allowed, a made-up approval is not.
@@ -14,7 +14,7 @@
   - [*Assumption* | *Owner*: Sponsor | *Source*: Module 02, HF-INT-01 Q4] Customer security is assumed to be the legal lead, Lena Vogel, because they set the access and data-transfer boundary (question log row 5).
   - [*Assumption* | *Owner*: Sponsor | *Source*: Module 01] "Head of operations" and "senior operations coordinator" are placeholders invented for this file, because no course source names those roles.
   - [*Assumption* | *Owner*: Sponsor | *Source*: Module 01, HF-INT-01 Q10] Customer IT, which makes deployment changes and restores infrastructure, is assumed to be the platform team that may operate the service after handover; the course names the platform team but no separate IT group (question log row 20).
-- [*Decision* | *Source*: Module 01, Module 02, Module 05] **Owner vocabulary**: Every artefact spells each owner one way: sponsor; ops lead, Tom Reyes; legal lead, Lena Vogel; customer security (assumed: legal lead); customer IT (assumed: platform team); platform team lead (to confirm); operations SME; embedded engineer; finance lead, sales lead, CRM data owner and support data owner, each (to confirm). The first use in a file gives the role then the name, later uses the short role; the assumptions are in the lines above.
+- [*Decision* | *Source*: Module 01, Module 02, Module 05] **Owner vocabulary**: Every artefact spells each owner one way: sponsor; ops lead, Tom Reyes; legal lead, Lena Vogel; customer security (assumed: legal lead); customer IT (assumed: platform team); platform team lead (to confirm); operations SME; embedded engineer; finance lead, sales lead, CRM data owner and support data owner, each (to confirm); from module 07, platform duty role (the operating team's on-call role, filled by the platform team lead (to confirm) until question log row 9 names it), AI service maintainer (the embedded engineer during the engagement, then the platform team lead (to confirm)), and the backups sponsor backup, ops lead backup, customer security backup and platform backup duty role, each (to confirm). The first use in a file gives the role then the name, later uses the short role; the assumptions are in the lines above.
 - [*Approval pending* | *Approver*: Sponsor | *Source*: Module 01] **Approvals**: No approval below has happened, so every row is approval pending.
 
 | Activity | Responsible (does the work) | Accountable (approves) | Status |
@@ -23,7 +23,7 @@
 | Source approval (access) | Embedded engineer prepares the access request for each source; each source owner confirms which version is current | Customer security (assumed: legal lead, Lena Vogel) | Approval pending |
 | Deployment | Embedded engineer prepares the release and its evidence; customer IT (assumed: platform team; question log row 20) makes the change | Ops lead (accepts production use), with customer security able to block on access grounds | Approval pending |
 | Incident response | Embedded engineer pauses the affected path and gathers evidence; customer IT (assumed: platform team) restores infrastructure | Customer security for access-control incidents; ops lead for service incidents (one per incident, never both) | Approval pending |
-| Acceptance | Embedded engineer presents the evidence; operations SME (senior operations coordinator) scores the question set | Ops lead, Tom Reyes | Approval pending |
+| Acceptance (production use) | Embedded engineer presents the evidence; operations SME (senior operations coordinator) scores the question set | Ops lead, Tom Reyes | Approval pending |
 
 ## Duties that remain with customer security and operations
 
@@ -85,3 +85,4 @@
 | 0.10 | 2026-12-02 | 05 | At a glance block added; Deployment accountable is the ops lead, who accepts production use, so customer IT no longer both makes and approves the change; the five activities are named here, since the charter does not list them | Module 01 ("The operations lead accepts production use"; five activities); readiness plan v0.7; review pass | Pending |
 | 0.11 | 2026-12-03 | 06 | Evidence labels moved to the end of each line in square brackets; labels removed from the version line, the At a glance block, the change log's lead line and lines that only describe this file | Module 06 engineer review; evidence labels rules (placement, which lines carry a label) | Pending |
 | 0.12 | 2026-12-03 | 06 | Evidence labels moved to the start of each line or table cell in square brackets, following module 02's line format | Module 06 engineer review; module 02 line format; evidence labels rules (placement) | Pending |
+| 0.13 | 2026-12-07 | 07 | Acceptance row named "Acceptance (production use)", because the handover pack also records the sponsor's business acceptance; owner vocabulary adds platform duty role, AI service maintainer and four backup roles | Module 07; Module 01; handover pack v0.1 | Pending |

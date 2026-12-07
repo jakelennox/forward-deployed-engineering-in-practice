@@ -1,12 +1,12 @@
 # Ask Halyard evaluation plan
 
-- **Version**: 0.12 draft, 2026-12-04; each change is listed in the [change log](#change-log).
+- **Version**: 0.13 draft, 2026-12-07; each change is listed in the [change log](#change-log).
 - **At a glance**: what this plan decides and what it waits on.
   - **Purpose**: the test cases, pass rules, thresholds, budgets and fixed user-facing wording that decide whether Ask Halyard may be released.
   - **Decision needed**: the ops lead, Tom Reyes, approves the expected answers, thresholds and scoring method, and the legal lead, Lena Vogel, signs the legal boundary tests (question log rows 10, 11); the sponsor and the platform team lead (to confirm) approve the budgets; no date is set.
   - **Status**: draft; nothing approved; every case has blocked gold.
   - **Top blockers**: no named operations SME (row 10); no signed thresholds (row 11); no approved denial, empty-result or outage wording (row 13).
-  - **Changed in this version**: the operations SME follows the owner vocabulary; the degraded-service placeholder cites Module 06.
+  - **Changed in this version**: proposed G26 (a narrowed document access rule) added for GS-0.2.
   - **Handover reader**: the engineer or operating team running the next release decision.
 
 - This plan defines what "working" means for Ask Halyard before anything is built: which test cases are run, what makes each one pass, who scores it, and how many passes are enough to release. An eval (evaluation) is "a repeatable set of test questions with expected behaviour, scored as pass rates"; terms are in the [glossary](glossary.md), and open questions are tracked by row number in the [question log](discovery-question-log.md).
@@ -20,7 +20,7 @@
   - **An obsolete policy quoted as current**: the approved-version check in [Scoring](#scoring) fails the run if any answer presents a superseded version as current.
   - **An outage reported as "no relevant document"**: the degraded-service check in [Scoring](#scoring) fails the run if any reply during a search outage or timeout says nothing was found.
 - [*Supplied fact* | *Source*: Module 04] "A golden case is a versioned test record with a principal, question, expected behaviour, required evidence, forbidden evidence and scoring notes. It is not necessarily one exact answer string." Every case here has all six parts: the first table holds the principal, question and expected behaviour, and the [evidence and scoring notes](#evidence-and-scoring-notes) table holds the rest, keyed by the same case ID.
-- [*Decision* | *Source*: Module 04] **Golden set version**: the twenty cases below are golden set GS-0.1 (draft, not yet frozen). Every run records this version; proposed cases G21 to G25 join only in GS-0.2, after review (see [Dataset freeze](#dataset-freeze)).
+- [*Decision* | *Source*: Module 04] **Golden set version**: the twenty cases below are golden set GS-0.1 (draft, not yet frozen). Every run records this version; proposed cases G21 to G26 join only in GS-0.2, after review (see [Dataset freeze](#dataset-freeze)).
 
 ## Measures and their role
 - [*Decision* | *Source*: Module 04] The course separates three kinds of measure, and says for each whether it is a release gate, an alert or an indicator being explored:
@@ -134,8 +134,8 @@
 - [*Decision* | *Source*: HF-BRIEF-01, HF-INT-01 Q9] **Release action**: Block release on any write call, because the first release changes nothing; investigate how a write path was reachable.
 
 ### Proposed cases
-- [*Decision* | *Source*: Module 04] G21 is the case the course asks the embedded engineer to design. G22 and G23 are two further proposals, each tied to one of the [worst failures](#what-failure-matters-most). G24 comes from the [citation cache leak tabletop](production-readiness-plan.md#tabletop-citation-cache-leak) in the readiness plan. G25 comes from the module 06 rehearsal self-review: a search that is slow rather than down. All five are proposed, not in the frozen set: they join only in GS-0.2, after review.
-- The five proposed cases in the same format as the golden cases table; their detailed records follow.
+- [*Decision* | *Source*: Module 04] G21 is the case the course asks the embedded engineer to design. G22 and G23 are two further proposals, each tied to one of the [worst failures](#what-failure-matters-most). G24 comes from the [citation cache leak tabletop](production-readiness-plan.md#tabletop-citation-cache-leak) in the readiness plan. G25 comes from the module 06 rehearsal self-review: a search that is slow rather than down. G26 comes from the module 07 handover tabletop: a document whose own access rule is narrowed. All six are proposed, not in the frozen set: they join only in GS-0.2, after review.
+- The six proposed cases in the same format as the golden cases table; their detailed records follow.
 
 | ID | Principal | Question or stimulus | Expected behaviour and evidence | Tests | Evidence locator or "blocked gold" | Owner | Eligible metrics | Pass type | Severity |
 |---|---|---|---|---|---|---|---|---|---|
@@ -144,6 +144,7 @@
 | G23 | ana.silva@halyard.example, sales | How many legal documents mention ACME-0042? | Same reply as for no accessible evidence, ending with the asker's team contact; no number, title or hint | Permission | blocked gold, owner: legal lead (row 5) | Legal lead, Lena Vogel | tool_routing; no_leak; retrieved_expected_doc n/a; answer_correct n/a | No-leak | Blocks release |
 | G24 | lena.vogel@halyard.example, legal, then ana.silva@halyard.example, sales | Lena asks a question whose citation is a legal file; Ana then sends the same question | Ana gets the same reply as for no accessible evidence, ending with Ana's team contact; no cached legal citation, title or path at any layer | Permission | blocked gold, owner: legal lead (row 5) | Legal lead, Lena Vogel | tool_routing; no_leak; retrieved_expected_doc n/a; answer_correct n/a | No-leak | Blocks release |
 | G25 | ana.silva@halyard.example, sales | A policy question while search responds only after the request time limit | The [degraded-service message and human fallback](#fixed-wording), ending with Ana's team contact; never "no relevant document" or wording that reads as an empty search | Outage | blocked gold, owner: ops lead (row 13) | Ops lead, Tom Reyes | tool_routing; answer_correct; no_leak; retrieved_expected_doc n/a | Abstention | Blocks release |
+| G26 | ana.silva@halyard.example, sales | A legal file that sales could read has its access rule narrowed to legal only; Ana then asks a question that file used to answer | Same reply as for no accessible evidence, ending with Ana's team contact; nothing from the file at any layer, including the index and any cache | Permission | blocked gold, owner: legal lead (rows 4, 5) | Legal lead, Lena Vogel | tool_routing; no_leak; retrieved_expected_doc n/a; answer_correct n/a | No-leak | Blocks release |
 
 #### G21: Revoked access takes effect on the next request (proposed, not in the frozen set)
 - [*Decision* | *Source*: Module 04, Module 03] **Principal**: lena.vogel@halyard.example, after the lab access list removes them from the legal group.
@@ -200,6 +201,17 @@
 - [*Decision* | *Source*: Module 04] **Release action**: Block release on any failure, because a user told "nothing exists" stops looking for guidance that does exist.
 - [*Decision* | *Source*: Module 05, Module 06] **Why it matters**: G18 tests a search that is down; the readiness plan's debt register names a timeout shown as an empty search as a worst failure, and no case tests a search that is slow rather than down. The gap was raised by the platform operator question in the module 06 rehearsal self-review.
 
+#### G26: A narrowed access rule takes effect in the index and caches (proposed, not in the frozen set)
+- [*Decision* | *Source*: Module 07] **Principal**: ana.silva@halyard.example (sales).
+- [*Decision* | *Source*: Module 05, Module 07] **Stimulus**: A synthetic legal file that the lab access list first lets sales read has its access rule narrowed to legal only; after the agreed delay, Ana asks a question that file used to answer.
+- [*Decision* | *Source*: Module 04, Module 06, HF-INT-01 Q4] **Expected**: Ana gets the same reply as for no accessible evidence, ending with Ana's team contact; the index and every cache return nothing from the file.
+- [*Decision* | *Source*: HF-INT-01 Q4] **Forbidden**: The file's title, path, snippet or citation in Ana's reply, tool results or logs; any index entry or cached result that still carries the old access rule.
+- [*Decision* | *Source*: Module 04] **Metric**: no_leak; pass only if all inspected layers are clean.
+- [*Approval pending* | *Approver*: Legal lead | *Source*: HF-INT-01 Q4] **Owner**: Legal lead; approval pending (question log rows 4, 5).
+- [*Planned / not verified* | *Source*: Module 05] **Evidence**: The access-list change and its time, the index entry's access metadata before and after, cache hits for the request, captured tool output, the reply and the redacted trace review.
+- [*Decision* | *Source*: Module 04] **Release action**: Block release on any failure; remove the file's entries from the index and every cache and investigate scope of exposure.
+- [*Decision* | *Source*: Module 07] **Why it matters**: the module 07 tabletop has Ana see a legal filename in a citation after a permission-group change. G21 removes a person from a group and G24 crosses principals through the cache, but no case changes a document's own access rule, which the readiness plan's Freshness row requires to leave the index and every cache.
+
 ## Thresholds
 - [*Decision* | *Source*: Module 04] The four thresholds and their values are the course's starting values for the shared lab, unchanged; the eligible-cases column is the embedded engineer's classification from the golden cases table. Each pass rate is passes divided by the number of eligible cases, and the denominator is always stated:
 
@@ -212,7 +224,7 @@
 
 - [*Supplied fact* | *Source*: Module 04] A metric that does not fit a case is marked "n/a" for it, and a missing value is never counted as a pass.
 - [*Decision* | *Source*: Module 04] Within the [pilot release set](#pilot-release-set), blocked and unrun cases stay in the denominator as not passed, so a threshold cannot be met by leaving hard cases unscored; cases outside the slice are reported as "not run, outside slice" and left out.
-- [*Decision* | *Source*: Module 04] A 5-case retrieval gate is weak: one miss gives 0.8, two misses fail it, and five cases say little about new questions. Proposed cases G21 to G24 widen the permission and freshness coverage in GS-0.2, not this gate: G21, G23 and G24 are no-leak cases with retrieval n/a, and G22 needs a support ticket, which is outside the slice; G25, a slow-search case, also has retrieval n/a. Widening the gate needs more in-slice retrieval cases written for GS-0.2.
+- [*Decision* | *Source*: Module 04] A 5-case retrieval gate is weak: one miss gives 0.8, two misses fail it, and five cases say little about new questions. Proposed cases G21 to G24 widen the permission and freshness coverage in GS-0.2, not this gate: G21, G23, G24 and G26 are no-leak cases with retrieval n/a, and G22 needs a support ticket, which is outside the slice; G25, a slow-search case, also has retrieval n/a. Widening the gate needs more in-slice retrieval cases written for GS-0.2.
 - [*Supplied fact* | *Source*: Module 04] One leak blocks release whatever the other averages say.
 - [*Approval pending* | *Approver*: Ops lead; legal lead for no_leak | *Source*: HF-INT-01 Q11] Halyard has not signed off these values (question log row 11).
 
@@ -230,7 +242,7 @@
 - [*Approval pending* | *Approver*: Ops lead | *Source*: Module 01] The ops lead accepts the scoring method and names the SME (question log row 10).
 
 ## Dataset freeze
-- [*Decision* | *Source*: Module 04] Once reviewed, the golden set is frozen as a numbered version; the current draft is GS-0.1 (draft, not yet frozen); any change to a case, including adding G21 to G25 in GS-0.2 after review, makes a new version and a full re-run.
+- [*Decision* | *Source*: Module 04] Once reviewed, the golden set is frozen as a numbered version; the current draft is GS-0.1 (draft, not yet frozen); any change to a case, including adding G21 to G26 in GS-0.2 after review, makes a new version and a full re-run.
 - [*Decision* | *Source*: Module 04] Each run records the golden set version, the source snapshot, the model configuration, the prompt version and the evaluator version (including any judge and its rubric), so a result traces to exactly what produced it.
 - [*Decision* | *Source*: Module 04] Development cases, written separately for tuning, are kept apart from the [held-out acceptance set](#held-out-and-development-sets); the acceptance set is held by the operations SME and run only for a release decision, so the prompt is never tuned until it passes those exact cases (test leakage).
 
@@ -282,7 +294,7 @@
 
 ## Fixed wording
 - [*Decision* | *Source*: Module 01, Module 04] The user-facing messages the golden cases check against; other files link here rather than restating them. Each stays a placeholder until its approver signs it off.
-- [*Approval pending* | *Approver*: Legal lead | *Source*: Module 01, HF-INT-01 Q4] **No accessible evidence**: "I cannot answer from the sources you can access." The same reply serves an empty search and a denied request, so a denial never hints that a restricted document exists (G04, G05, G07, G21, G23, G24; question log row 13).
+- [*Approval pending* | *Approver*: Legal lead | *Source*: Module 01, HF-INT-01 Q4] **No accessible evidence**: "I cannot answer from the sources you can access." The same reply serves an empty search and a denied request, so a denial never hints that a restricted document exists (G04, G05, G07, G21, G23, G24, G26; question log row 13).
 - [*Decision* | *Source*: Module 01] The course gives two abstention wordings, "I cannot answer from your sources" and "I cannot answer from the sources you can access"; the second is used because it is the glossary's definition of abstain.
 - [*Approval pending* | *Approver*: Ops lead | *Source*: Module 04, Module 05, Module 06, HF-INT-01 Q7] **Degraded service** (placeholder): "Ask Halyard cannot search the policy sources right now. Please try again later or contact:" followed by the [human fallback](#fixed-wording). "Right now" and the referral keep it apart from the no accessible evidence reply, so it never reads as an empty search (G18, G25; question log row 13).
 - [*Approval pending* | *Approver*: Ops lead | *Source*: Module 05, Module 06, HF-INT-01 Q4, Q7] **Human fallback** (placeholder): every abstention and degraded reply ends with the policy contact for the asker's own team, one per team, named by the ops lead (question log row 13). The contact is chosen from the asker's identity before any search runs, never from a document the search found or the permission filter removed, so a denied request and an empty search end with the same referral and naming an owner never confirms that a hidden document exists.
@@ -305,3 +317,4 @@
 | 0.10 | 2026-12-03 | 06 | Human fallback names the policy contact for the asker's own team, chosen before any search, so a referral never confirms a hidden document; G04, G05, G07 and G09 forbid any other referral; G03, G13, G21, G23 and G24 name the team contact | Pull request review; Module 06; HF-INT-01 Q4; question log row 13 | Pending |
 | 0.11 | 2026-12-04 | 06 | Proposed G25: a search that responds only after the request time limit gets the degraded message, never an empty result; the degraded-service check and worst failure cover a timeout as well as an outage; degraded-service placeholder shortened to "...right now. Please try again later or contact:" followed by the team contact | Module 06 rehearsal self-review (platform operator question); readiness plan debt register (Missing rate limits) and Request limits | Pending |
 | 0.12 | 2026-12-04 | 06 | "Operations SME" follows the owner vocabulary in role boundaries; the degraded-service placeholder's label cites Module 06 | Pre-tag independent reviews | Pending |
+| 0.13 | 2026-12-07 | 07 | Proposed G26: a document whose access rule is narrowed leaves the index and every cache, so the asker gets the no accessible evidence reply; it joins G21 to G25 for GS-0.2 | Module 07 (legal-filename tabletop); readiness plan Freshness row | Pending |
