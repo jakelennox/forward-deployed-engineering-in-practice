@@ -63,6 +63,16 @@ Key terms defined by the course, copied verbatim from the course text saved loca
 | Throughput | How many requests can be served in a given time |
 | Lexical search | Matching exact words or codes |
 | Limitation | A stated constraint with user impact, mitigation, owner and removal condition |
+| Handover | The receiving team can operate the service and knows what it is accepting |
+| Runbook | Step-by-step actions for an operator when something goes wrong |
+| Duty role | Whoever is on call, named as a role with a backup |
+| Containment | Stopping harm from spreading before fixing the cause |
+| Quarantine | Isolating suspect source or index data |
+| Cache invalidation | Discarding saved results so stale or unsafe copies are not served |
+| Connector checkpoint | The bookmark recording how far a source copy got |
+| Queue backlog | Work arriving faster than it is processed |
+| Model regression | Behaviour getting worse after a change |
+| Eval manifest | The record of which eval set and versions produced a result |
 
 ## Terms defined in the course text
 

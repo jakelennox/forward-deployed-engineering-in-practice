@@ -8,7 +8,7 @@ This course produces Markdown documents, plus small helper scripts committed nex
 
 ## Review index
 
-Each module's documents and the evidence file for each exercise. Check out the matching tag (`module-01`, `module-02`, `module-03`, `module-04`, `module-05`, `module-06`) to review a module as submitted.
+Each module's documents and the evidence file for each exercise. Check out the matching tag (`module-01`, `module-02`, `module-03`, `module-04`, `module-05`, `module-06`, `module-07`) to review a module as submitted; the `module-07` tag exists once module 07 is complete.
 
 | Module | Exercise | Document | Evidence | Status | Changes |
 |---|---|---|---|---|---|
@@ -25,7 +25,7 @@ Each module's documents and the evidence file for each exercise. Check out the m
 | 06 | Write and rehearse the demo | [Demo script](docs/demo-script.md) | [write-and-rehearse-the-demo.md](docs/06-demos-trade-offs-and-expectations/write-and-rehearse-the-demo.md) | Draft v0.11, storyboard only; rehearsed as a self-review (9:30, three questions); sponsor decision pending | [module-05 to module-06](https://github.com/jakelennox/forward-deployed-engineering-in-practice/compare/module-05...module-06) |
 | 06 | Communicate limits and negotiate scope | [Limitations statement](docs/limitations-statement.md); scope response and decision note in the evidence | [communicate-limits-and-negotiate-scope.md](docs/06-demos-trade-offs-and-expectations/communicate-limits-and-negotiate-scope.md) | Draft v0.6, approvals pending; option 1 recommended, sponsor decision pending | [module-05 to module-06](https://github.com/jakelennox/forward-deployed-engineering-in-practice/compare/module-05...module-06) |
 
-Reference documents, updated each module: [Business context](docs/business-context.md) (v0.10), [glossary](docs/glossary.md), [evidence labels](docs/evidence-labels.md); [evidence template](docs/evidence-template.md). Check script, run before every tag: [halyard_checks.py](docs/checks/halyard_checks.py) (read-only consistency checks for versions, links, citations, labels, writing rules and eval-plan denominators).
+Reference documents, updated each module: [Business context](docs/business-context.md) (v0.11), [glossary](docs/glossary.md), [evidence labels](docs/evidence-labels.md); [evidence template](docs/evidence-template.md). Check script, run before every tag: [halyard_checks.py](docs/checks/halyard_checks.py) (read-only consistency checks for versions, links, citations, labels, writing rules and eval-plan denominators).
 
 ## Repository conventions
 

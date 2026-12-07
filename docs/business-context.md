@@ -1,6 +1,6 @@
 # Halyard Freight business context
 
-**Version**: 0.10 draft, 2026-12-02; each change is listed in the [change log](#change-log).
+**Version**: 0.11 draft, 2026-12-07; each change is listed in the [change log](#change-log).
 
 Supplied facts about the fictional client, collected from the course text saved locally in `docs/sources/` (gitignored). Lines taken from the client brief or the interview cite its document ID (HF-BRIEF-01, HF-INT-01). Only course-supplied context goes here; the engineer's own assumptions stay in the artefacts that make them. Duplicate or contradictory context is listed under [Open conflicts](#open-conflicts) for the engineer to resolve, not silently merged.
 
@@ -75,6 +75,10 @@ Supplied facts about the fictional client, collected from the course text saved 
 - **Production identity**: comes from verified enterprise SSO (single sign-on, the company login) or a trusted gateway, which issues a login token. The token's issuer, audience and expiry are checked and the user is mapped to their teams; a missing identity or a failed group lookup fails closed.
 - **Search chokepoint**: every search goes through one function, `searchChunks(principal, query, options)` in `src/kb/search.ts`; the permission filter sits in the same SQL query as the search, in its WHERE clause, so forbidden passages are never returned. Every route and tool must use it, and raw document access, caches, citations and logs follow the same permission rules.
 - **Text and tools**: text inside documents is data, never instructions; tools are read-only at first, limited by tool permissions and input checks whatever the model outputs.
+- **First policy pilot**: read-only, permission-aware and grounded in approved evidence.
+- **Two doors**: the HTTP API and the MCP server are two doors to the same permission boundary; they follow the same rules.
+- **Configuration set**: the service is recorded as one versioned set of eight items: application commit, prompt version, model identifier, embedding configuration, source snapshot, index version, permission mapping and eval manifest. Rolling back the model alone may not restore earlier behaviour if the prompt or index also changed.
+- **Operators and confidential text**: operators work from request IDs and redacted traces, and never paste confidential user text into public issue trackers or hosted tools.
 - **Hosted provider**: needs explicit egress, retention and contract review; local-first reduces that risk but does not remove all risk. Source credentials and confidential traces must not leave the approved environment.
 
 ## Decision rights stated by the course
@@ -84,15 +88,21 @@ Supplied facts about the fictional client, collected from the course text saved 
 - The embedded engineer's part is to prove that the access rules are enforced on every search.
 - Recovery time and recovery point objectives stay proposals until the platform owner approves them.
 - Each monitored signal needs a named duty role and escalation route; "the AI team" is not an owner.
+- If the platform team has not agreed to operate the service, operational ownership is a release blocker, even when every technical test passes.
+- Acceptance is a set of separate decisions: business workflow accepted, source authority accepted, security boundary reviewed, operations ownership acknowledged, recovery rehearsed and known limitations understood. A pending signature stays pending.
+- After a suspected permission leak, service returns only after deterministic boundary checks pass and the agreed incident review is done.
+- Expansion does not mean ingesting every folder or switching on write actions; if the first pilot did not improve matched-task outcomes, investigate or stop before scaling.
+- Changing shipments is a separate high-risk workflow that needs authorisation, audit and human control.
 
 ## Open conflicts
 
 - **Who sets the access rules**: the course's decision rights say customer security approves source access; the legal lead says they set the access and data-transfer boundary. Both are kept. The artefacts assume the legal lead, Lena Vogel, is customer security until the sponsor confirms (question log row 5). (HF-INT-01 Q4)
+- **Two doors and the first slice**: the course describes the HTTP API and the MCP server as two doors to the same permission boundary when describing the service to hand over, while the client brief lists both as part of the full product the sponsor imagines, not the first slice. Read as a rule, any door added later calls the same permission check; read as scope, both doors are in the first pilot. The artefacts use the first reading and keep both doors out of the first pilot until the sponsor decides otherwise. (HF-BRIEF-01)
 - **No named security role**: the course names "customer security" as a decision-maker, but no course source names a security person, team or title, and the course's list of people names none.
 
 ## Change log
 
-Rebuilt from the git history: one row per commit that changed this file, oldest first. Versions stay below 1.0 while nothing is approved, and no version below is approved.
+Versions stay below 1.0 while nothing is approved, and no version below is approved.
 
 | Version | Date | Change | Based on | Approval |
 |---|---|---|---|---|
@@ -106,3 +116,4 @@ Rebuilt from the git history: one row per commit that changed this file, oldest 
 | 0.8 | 2026-12-01 | Worst failures moved into Goal as one line, next to the properties they break | Pull request review | Pending |
 | 0.9 | 2026-12-02 | Production facts added: first release and north star, lab identity header, production identity, search chokepoint, text and tools, hosted provider review, recovery approval and signal owners | Course text | Pending |
 | 0.10 | 2026-12-02 | Demo and scope facts added: the expanded-pilot challenge, one message for missing and denied evidence, outage is not absence, ticket-model work as later scope, and a demo never changes an acceptance threshold | Course text | Pending |
+| 0.11 | 2026-12-07 | Handover facts added: first policy pilot, two doors to one permission boundary, the eight-item configuration set, operators and confidential text, operational ownership as a release blocker, separate acceptance decisions, leak reopening, expansion and shipment changes; open conflict on the two doors | Course text | Pending |

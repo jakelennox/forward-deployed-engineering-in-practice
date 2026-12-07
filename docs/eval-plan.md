@@ -289,7 +289,7 @@
 
 ## Change log
 
-- One row per commit that changed this file, oldest first. Versions stay below 1.0 while nothing is approved, and no version below is approved.
+- Versions stay below 1.0 while nothing is approved, and no version below is approved.
 
 | Version | Date | Module | Change | Based on | Approval |
 |---|---|---|---|---|---|
