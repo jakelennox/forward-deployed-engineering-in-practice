@@ -1,12 +1,12 @@
 # Ask Halyard handover pack
 
-- **Version**: 0.1 draft, 2026-12-07; each change is listed in the [change log](#change-log).
+- **Version**: 0.2 draft, 2026-12-07; each change is listed in the [change log](#change-log).
 - **At a glance**: what is being handed over, who would own it and what is still unaccepted.
   - **Purpose**: describes the planned service, its configuration set, the owners and coverage of each responsibility, the open risks and the acceptance decisions, so a receiving team can operate it without the embedded engineer.
   - **Decision needed**: the platform team agrees to operate the service and names a duty role with a backup (question log row 9); each acceptance decision below is signed by its accountable role; no date is set.
   - **Status**: Planned service, tabletop evidence only
   - **Top open rows**: 1 (pilot SOP approver), 5 (who approves source access and checks the legal lead independently), 9 (operating team), 19 (recovery targets), 22 (secrets).
-  - **Changed in this version**: first version.
+  - **Changed in this version**: link to the expansion recommendation added.
   - **Handover reader**: the operating team that would run Ask Halyard, and the sponsor deciding what to accept.
 - This pack is the operator's starting point. It links the earlier artefacts rather than restating them; the step-by-step responses to incidents are in the [runbook](runbook.md). Terms are in the [glossary](glossary.md); open questions are tracked by row number in the [question log](discovery-question-log.md).
 - [*Planned / not verified* | *Source*: Module 07] Nothing described here has been built, deployed or run. Every identifier below reads "Planned", and the only rehearsal is a paper walk-through, recorded in the [exercise evidence](07-handover-operations-and-expansion/build-and-rehearse-the-handover-pack.md#results).
@@ -56,6 +56,7 @@
 - [Demo script](demo-script.md): the sponsor demo and its stop condition.
 - [Limitations statement](limitations-statement.md): what the first slice will not do and what removes each limit.
 - [Runbook](runbook.md): the five incident scenarios.
+- [Expansion recommendation](expansion-recommendation.md): the slice proposed after the pilot, with its stop rule.
 
 ## Responsibilities and coverage
 
@@ -123,3 +124,4 @@
 | Version | Date | Module | Change | Based on | Approval |
 |---|---|---|---|---|---|
 | 0.1 | 2026-12-07 | 07 | First version: service description, eight-item configuration set with the rollback set, secrets, linked artefacts, responsibilities with backups and coverage, open risks and seven acceptance decisions | Module 07; HF-INT-01 Q10; question log rows 1 to 24; readiness plan v0.11 | Pending |
+| 0.2 | 2026-12-07 | 07 | Linked artefacts: the expansion recommendation added | Module 07; expansion recommendation v0.1 | Pending |
