@@ -1,13 +1,13 @@
 # Ask Halyard production readiness plan
 
-- **Version**: 0.11 draft, 2026-12-07; each change is listed in the [change log](#change-log).
-- **At a glance**: what must be true before each release stage, and who decides.
-  - **Purpose**: the prototype debt, readiness controls, staged release and rollbacks that take Ask Halyard from prototype to production.
-  - **Decision needed**: the ops lead, Tom Reyes, approves each stage from 2 onwards; the legal lead, Lena Vogel, approves the data flow (question log row 8) and signs the boundary tests; the platform team lead (to confirm) agrees to operate the service (row 9); no date is set.
-  - **Status**: draft; no control verified; no stage approved or entered.
-  - **Top blockers**: approval of the pilot SOP version (row 1); who approves source access and checks the legal lead independently (row 5); the data flow approval (row 8); which team makes production changes (row 20).
-  - **Changed in this version**: operational ownership blocks the pilot (module 07); stage 3 needs the platform team's agreement and a duty role with a backup; the restore re-applies the approved-version list; concentration lines for the ops lead and the platform team lead; stage approvals named acceptance of production use.
-  - **Handover reader**: the operating team and the next engineer running a stage gate.
+- v0.11, Draft
+
+## Summary
+- **Purpose**: the prototype debt, readiness controls, staged release and rollbacks that take Ask Halyard from prototype to production.
+- **Decision needed**: the ops lead, Tom Reyes, approves each stage from 2 onwards; the legal lead, Lena Vogel, approves the data flow (question log row 8) and signs the boundary tests; the platform team lead (to confirm) agrees to operate the service (row 9); no deadline has been agreed yet.
+- **Status**: draft; no control verified; no stage approved or entered.
+- **Top blockers**: approval of the pilot SOP version (row 1); who approves source access and checks the legal lead independently (row 5); the data flow approval (row 8); which team makes production changes (row 20).
+- **Handover reader**: the operating team and the next engineer running a stage gate.
 
 - This plan lists the questions a release of Ask Halyard must answer before it reaches real staff, and who answers each one. It is a release-readiness review extended for an AI assistant: the shortcuts a prototype may take, the evidence each area of the service needs, and the order in which that evidence is proved. Terms are in the [glossary](glossary.md); open questions are tracked by row number in the [question log](discovery-question-log.md).
 - [*Supplied fact* | *Source*: Module 05] The first release is still the approved policy workflow: approved source, ingestion, retrieval, grounded answer and a monitored user workflow. CRM tools, ticket summaries, the MCP server and the HTTP API are part of the north star, not of this release.
@@ -95,8 +95,6 @@
 - [*Decision* | *Source*: Module 05] **Outcome**: no-go until the re-test passes and the legal lead signs off.
 
 ## Change log
-
-- Versions stay below 1.0 while nothing is approved, and no version below is approved.
 
 | Version | Date | Module | Change | Based on | Approval |
 |---|---|---|---|---|---|

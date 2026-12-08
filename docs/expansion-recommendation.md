@@ -1,13 +1,13 @@
 # Ask Halyard expansion recommendation
 
-- **Version**: 0.1 draft, 2026-12-07; each change is listed in the [change log](#change-log).
-- **At a glance**: which slice to try after the first policy pilot, and when to stop.
-  - **Purpose**: compares five candidate slices on user value, evidence readiness, permission complexity, operating cost and reversibility, and recommends one bounded experiment.
-  - **Decision needed**: the sponsor approves the experiment once the first pilot exits stage 3; the ops lead, Tom Reyes, names an owner for each added policy (question log row 2); no date is set.
-  - **Status**: Recommendation only; nothing is built, and the first pilot has not run.
-  - **Top open rows**: 2 (owner per policy), 10 (baseline), 11 (pass thresholds), 17 (files more restricted than their folder); the pilot's own blockers come first (see [Links to the problem and blockers](#links-to-the-problem-and-blockers)).
-  - **Changed in this version**: first version.
-  - **Handover reader**: the sponsor deciding what comes after the pilot, and the ops lead as source authority.
+- v0.1, Draft
+
+## Summary
+- **Purpose**: compares five candidate slices on user value, evidence readiness, permission complexity, operating cost and reversibility, and recommends one bounded experiment.
+- **Decision needed**: the sponsor approves the experiment once the first pilot exits stage 3; the ops lead, Tom Reyes, names an owner for each added policy (question log row 2); no deadline has been agreed yet.
+- **Status**: Recommendation only; nothing is built, and the first pilot has not run.
+- **Open questions**: [question log](discovery-question-log.md) rows 2 (owner per policy), 10 (baseline), 11 (pass thresholds), 17 (files more restricted than their folder); the pilot's own blockers come first (see [Links to the problem and blockers](#links-to-the-problem-and-blockers)).
+- **Handover reader**: the sponsor deciding what comes after the pilot, and the ops lead as source authority.
 - Terms are in the [glossary](glossary.md); open questions are tracked by row number in the [question log](discovery-question-log.md).
 - [*Supplied fact* | *Source*: Module 07] Expansion does not mean ingesting every folder or switching on write actions. If the first pilot did not improve matched-task outcomes, the team investigates or stops before scaling.
 - [*Decision* | *Source*: Module 07] **Assume no new access approvals**: the comparison counts as ready only what the approvals already planned for the pilot allow. A candidate that needs a new access approval is not recommended now.
@@ -52,8 +52,6 @@
 - [*Decision* | *Source*: Module 07] **Evidence first**: the recommendation stands only if the first pilot improves matched-task outcomes; the [exercise evidence](07-handover-operations-and-expansion/recommend-evidence-led-expansion.md#observations) names the result that would withdraw it.
 
 ## Change log
-
-- Versions stay below 1.0 while nothing is approved, and no version below is approved.
 
 | Version | Date | Module | Change | Based on | Approval |
 |---|---|---|---|---|---|

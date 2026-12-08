@@ -1,13 +1,13 @@
 # Ask Halyard decomposition memo
 
-- **Version**: 0.8 draft, 2026-12-03; each change is listed in the [change log](#change-log).
-- **At a glance**: the one decision this memo asks for and what holds it up.
-  - **Purpose**: splits the sponsor's large request into small work packages and asks for one approval now.
-  - **Decision needed**: the sponsor approves the timeboxed feasibility spike in [Decision requested](#decision-requested); no date is set.
-  - **Status**: draft; nothing approved.
-  - **Top blockers**: written approval of the pilot SOP version (WP1, question log row 1); who approves source access (WP2, row 5); the legal lead's signed access matrix (WP3); all in the [register](#blocker-and-risk-register).
-  - **Changed in this version**: the storyboard abstention names the asker's team contact.
-  - **Handover reader**: the next engineer planning the spike, or the sponsor deciding on it.
+- v0.8, Draft
+
+## Summary
+- **Purpose**: splits the sponsor's large request into small work packages and asks for one approval now.
+- **Decision needed**: the sponsor approves the timeboxed feasibility spike in [Decision requested](#decision-requested); no deadline has been agreed yet.
+- **Status**: draft; nothing approved.
+- **Top blockers**: written approval of the pilot SOP version (WP1, question log row 1); who approves source access (WP2, row 5); the legal lead's signed access matrix (WP3); all in the [register](#blocker-and-risk-register).
+- **Handover reader**: the next engineer planning the spike, or the sponsor deciding on it.
 
 - This memo breaks the sponsor's large request (an assistant, an HTTP API, an MCP server and a later ticket summariser) into small pieces of work that can each be approved, and asks for one approval now. Detail on every data source is in the [data inventory](data-inventory.md); open questions are tracked by row number in the [question log](discovery-question-log.md); terms are in the [glossary](glossary.md).
 - [*Approval pending* | *Approver*: Sponsor | *Source*: HF-BRIEF-01] Nothing in this memo is approved. Approving the spike approves no pilot, production date, budget or service-level objective.
@@ -137,8 +137,6 @@ flowchart LR
 - [*Decision* | *Source*: HF-BRIEF-01, HF-INT-01 Q6] **Message to the sponsor (draft)**: "Friday will show the answer flow on a labelled synthetic SOP and the permission tests planned on lab data. The approved SOP's page text does not extract reliably and the ops lead is away, so no answer from it will be shown. Please approve the spike, including a fix for that SOP, with the ops lead's sign-off as its first step."
 
 ## Change log
-
-- Versions stay below 1.0 while nothing is approved, and no version below is approved.
 
 | Version | Date | Module | Change | Based on | Approval |
 |---|---|---|---|---|---|

@@ -1,13 +1,13 @@
 # Ask Halyard discovery canvas
 
-- **Version**: 0.11 draft, 2026-12-04; each change is listed in the [change log](#change-log).
-- **At a glance**: what discovery found and what the sponsor must decide.
-  - **Purpose**: one page of what discovery found about Halyard's problem, how each point is known, and the first slice it recommends.
-  - **Decision needed**: the sponsor approves the first slice in [First slice and exclusions](#first-slice-and-exclusions); the ops lead, Tom Reyes, approves the baseline method (question log row 10); no date is set.
-  - **Status**: draft; sponsor approval pending.
-  - **Top open rows**: 1 (pilot SOP approver), 5 (source access approver), 7 (how accounts link to rate cards and contracts), 10 (baseline).
-  - **Changed in this version**: the scope recommendation's team-contact rule cites Module 06 and HF-INT-01 Q4.
-  - **Handover reader**: the sponsor, and the next engineer picking up discovery.
+- v0.11, Draft
+
+## Summary
+- **Purpose**: one page of what discovery found about Halyard's problem, how each point is known, and the first slice it recommends.
+- **Decision needed**: the sponsor approves the first slice in [First slice and exclusions](#first-slice-and-exclusions); the ops lead, Tom Reyes, approves the baseline method (question log row 10); no deadline has been agreed yet.
+- **Status**: draft; sponsor approval pending.
+- **Open questions**: [question log](discovery-question-log.md) rows 1 (pilot SOP approver), 5 (source access approver), 7 (how accounts link to rate cards and contracts), 10 (baseline).
+- **Handover reader**: the sponsor, and the next engineer picking up discovery.
 
 - This canvas gathers, on one page, what discovery found about Halyard's problem and how each point is known. Every claim starts with an evidence label and its source ([evidence-labels.md](evidence-labels.md)); "Conflict" lines show where two sources disagree and are kept visible on purpose. Terms are in the [glossary](glossary.md), and open questions are tracked by row number in the [question log](discovery-question-log.md).
 
@@ -90,8 +90,6 @@
 - [*Requires customer validation* | *Owner*: Sponsor (rows 12, 14), legal lead and ops lead (row 13) | *Source*: HF-BRIEF-01, Module 02] Scope: the sponsor's authority, the denial wording and any future shipment changes decide release timing, the reply wording and whether a write capability is ever assessed (question log rows 12 to 14).
 
 ## Change log
-
-- Versions stay below 1.0 while nothing is approved, and no version below is approved.
 
 | Version | Date | Module | Change | Based on | Approval |
 |---|---|---|---|---|---|

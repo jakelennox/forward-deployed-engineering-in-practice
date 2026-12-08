@@ -1,13 +1,13 @@
 # Ask Halyard evaluation plan
 
-- **Version**: 0.13 draft, 2026-12-07; each change is listed in the [change log](#change-log).
-- **At a glance**: what this plan decides and what it waits on.
-  - **Purpose**: the test cases, pass rules, thresholds, budgets and fixed user-facing wording that decide whether Ask Halyard may be released.
-  - **Decision needed**: the ops lead, Tom Reyes, approves the expected answers, thresholds and scoring method, and the legal lead, Lena Vogel, signs the legal boundary tests (question log rows 10, 11); the sponsor and the platform team lead (to confirm) approve the budgets; no date is set.
-  - **Status**: draft; nothing approved; every case has blocked gold.
-  - **Top blockers**: no named operations SME (row 10); no signed thresholds (row 11); no approved denial, empty-result or outage wording (row 13).
-  - **Changed in this version**: proposed G26 (a narrowed document access rule) added for GS-0.2.
-  - **Handover reader**: the engineer or operating team running the next release decision.
+- v0.13, Draft
+
+## Summary
+- **Purpose**: the test cases, pass rules, thresholds, budgets and fixed user-facing wording that decide whether Ask Halyard may be released.
+- **Decision needed**: the ops lead, Tom Reyes, approves the expected answers, thresholds and scoring method, and the legal lead, Lena Vogel, signs the legal boundary tests (question log rows 10, 11); the sponsor and the platform team lead (to confirm) approve the budgets; no deadline has been agreed yet.
+- **Status**: draft; nothing approved; every case has blocked gold.
+- **Top blockers**: no named operations SME (row 10); no signed thresholds (row 11); no approved denial, empty-result or outage wording (row 13).
+- **Handover reader**: the engineer or operating team running the next release decision.
 
 - This plan defines what "working" means for Ask Halyard before anything is built: which test cases are run, what makes each one pass, who scores it, and how many passes are enough to release. An eval (evaluation) is "a repeatable set of test questions with expected behaviour, scored as pass rates"; terms are in the [glossary](glossary.md), and open questions are tracked by row number in the [question log](discovery-question-log.md).
 - [*Approval pending* | *Approver*: Ops lead; legal lead for the legal boundary tests | *Source*: HF-INT-01 Q11] Nothing in this plan is approved: no owner has confirmed any expected answer, and no threshold, budget or release rule has been signed off (question log row 11).
@@ -300,8 +300,6 @@
 - [*Approval pending* | *Approver*: Ops lead | *Source*: Module 05, Module 06, HF-INT-01 Q4, Q7] **Human fallback** (placeholder): every abstention and degraded reply ends with the policy contact for the asker's own team, one per team, named by the ops lead (question log row 13). The contact is chosen from the asker's identity before any search runs, never from a document the search found or the permission filter removed, so a denied request and an empty search end with the same referral and naming an owner never confirms that a hidden document exists.
 
 ## Change log
-
-- Versions stay below 1.0 while nothing is approved, and no version below is approved.
 
 | Version | Date | Module | Change | Based on | Approval |
 |---|---|---|---|---|---|

@@ -1,13 +1,13 @@
 # Ask Halyard demo script
 
-- **Version**: 0.11 draft, 2026-12-04; each change is listed in the [change log](#change-log).
-- **At a glance**: a ten-minute storyboard demo that asks the sponsor for one decision.
-  - **Audience**: the sponsor (the operations sponsor, not yet named; question log row 12).
-  - **Decision requested**: approve the timeboxed feasibility spike in the [decomposition memo](decomposition-memo.md#decision-requested); no date is set for the decision.
-  - **Status**: storyboard; nothing is built or running, so every screen, reply and timing below is a mock-up.
-  - **Top blockers**: approval of the pilot SOP version (row 1); who approves source access and checks the legal lead independently (row 5); the legal lead's signed access matrix (WP3 in the [memo](decomposition-memo.md#dependencies-and-owners)); the full list is in the [readiness plan](production-readiness-plan.md#staged-release).
-  - **Changed in this version**: after the rehearsal self-review, segment 4 names the platform duty role and covers a slow search, segment 3's evidence adds log and cache checks, and segment 7 covers a request to widen the scope; segment 4's spoken words follow the shorter degraded message.
-  - **Handover reader**: the next engineer presenting the demo, or a reviewer checking that no mock-up is presented as live.
+- v0.11, Draft
+
+## Summary
+- **Audience**: the sponsor (the operations sponsor, not yet named; question log row 12).
+- **Decision requested**: approve the timeboxed feasibility spike in the [decomposition memo](decomposition-memo.md#decision-requested); no deadline has been agreed yet.
+- **Status**: storyboard; nothing is built or running, so every screen, reply and timing below is a mock-up.
+- **Top blockers**: approval of the pilot SOP version (row 1); who approves source access and checks the legal lead independently (row 5); the legal lead's signed access matrix (WP3 in the [memo](decomposition-memo.md#dependencies-and-owners)); the full list is in the [readiness plan](production-readiness-plan.md#staged-release).
+- **Handover reader**: the next engineer presenting the demo, or a reviewer checking that no mock-up is presented as live.
 
 ## How this script is used
 - **What it is**: the presenter's run sheet for a ten-minute meeting with the sponsor. Each of the seven segments says why it is there, what to show, the exact words to say, what to do if something unexpected appears and the question to ask before moving on.
@@ -110,8 +110,6 @@
 - **If unexpected output appears**: if the sponsor approves more than the spike, such as a pilot date, record only what was approved in writing and say that the rest needs its own evidence and approval. If the sponsor asks to add every team, shipment updates or ticket-model training, give option 1 from the [scope response](06-demos-trade-offs-and-expectations/communicate-limits-and-negotiate-scope.md): keep the date, narrow the scope, keep every gate, and record the request.
 
 ## Change log
-
-- Versions stay below 1.0 while nothing is approved, and no version below is approved.
 
 | Version | Date | Module | Change | Based on | Approval |
 |---|---|---|---|---|---|

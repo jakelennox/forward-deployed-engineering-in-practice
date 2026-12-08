@@ -1,13 +1,13 @@
 # Ask Halyard discovery question log
 
-- **Version**: 0.15 draft, 2026-12-07; each change is listed in the [change log](#change-log).
-- **At a glance**: what is still unknown about Halyard and who can answer it.
-  - **Purpose**: every open unknown, its owner at Halyard, the evidence that would settle it and what happens while it stays open.
-  - **Decision needed**: each row's owner answers it; first the ops lead, Tom Reyes, for rows 1 and 10, and the sponsor for rows 5 and 20, because no release stage past stage 1 starts without them; every date is a proposal in weeks, none agreed.
-  - **Status**: draft; no row answered.
-  - **Top open rows**: 1 (pilot SOP approver), 5 (who approves source access), 8 (data flow), 10 (operations SME and baseline), 20 (which team makes production changes).
-  - **Changed in this version**: row 9 now blocks the pilot; rows 22 to 24 added from the handover pack (secrets, and backups for the ops lead and the platform team lead).
-  - **Handover reader**: the next engineer chasing answers from Halyard's owners.
+- v0.15, Draft
+
+## Summary
+- **Purpose**: every open unknown, its owner at Halyard, the evidence that would settle it and what happens while it stays open.
+- **Decision needed**: each row's owner answers it; first the ops lead, Tom Reyes, for rows 1 and 10, and the sponsor for rows 5 and 20, because no release stage past stage 1 starts without them; every date is a proposal in weeks, none agreed.
+- **Status**: draft; no row answered.
+- **Open questions**: rows 1 (pilot SOP approver), 5 (who approves source access), 8 (data flow), 10 (operations SME and baseline), 20 (which team makes production changes).
+- **Handover reader**: the next engineer chasing answers from Halyard's owners.
 
 - This log lists what discovery has not yet established about Halyard. Each row says who at Halyard can answer it, what evidence would settle it, when the embedded engineer proposes to have it, which decision changes when the answer arrives, and what happens if it is never answered. The [discovery canvas](discovery-canvas.md) summarises rows 1 to 14 under "Questions to validate"; rows 15 to 18 came from the [data inventory](data-inventory.md), which cites each of them; rows 19 to 21 came from the [production readiness plan](production-readiness-plan.md) and its review; rows 22 to 24 came from the [handover pack](handover-pack.md); terms are in the [glossary](glossary.md).
 - [*Decision* | *Source*: Module 02] Every date is the embedded engineer's proposal, counted in weeks from the start of discovery; none has been agreed with Halyard. An owner marked "(to confirm)" is a role the sources do not name, so the role itself is part of the question.
@@ -51,8 +51,6 @@
 3. [*Decision* | *Source*: Module 02, HF-INT-01 Q9] **A separate discovery item**: Shipment changes are opened as their own question, row 14 above, and assessed on their own rather than added to the pilot. Until that work reports, when an answer implies an action, the assistant says so and the person makes the change in the existing system. If the assessment shows value and a safe design, it returns to the sponsor as its own scope proposal, with its own evaluation and security approval.
 
 ## Change log
-
-- Versions stay below 1.0 while nothing is approved, and no version below is approved.
 
 | Version | Date | Module | Change | Based on | Approval |
 |---|---|---|---|---|---|

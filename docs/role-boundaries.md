@@ -1,13 +1,13 @@
 # Ask Halyard role boundaries
 
-- **Version**: 0.13 draft, 2026-12-07; each change is listed in the [change log](#change-log).
-- **At a glance**: Who does the work and who approves it for each activity.
-  - **Purpose**: Separates the doer (responsible) from the approver (accountable) for 5 activities, so nobody approves their own work.
-  - **Decision needed**: The sponsor confirms who approves source access and who checks the legal lead independently (question log row 5), and which team makes production changes (row 20); no date is set.
-  - **Status**: Draft; every row approval pending.
-  - **Top open rows**: 5 (source access approver), 9 (operating team), 20 (customer IT and the platform team).
-  - **Changed in this version**: the acceptance row is named for production use; the owner vocabulary adds the handover roles and backups.
-  - **Handover reader**: Anyone at Halyard or on the next team asking who signs what.
+- v0.13, Draft
+
+## Summary
+- **Purpose**: Separates the doer (responsible) from the approver (accountable) for 5 activities, so nobody approves their own work.
+- **Decision needed**: The sponsor confirms who approves source access and who checks the legal lead independently (question log row 5), and which team makes production changes (row 20); no deadline has been agreed yet.
+- **Status**: Draft; every row approval pending.
+- **Open questions**: [question log](discovery-question-log.md) rows 5 (source access approver), 9 (operating team), 20 (customer IT and the platform team).
+- **Handover reader**: Anyone at Halyard or on the next team asking who signs what.
 - **What this file is**: Who does the work (responsible) and who approves it (accountable) for the 5 activities module 01 names: discovery, source approval, deployment, incident response and acceptance. Labels and sources are explained in [evidence-labels.md](evidence-labels.md).
 - [*Supplied fact* | *Source*: Module 01] **Job titles**: The titles in brackets in the table show who holds each role; a made-up title is allowed, a made-up approval is not.
   - [*Supplied fact* | *Source*: Module 02] The ops lead is Tom Reyes, named in the course's list of Halyard people.
@@ -68,8 +68,6 @@
 [*Approval pending* | *Approver*: Sponsor | *Source*: Module 01] The reduced scope goes to the sponsor for sign-off; nothing is cut silently. If the narrower scope still cannot meet the date, the date moves, not the permission tests.
 
 ## Change log
-
-- **How to read it**: Versions stay below 1.0 while nothing is approved, and no version below is approved.
 
 | Version | Date | Module | Change | Based on | Approval |
 |---|---|---|---|---|---|

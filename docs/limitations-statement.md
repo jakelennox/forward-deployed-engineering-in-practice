@@ -1,13 +1,13 @@
 # Ask Halyard limitations statement
 
-- **Version**: 0.6 draft, 2026-12-04; each change is listed in the [change log](#change-log).
-- **At a glance**: what Ask Halyard will not do in the first slice, and what removes each limit.
-  - **Purpose**: ten concrete limitations, each with its effect on a user, how that effect is reduced, who owns it and what would remove it.
-  - **Decision needed**: the sponsor accepts these limits as the terms of the spike and any pilot that follows; the ops lead, Tom Reyes, and the legal lead, Lena Vogel, approve the wording users see (question log row 13); no date is set.
-  - **Status**: draft; nothing built, so every limit is stated from the plan, not observed.
-  - **Top open rows**: 1 (pilot SOP approver), 3 (how fast an old version must stop being cited), 4 (production identity), 13 (user-facing wording), 21 (staff numbers and question volume).
-  - **Changed in this version**: the degraded service row gives a removal condition; the operations SME follows the owner vocabulary.
-  - **Handover reader**: anyone explaining Ask Halyard to its users, or the team deciding which limit to lift next.
+- v0.6, Draft
+
+## Summary
+- **Purpose**: ten concrete limitations, each with its effect on a user, how that effect is reduced, who owns it and what would remove it.
+- **Decision needed**: the sponsor accepts these limits as the terms of the spike and any pilot that follows; the ops lead, Tom Reyes, and the legal lead, Lena Vogel, approve the wording users see (question log row 13); no deadline has been agreed yet.
+- **Status**: draft; nothing built, so every limit is stated from the plan, not observed.
+- **Open questions**: [question log](discovery-question-log.md) rows 1 (pilot SOP approver), 3 (how fast an old version must stop being cited), 4 (production identity), 13 (user-facing wording), 21 (staff numbers and question volume).
+- **Handover reader**: anyone explaining Ask Halyard to its users, or the team deciding which limit to lift next.
 
 - [*Supplied fact* | *Source*: Module 06] "AI can be wrong" helps nobody. A usable limitation is concrete and names the user impact, the mitigation, the owner and the condition for removing it.
 - [*Decision* | *Source*: Module 06] The first row is the course's starter, made specific to the first slice; the others cover the course's list: refresh interval, supported formats, excluded legal advice, read-only tools, unresolved production identity, lab load limits, expected abstention and human review, plus degraded service, which users meet as a separate state. Terms are in the [glossary](glossary.md); open questions are tracked by row number in the [question log](discovery-question-log.md).
@@ -27,8 +27,6 @@
 | Human review obligations: no answer's correctness has been measured, and an answer does not replace the owner's judgement | Before acting on an answer with cost or customer consequences, the user opens the cited page and checks it | Every answer cites document, version and page; the operations SME scores correctness before any pilot | Ops lead | Pilot acceptance with correctness measured against the signed [thresholds](eval-plan.md#thresholds) and the baseline (rows 10, 11) | *Approval pending* \| *Approver*: Ops lead \| *Source*: Module 06, HF-INT-01 Q11 |
 
 ## Change log
-
-- Versions stay below 1.0 while nothing is approved, and no version below is approved.
 
 | Version | Date | Module | Change | Based on | Approval |
 |---|---|---|---|---|---|

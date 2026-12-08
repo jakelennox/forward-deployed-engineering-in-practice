@@ -1,13 +1,13 @@
 # Ask Halyard handover pack
 
-- **Version**: 0.3 draft, 2026-12-08; each change is listed in the [change log](#change-log).
-- **At a glance**: what is being handed over, who would own it and what is still unaccepted.
-  - **Purpose**: describes the planned service, its configuration set, the owners and coverage of each responsibility, the open risks and the acceptance decisions, so a receiving team can operate it without the embedded engineer.
-  - **Decision needed**: the platform team agrees to operate the service and names a duty role with a backup (question log row 9); each acceptance decision below is signed by its accountable role; no date is set.
-  - **Status**: Planned service, tabletop evidence only
-  - **Top open rows**: 1 (pilot SOP approver), 5 (who approves source access and checks the legal lead independently), 9 (operating team), 19 (recovery targets), 22 (secrets).
-  - **Changed in this version**: training of alert receivers and content approvers added, with its open risk.
-  - **Handover reader**: the operating team that would run Ask Halyard, and the sponsor deciding what to accept.
+- v0.4, Draft
+
+## Summary
+- **Purpose**: describes the planned service, its configuration set, the owners and coverage of each responsibility, the open risks and the acceptance decisions, so a receiving team can operate it without the embedded engineer.
+- **Decision needed**: the platform team agrees to operate the service and names a duty role with a backup (question log row 9); each acceptance decision below is signed by its accountable role; no deadline has been agreed yet.
+- **Status**: Planned service, tabletop evidence only
+- **Open questions**: [question log](discovery-question-log.md) rows 1 (pilot SOP approver), 5 (who approves source access and checks the legal lead independently), 9 (operating team), 19 (recovery targets), 22 (secrets).
+- **Handover reader**: the operating team that would run Ask Halyard, and the sponsor deciding what to accept.
 - This pack is the operator's starting point. It links the earlier artefacts rather than restating them; the step-by-step responses to incidents are in the [runbook](runbook.md). Terms are in the [glossary](glossary.md); open questions are tracked by row number in the [question log](discovery-question-log.md).
 - [*Planned / not verified* | *Source*: Module 07] Nothing described here has been built, deployed or run. Every identifier below reads "Planned", and the only rehearsal is a paper walk-through, recorded in the [exercise evidence](07-handover-operations-and-expansion/build-and-rehearse-the-handover-pack.md#results).
 - [*Approval pending* | *Approver*: Accountable role named in each row | *Source*: Module 07] No responsibility, coverage proposal or acceptance decision below has been agreed with Halyard. A pending signature stays pending.
@@ -17,8 +17,8 @@
 - [*Supplied fact* | *Source*: Module 07] **Service**: the first policy pilot is read-only, permission-aware and grounded in approved evidence.
 - [*Decision* | *Source*: Module 02, Module 03] **Users**: sales and operations staff; the pilot is a small named group, sized from question log row 21.
 - [*Decision* | *Source*: Module 03, Module 05] **Supported workflow**: a member of staff asks a policy question; the service searches only the documents that person may see, through the single permission check `searchChunks(principal, query, options)`; it answers with the document, version and page, or abstains, or shows the degraded-service message when search is unavailable ([fixed wording](eval-plan.md#fixed-wording)).
-- [*Decision* | *Source*: Module 02, HF-BRIEF-01, HF-INT-01 Q9] **Excluded actions**: no shipment change, record change or outgoing message; no legal advice; no automated compensation decision. Shipment changes are a separate high-risk workflow that needs authorisation, audit and human control (question log row 14).
-- [*Decision* | *Source*: Module 03] **Source coverage**: one approved ops policy, the handling SOP, once the ops lead, Tom Reyes, approves its version (question log row 1); until then a synthetic stand-in. Other policies need a named owner each (row 2). The [limitations statement](limitations-statement.md) lists what this means for users.
+- [*Decision* | *Source*: Module 02, HF-BRIEF-01, HF-INT-01 Q9] **Excluded actions**: the service will not change shipments or records, send messages, give legal advice or make compensation decisions. Changing shipments is a separate, high-risk workflow that needs its own authorisation, audit trail and human control (question log row 14).
+- [*Decision* | *Source*: Module 03] **Source coverage**: one approved ops policy, the handling SOP, once the ops lead, Tom Reyes, approves its version (question log row 1). Until then, a synthetic stand-in will be used. Other policies need a named owner each (row 2). The [limitations statement](limitations-statement.md) lists what this means for users.
 - [*Decision* | *Source*: Module 05] **Trust boundaries**: identity from a verified company login, never a typed header (row 4); one permission check for every search; text inside documents is data, never instructions; tools are read-only; no document, prompt, trace or credential leaves the approved environment (row 8).
 - [*Decision* | *Source*: Module 05] **Deployment assumptions**: the local PostgreSQL-first design with hybrid search and a local model, as the [ADR](adr/0001-permission-aware-policy-pilot.md) records; customer IT (assumed: platform team) makes each production change (row 20); the platform team operates the service only once it agrees (row 9).
 - [*Decision* | *Source*: Module 03, Module 05, Module 07] **HTTP API and MCP server**: the course calls them two doors to the same permission boundary. Neither is in the first pilot (the [decomposition memo](decomposition-memo.md#recommended-thin-slice) lists both under "Not in the slice"); any door added later calls the same `searchChunks` check and follows the same rules. The [business context](business-context.md#open-conflicts) records the other reading as an open conflict.
@@ -129,10 +129,9 @@
 
 ## Change log
 
-- Versions stay below 1.0 while nothing is approved, and no version below is approved.
-
 | Version | Date | Module | Change | Based on | Approval |
 |---|---|---|---|---|---|
 | 0.1 | 2026-12-07 | 07 | First version: service description, eight-item configuration set with the rollback set, secrets, linked artefacts, responsibilities with backups and coverage, open risks and seven acceptance decisions | Module 07; HF-INT-01 Q10; question log rows 1 to 24; readiness plan v0.11 | Pending |
 | 0.2 | 2026-12-07 | 07 | Linked artefacts: the expansion recommendation added | Module 07; expansion recommendation v0.1 | Pending |
 | 0.3 | 2026-12-08 | 07 | Training section added (who is trained and the three skills the course names) with its open risk; runbook link follows the numbered scenario headers | Module 07; runbook v0.2; engineer review | Pending |
+| 0.4 | 2026-12-08 | 07 | Excluded actions written as a full sentence; source coverage line reworded; `searchChunks` back in code format | Module 07; engineer review | Pending |

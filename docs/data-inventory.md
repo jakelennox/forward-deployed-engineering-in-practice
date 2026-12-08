@@ -1,13 +1,13 @@
 # Ask Halyard data inventory
 
-- **Version**: 0.7 draft, 2026-12-03; each change is listed in the [change log](#change-log).
-- **At a glance**: what data Ask Halyard could use and what is known about each source.
-  - **Purpose**: one row per data source, saying what is known, what is unchecked and who can close each gap.
-  - **Decision needed**: the ops lead, Tom Reyes, approves the pilot SOP in writing (question log row 1); the legal lead, Lena Vogel, approves the data flow before any real document is indexed (row 8); no date is set.
-  - **Status**: draft; nothing profiled or observed.
-  - **Top open rows**: 1 (pilot SOP approver), 3 (how old versions are retired), 8 (data flow), 17 (shared-drive volumes and formats).
-  - **Changed in this version**: evidence labels moved to the start of each line or table cell, following module 02's line format.
-  - **Handover reader**: the engineer who first profiles Halyard's real files.
+- v0.7, Draft
+
+## Summary
+- **Purpose**: one row per data source, saying what is known, what is unchecked and who can close each gap.
+- **Decision needed**: the ops lead, Tom Reyes, approves the pilot SOP in writing (question log row 1); the legal lead, Lena Vogel, approves the data flow before any real document is indexed (row 8); no deadline has been agreed yet.
+- **Status**: draft; nothing profiled or observed.
+- **Open questions**: [question log](discovery-question-log.md) rows 1 (pilot SOP approver), 3 (how old versions are retired), 8 (data flow), 17 (shared-drive volumes and formats).
+- **Handover reader**: the engineer who first profiles Halyard's real files.
 
 - [*Decision* | *Source*: Module 03] This inventory lists every data source Ask Halyard might use, one row per source or part of a source, so that a reader can see what is known about each before anything is built. The pilot it supports is the one chosen in the [discovery canvas](discovery-canvas.md): a read-only lookup of approved ops policy, starting with the temperature-sensitive handling SOP.
 - [*Supplied fact* | *Source*: Module 03] The embedded engineer does not have Halyard's files. Every count below is the client's own description of its data, and the lab paths (`lab/shared-drive/`, `lab/tickets.jsonl`, `./lakehouse`) belong to later technical courses, so no file has been opened, parsed or counted.
@@ -296,8 +296,6 @@ Rows:
 | One-way rule: Omar (finance) asks for legal content | Legal may read finance; finance may not read legal (HF-INT-01 Q4) | Nothing back for Omar; Lena can read the finance file | **Blocker**: a permission leak |
 
 ## Change log
-
-- Versions stay below 1.0 while nothing is approved, and no version below is approved.
 
 | Version | Date | Module | Change | Based on | Approval |
 |---|---|---|---|---|---|

@@ -1,13 +1,13 @@
 # 0001: Permission-aware policy pilot
 
-- **Version**: 0.8 draft, 2026-12-07; each change is listed in the [change log](#change-log).
-- **At a glance**: what this record decides and what would reopen it.
-  - **Purpose**: records why the pilot recommends the local PostgreSQL-first slice with hybrid search, and the observable triggers that would reopen the choice.
-  - **Decision needed**: the sponsor approves the scope, the legal lead, Lena Vogel, the data flow, and the platform team lead (to confirm) the operation (question log rows 8, 9, 12); no date is set.
-  - **Status**: proposed; approval pending.
-  - **Top blockers**: no company login connected (row 4); data flow not approved (row 8); no team has agreed to operate the service (row 9).
-  - **Changed in this version**: the platform team's agreement is on the path to the pilot as well as broader release; stage approvals named acceptance of production use.
-  - **Handover reader**: the next engineer or operating team deciding whether to change the search method or the deployment.
+- v0.8, Draft
+
+## Summary
+- **Purpose**: records why the pilot recommends the local PostgreSQL-first slice with hybrid search, and the observable triggers that would reopen the choice.
+- **Decision needed**: the sponsor approves the scope, the legal lead, Lena Vogel, the data flow, and the platform team lead (to confirm) the operation (question log rows 8, 9, 12); no deadline has been agreed yet.
+- **Status**: proposed; approval pending.
+- **Top blockers**: no company login connected (row 4); data flow not approved (row 8); no team has agreed to operate the service (row 9).
+- **Handover reader**: the next engineer or operating team deciding whether to change the search method or the deployment.
 - [*Approval pending* | *Approver*: Sponsor for scope; legal lead for the data flow; platform team lead (to confirm) for operation | *Source*: Module 05, HF-INT-01 Q5, Q10] Status: Proposed; approval pending (question log rows 8, 9, 12).
 - An architecture decision record (ADR) is a short note of one decision, its alternatives and when to revisit it. This one is written for a reader who was not in the room: the next engineer or operating team, who needs to know why the pilot is built this way and what would reopen the choice. Terms are in the [glossary](../glossary.md); open questions are tracked by row in the [question log](../discovery-question-log.md).
 
@@ -61,8 +61,6 @@
   - **Cache crosses a boundary**: any cached citation served to a principal other than the one it was saved for, in a test or in use.
 
 ## Change log
-
-- Versions stay below 1.0 while nothing is approved, and no version below is approved.
 
 | Version | Date | Module | Change | Based on | Approval |
 |---|---|---|---|---|---|

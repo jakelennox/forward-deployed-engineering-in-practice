@@ -1,13 +1,13 @@
 # Ask Halyard engagement charter
 
-- **Version**: 0.13 draft, 2026-12-03; each change is listed in the [change log](#change-log).
-- **At a glance**: What this charter asks for and what is still open.
-  - **Purpose**: Bounds the Ask Halyard engagement: sponsor, outcome, exclusions, decision rights and the evidence a release needs.
-  - **Decision needed**: The sponsor approves the scope and boundaries below; the ops lead, Tom Reyes, approves the outcome target once a baseline exists (question log rows 10, 11); no date is set.
-  - **Status**: Draft; nothing approved.
-  - **Top open rows**: 5 (who checks the legal lead's access boundary independently), 10 (baseline), 11 (pass thresholds), 12 (who the sponsor is).
-  - **Changed in this version**: evidence labels moved to the start of each line or table cell, following module 02's line format.
-  - **Handover reader**: The sponsor, and the next engineer joining the engagement.
+- v0.13, Draft
+
+## Summary
+- **Purpose**: Bounds the Ask Halyard engagement: sponsor, outcome, exclusions, decision rights and the evidence a release needs.
+- **Decision needed**: The sponsor approves the scope and boundaries below; the ops lead, Tom Reyes, approves the outcome target once a baseline exists (question log rows 10, 11); no deadline has been agreed yet.
+- **Status**: Draft; nothing approved.
+- **Open questions**: [question log](discovery-question-log.md) rows 5 (who checks the legal lead's access boundary independently), 10 (baseline), 11 (pass thresholds), 12 (who the sponsor is).
+- **Handover reader**: The sponsor, and the next engineer joining the engagement.
 - [*Supplied fact* | *Source*: Module 01, HF-BRIEF-01] **Context**: Halyard Freight is a fictional freight forwarder with about 600 staff and offices in Rotterdam, Felixstowe and Singapore. Its guidance is spread across a shared drive, the customer records system (CRM) and old support tickets, and the sponsor has asked for Ask Halyard, an assistant that answers staff questions.
 - **How to read this charter**: Each claim starts with an evidence label and its source, in square brackets ([evidence-labels.md](evidence-labels.md)); terms are in the [glossary](glossary.md), and open questions are tracked by row number in the [question log](discovery-question-log.md).
 - [*Supplied fact* | *Source*: Module 01, Module 02] **Sponsor**: The person at Halyard who requested Ask Halyard and approves its scope.
@@ -53,8 +53,6 @@
   - [*Interview claim* | *Source*: HF-INT-01 Q3 | *Speaker*: Tom] Not confirmed for any other policy; filenames and modification dates prove nothing, because teams sometimes copy old files into new folders (question log row 2).
 
 ## Change log
-
-- **How to read it**: Versions stay below 1.0 while nothing is approved, and no version below is approved.
 
 | Version | Date | Module | Change | Based on | Approval |
 |---|---|---|---|---|---|

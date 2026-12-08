@@ -1,6 +1,6 @@
 # Halyard Freight business context
 
-**Version**: 0.11 draft, 2026-12-07; each change is listed in the [change log](#change-log).
+- v0.11, Draft
 
 Supplied facts about the fictional client, collected from the course text saved locally in `docs/sources/` (gitignored). Lines taken from the client brief or the interview cite its document ID (HF-BRIEF-01, HF-INT-01). Only course-supplied context goes here; the engineer's own assumptions stay in the artefacts that make them. Duplicate or contradictory context is listed under [Open conflicts](#open-conflicts) for the engineer to resolve, not silently merged.
 
@@ -101,8 +101,6 @@ Supplied facts about the fictional client, collected from the course text saved 
 - **No named security role**: the course names "customer security" as a decision-maker, but no course source names a security person, team or title, and the course's list of people names none.
 
 ## Change log
-
-Versions stay below 1.0 while nothing is approved, and no version below is approved.
 
 | Version | Date | Change | Based on | Approval |
 |---|---|---|---|---|

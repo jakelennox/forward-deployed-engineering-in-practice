@@ -1,13 +1,13 @@
 # Ask Halyard operational runbook
 
-- **Version**: 0.2 draft, 2026-12-08; each change is listed in the [change log](#change-log).
-- **At a glance**: what an operator does, step by step, when Ask Halyard goes wrong.
-  - **Purpose**: five symptom-based scenarios, each with the same parts in the same order, so an operator who did not write this file can contain harm first and restore service safely.
-  - **Decision needed**: the platform team rehearses this runbook and acknowledges its escalation routes before broader release (question log row 9); no date is set.
-  - **Status**: Proposed; tabletop only
-  - **Top open rows**: 5 (independent reviewer for leak reopening), 9 (operating team and duty role), 13 (user-facing wording), 19 (recovery targets).
-  - **Changed in this version**: scenario headers numbered; the leak scenario's reopen decision requires the deterministic boundary checks and the finished exposure review.
-  - **Handover reader**: the platform duty role and its backup, on call for Ask Halyard.
+- v0.2, Draft
+
+## Summary
+- **Purpose**: five symptom-based scenarios, each with the same parts in the same order, so an operator who did not write this file can contain harm first and restore service safely.
+- **Decision needed**: the platform team rehearses this runbook and acknowledges its escalation routes before broader release (question log row 9); no deadline has been agreed yet.
+- **Status**: Proposed; tabletop only
+- **Open questions**: [question log](discovery-question-log.md) rows 5 (independent reviewer for leak reopening), 9 (operating team and duty role), 13 (user-facing wording), 19 (recovery targets).
+- **Handover reader**: the platform duty role and its backup, on call for Ask Halyard.
 - Each scenario has seven parts in the course's order (symptom, first checks, containment, recovery, verification, escalation, communications), then the course starter's two further parts, evidence and reopen decision. Owners, coverage and response expectations are in the [handover pack](handover-pack.md#responsibilities-and-coverage); fixed user-facing messages are in the [evaluation plan](eval-plan.md#fixed-wording); terms are in the [glossary](glossary.md).
 - [*Planned / not verified* | *Source*: Module 07] Nothing in this runbook has been run against a live service. The only rehearsal is a paper walk-through of the suspected permission leak, recorded in the [exercise evidence](07-handover-operations-and-expansion/build-and-rehearse-the-handover-pack.md#results); simulated steps there are labelled Tabletop and kept apart from any executed check.
 
@@ -83,8 +83,6 @@
 - [*Requires customer validation* | *Owner*: Sponsor | *Source*: Module 01] Until question log row 5 names that reviewer, the service cannot reopen after a leak.
 
 ## Change log
-
-- Versions stay below 1.0 while nothing is approved, and no version below is approved.
 
 | Version | Date | Module | Change | Based on | Approval |
 |---|---|---|---|---|---|
