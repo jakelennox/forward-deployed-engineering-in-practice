@@ -34,7 +34,7 @@ Reference documents, updated each module: [Business context](docs/business-conte
 - **Evidence for each exercise**: `docs/NN-module-name/exercise-name.md`, started from [docs/evidence-template.md](docs/evidence-template.md) (Goal, Steps taken, Commands, Results, Observations).
 - **Commits**: one or more per exercise; messages start with the module folder name, e.g. `01-the-forward-deployed-engineer-role: ...`.
 - **Module snapshots**: git tag `module-NN` on the last commit of each module; from module 03 onwards, only after the module has been reviewed as a pull request into main and main fast-forwarded to it. The "Changes" column above compares each module with the one before it.
-- **Versions**: each document and the business context carry a version line and a change log at the end, one row per commit that changed the file, with the date, the module (not in the business context, which carries no module citations), what changed and what it was based on. Versions stay below 1.0 while nothing is approved. `git log --follow -p docs/<file>.md` shows the exact edits.
+- **Versions**: each document and the business context carry a version line and a change log at the end. `git log --follow -p docs/<file>.md` shows the exact edits.
 
 ## Running the project
 
