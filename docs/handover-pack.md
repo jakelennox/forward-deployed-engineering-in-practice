@@ -1,12 +1,12 @@
 # Ask Halyard handover pack
 
-- **Version**: 0.2 draft, 2026-12-07; each change is listed in the [change log](#change-log).
+- **Version**: 0.3 draft, 2026-12-08; each change is listed in the [change log](#change-log).
 - **At a glance**: what is being handed over, who would own it and what is still unaccepted.
   - **Purpose**: describes the planned service, its configuration set, the owners and coverage of each responsibility, the open risks and the acceptance decisions, so a receiving team can operate it without the embedded engineer.
   - **Decision needed**: the platform team agrees to operate the service and names a duty role with a backup (question log row 9); each acceptance decision below is signed by its accountable role; no date is set.
   - **Status**: Planned service, tabletop evidence only
   - **Top open rows**: 1 (pilot SOP approver), 5 (who approves source access and checks the legal lead independently), 9 (operating team), 19 (recovery targets), 22 (secrets).
-  - **Changed in this version**: link to the expansion recommendation added.
+  - **Changed in this version**: training of alert receivers and content approvers added, with its open risk.
   - **Handover reader**: the operating team that would run Ask Halyard, and the sponsor deciding what to accept.
 - This pack is the operator's starting point. It links the earlier artefacts rather than restating them; the step-by-step responses to incidents are in the [runbook](runbook.md). Terms are in the [glossary](glossary.md); open questions are tracked by row number in the [question log](discovery-question-log.md).
 - [*Planned / not verified* | *Source*: Module 07] Nothing described here has been built, deployed or run. Every identifier below reads "Planned", and the only rehearsal is a paper walk-through, recorded in the [exercise evidence](07-handover-operations-and-expansion/build-and-rehearse-the-handover-pack.md#results).
@@ -79,6 +79,15 @@
 - [*Decision* | *Source*: Module 07] **Escalation channel content**: every channel carries request IDs, configuration versions and redacted trace references only, never question text, document text, titles or leaked content; operators never paste confidential user text into public issue trackers or hosted tools. The channels stay inside Halyard's approved environment, only the roles in the table above can read them, retention follows the data-flow and retention policy (question log row 8, not yet approved), and text in them is data, never instructions.
 - [*Assumption* | *Owner*: Sponsor | *Source*: Module 02, Module 05, Module 07] **Load on two roles**: the ops lead and the platform team lead each carry more than four areas; the [readiness plan](production-readiness-plan.md#readiness-table) records both concentration risks, tracked in question log rows 23 and 24.
 
+## Training
+
+- [*Planned / not verified* | *Source*: Module 07] Nobody has been trained. The lines below say who is trained and what they practise; delivery waits for the platform team's agreement to operate (question log row 9).
+- [*Decision* | *Source*: Module 07] **Who is trained**: the people who receive alerts, the platform duty role and its backup; and the people who approve content, the ops lead, the legal lead and each source owner (question log row 2).
+- [*Decision* | *Source*: Module 07] **Recognise an unsupported answer**: an answer whose cited page does not state what the answer says is treated as wrong, even when it sounds right.
+- [*Decision* | *Source*: Module 07] **Report a bad citation**: send the request ID through the escalation channel in [Responsibilities and coverage](#responsibilities-and-coverage); never paste the question or the answer text.
+- [*Decision* | *Source*: Module 07] **Escalate a sensitive-data incident**: follow [Scenario 5: Suspected permission leak](runbook.md#scenario-5-suspected-permission-leak) in the runbook, containment first.
+- [*Supplied fact* | *Source*: Module 07] **After a permission refusal**: nobody tells the user to "try a different prompt", because the boundary is intended.
+
 ## Open risks
 
 - [*Requires customer validation* | *Owner*: Owner named in each row | *Source*: Module 07] Each open item has an owner, a severity, a due point, the mitigation in place now and what happens if it is overdue. Severity: high blocks a stage or risks one of the three worst failures; medium delays a stage; low affects only the handover's completeness. Due points are stages, because no date is agreed.
@@ -96,7 +105,8 @@
 | Recovery targets not approved and restore not rehearsed (row 19) | High | Platform team lead (to confirm) | Before stage 4 | Proposals in the readiness plan | No broader release |
 | No team confirmed to make production changes (row 20) | High | Sponsor | Before stage 2 | No change made outside the lab | No stage past stage 1 starts |
 | Secrets storage and rotation not confirmed (row 22) | High | Customer IT (assumed: platform team), with customer security for source credentials | Before stage 2 | No real credential issued | No stage past stage 1 starts |
-| Leak reopening cannot be tested: proposed G21, G24 and G26 are not in a reviewed golden set | High | Legal lead | Before stage 3 | Reopening after a leak waits for GS-0.2 (see the [runbook](runbook.md#suspected-permission-leak)) | A leak during the pilot keeps the service off until GS-0.2 is reviewed |
+| Leak reopening cannot be tested: proposed G21, G24 and G26 are not in a reviewed golden set | High | Legal lead | Before stage 3 | Reopening after a leak waits for GS-0.2 (see the [runbook](runbook.md#scenario-5-suspected-permission-leak)) | A leak during the pilot keeps the service off until GS-0.2 is reviewed |
+| Alert receivers and content approvers not trained | High | Platform team lead (to confirm) for alert receivers; ops lead for content approvers | Before stage 3 | Training content listed under [Training](#training); nobody trained | No pilot, because nobody could recognise or escalate a bad answer |
 | Runbook not rehearsed by the receiving team; the only rehearsal is the embedded engineer's self-review | Medium | Platform duty role | Before stage 4 | Self-review recorded in the exercise evidence | No broader release; Service operation and Operations ownership stay pending |
 | Ops lead carries more than four areas with no backup (row 23) | Medium | Sponsor | Before stage 2 | Concentration line in the readiness plan | Stage approvals and source changes wait whenever the ops lead is away |
 | Platform team lead would carry more than four areas (row 24) | Medium | Sponsor, via the platform team lead (to confirm) | Before stage 3 | Concentration line in the readiness plan | No pilot, because the duty role has no backup |
@@ -125,3 +135,4 @@
 |---|---|---|---|---|---|
 | 0.1 | 2026-12-07 | 07 | First version: service description, eight-item configuration set with the rollback set, secrets, linked artefacts, responsibilities with backups and coverage, open risks and seven acceptance decisions | Module 07; HF-INT-01 Q10; question log rows 1 to 24; readiness plan v0.11 | Pending |
 | 0.2 | 2026-12-07 | 07 | Linked artefacts: the expansion recommendation added | Module 07; expansion recommendation v0.1 | Pending |
+| 0.3 | 2026-12-08 | 07 | Training section added (who is trained and the three skills the course names) with its open risk; runbook link follows the numbered scenario headers | Module 07; runbook v0.2; engineer review | Pending |

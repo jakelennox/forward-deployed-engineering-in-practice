@@ -10,7 +10,8 @@ Write a handover pack and a runbook that let a receiving team operate Ask Halyar
 4. Created the [runbook](../runbook.md) from the course starter: rules for every scenario and five scenarios, each with the seven parts in the course's order, plus the starter's evidence and reopen decision.
 5. Revised five earlier artefacts where module 07 content contradicts or extends them (see [Earlier-module revisions](#earlier-module-revisions)).
 6. Added the module 07 row to the README review index and updated the five changed versions there.
-7. The tabletop of the Ana legal-filename incident follows this commit, once the embedded engineer has read the committed runbook cold after a break (see [Tabletop](#tabletop)).
+7. After engineer review, numbered the runbook scenario headers, required the deterministic boundary checks and the finished exposure review before a leak reopens (runbook v0.2), and added training to the pack (v0.3).
+8. The tabletop of the Ana legal-filename incident follows these commits, once the embedded engineer has read the committed runbook cold after a break (see [Tabletop](#tabletop)).
 
 ## Commands
 ~~~bash
@@ -31,11 +32,11 @@ gitleaks dir --redact .
 ~~~
 
 ## Results
-Taken from handover pack v0.1, runbook v0.1, readiness plan v0.11, evaluation plan v0.13, question log v0.15, ADR 0001 v0.8 and role boundaries v0.13.
+Taken from handover pack v0.3, runbook v0.2, readiness plan v0.11, evaluation plan v0.13, question log v0.15, ADR 0001 v0.8 and role boundaries v0.13.
 
 ### Done When items this exercise covers
 - **docs/handover-pack.md says "Planned service, tabletop evidence only" and has the configuration set, responsibilities, open risks and acceptance table**: the status line is in the pack's At a glance block; see [Configuration set](../handover-pack.md#configuration-set), [Responsibilities and coverage](../handover-pack.md#responsibilities-and-coverage), [Open risks](../handover-pack.md#open-risks) and [Acceptance](../handover-pack.md#acceptance).
-- **docs/runbook.md has five scenarios, each with seven parts**: [Retrieval outage](../runbook.md#retrieval-outage), [Stale source](../runbook.md#stale-source), [Queue backlog](../runbook.md#queue-backlog), [Model regression](../runbook.md#model-regression) and [Suspected permission leak](../runbook.md#suspected-permission-leak); each has symptom, first checks, containment, recovery, verification, escalation and communications, plus evidence and reopen decision.
+- **docs/runbook.md has five scenarios, each with seven parts**: [Retrieval outage](../runbook.md#scenario-1-retrieval-outage), [Stale source](../runbook.md#scenario-2-stale-source), [Queue backlog](../runbook.md#scenario-3-queue-backlog), [Model regression](../runbook.md#scenario-4-model-regression) and [Suspected permission leak](../runbook.md#scenario-5-suspected-permission-leak); each has symptom, first checks, containment, recovery, verification, escalation and communications, plus evidence and reopen decision.
 - **The tabletop record states whether it was a peer rehearsal or self-review**: pending; see [Tabletop](#tabletop).
 
 ### Counts
