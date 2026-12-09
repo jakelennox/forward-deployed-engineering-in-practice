@@ -1,6 +1,6 @@
 # Ask Halyard operational runbook
 
-- v0.3, Draft
+- v0.4, Draft
 
 ## Summary
 - **Purpose**: gives five symptom-based scenarios, each with the same parts in the same order, so an operator who did not write this file can contain harm first and restore service safely.
@@ -8,7 +8,7 @@
 - **Status**: Proposed; tabletop only
 - **Open questions**: [question log](discovery-question-log.md) rows [5](discovery-question-log.md#row-5) (independent reviewer for leak reopening), [9](discovery-question-log.md#row-9) (operating team and duty role), [13](discovery-question-log.md#row-13) (user-facing wording), [19](discovery-question-log.md#row-19) (recovery targets).
 - **Handover reader**: the platform duty role and its backup, on call for *Ask Halyard*.
-- Each scenario has seven parts in the course's order (symptom, first checks, containment, recovery, verification, escalation, communications), then the course starter's two further parts, evidence and reopen decision. Owners, coverage and response expectations are in the [handover pack](handover-pack.md#responsibilities-and-coverage); fixed user-facing messages are in the [evaluation plan](eval-plan.md#fixed-wording); terms are in the [glossary](glossary.md).
+- Each scenario has seven parts in the course's order (symptom, first checks, containment, recovery, verification, escalation, communications), then the course starter's two further parts, evidence and reopen decision. Scenario 5 keeps the order of the course's own leak starter instead, which puts evidence and escalation before recovery. Reopening means letting the service answer users again after it was switched off to contain an incident. Owners, coverage and response expectations are in the [handover pack](handover-pack.md#responsibilities-and-coverage); fixed user-facing messages are in the [evaluation plan](eval-plan.md#fixed-wording); terms are in the [glossary](glossary.md).
 - Nothing in this runbook has been run against a live service. The only rehearsal is a paper walk-through of the suspected permission leak, recorded in the [exercise evidence](07-handover-operations-and-expansion/build-and-rehearse-the-handover-pack.md#results); simulated steps there are labelled Tabletop and kept apart from any executed check. [*Planned / not verified* | *Source*: Module 07]
 
 ## Rules for every scenario
@@ -89,3 +89,4 @@
 | 0.1 | 2026-12-07 | 07 | First version: rules for every scenario and five scenarios (retrieval outage, stale source, queue backlog, model regression, suspected permission leak), each with the seven parts plus evidence and reopen decision | Module 07; handover pack v0.1; readiness plan v0.11; evaluation plan v0.13 | Pending |
 | 0.2 | 2026-12-08 | 07 | Scenario headers numbered 1 to 5; the leak scenario's reopen decision requires the deterministic boundary checks and the finished exposure review first | Module 07; engineer review | Pending |
 | 0.3 | 2026-12-09 | 07 | First checks, escalation, evidence and verification steps rewritten as instructions with a verb; labels moved to the end of each line; question log references linked to their rows | Module 07; engineer cold-read review | Pending |
+| 0.4 | 2026-12-09 | 07 | Summary says Scenario 5 follows the course's leak starter order and defines reopening | Module 07; engineer tabletop | Pending |

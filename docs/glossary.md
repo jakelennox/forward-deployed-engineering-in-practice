@@ -127,6 +127,7 @@ Key terms defined by the course, copied verbatim from the course text saved loca
 The course defines these terms twice. Both definitions stay above; documents say which meaning they use.
 
 - **Gold**: the lakehouse layer "Shaped for defined reports and analytical questions", and "The approved expected answer for a case" in the evaluation plan. The evaluation plan writes "gold (approved expected answer)"; the data inventory uses gold only as a lakehouse layer, next to bronze and silver.
+- **Reopen**: the course's revisit trigger is "The event that reopens a decision"; the runbook's reopen decision is about the service: letting it answer users again after it was switched off to contain an incident. The runbook and the handover pack use only the second meaning
 
 ## Adjacent roles
 

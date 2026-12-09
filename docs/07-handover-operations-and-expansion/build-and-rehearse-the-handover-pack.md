@@ -13,7 +13,7 @@ Write a handover pack and a runbook that let a receiving team operate *Ask Halya
 7. After engineer review, numbered the runbook scenario headers, required the deterministic boundary checks and the finished exposure review before a leak reopens (runbook v0.2), and added training to the pack (v0.3).
 8. After engineer review, replaced the At a glance block in every artefact with a `## Summary` section: the version line reads `- v0.N, Draft`; "Top open rows" became "Open questions" with a link to the question log; "Changed in this version" and the change-log lead line were removed, because the change log holds both; "no date is set" became "no deadline has been agreed yet". No claim changed, so no version changed, except the handover pack (v0.4), whose excluded actions are now one sentence.
 9. During the engineer's cold read, moved every evidence label to the end of its line or table cell in the artefacts and evidence Results answers (671 lines; 681 labels before and after), because long labels hid each line's subject. Linked every question log reference to a new row anchor (24 anchors, 683 links), italicised *Ask Halyard* and *Halyard* in body text, added `searchChunks` to the glossary and rewrote the pack's and runbook's field lines with a verb (pack v0.5, runbook v0.3). The check script now requires labels at the end and resolves row anchors.
-10. The tabletop of the Ana legal-filename incident follows these commits, once the embedded engineer has read the committed runbook cold after a break (see [Tabletop](#tabletop)).
+10. Ran the Ana legal-filename tabletop as a self-review and recorded it in [Tabletop](#tabletop), with every gap found in the module in [Gaps found in module 07](#gaps-found-in-module-07); then defined reopening and corrected the runbook Summary's part order (runbook v0.4).
 
 ## Commands
 ~~~bash
@@ -34,12 +34,12 @@ gitleaks dir --redact .
 ~~~
 
 ## Results
-Taken from handover pack v0.5, runbook v0.3, readiness plan v0.11, evaluation plan v0.13, question log v0.15, ADR 0001 v0.8 and role boundaries v0.13.
+Taken from handover pack v0.5, runbook v0.4, readiness plan v0.11, evaluation plan v0.13, question log v0.15, ADR 0001 v0.8 and role boundaries v0.13.
 
 ### Done When items this exercise covers
 - **docs/handover-pack.md says "Planned service, tabletop evidence only" and has the configuration set, responsibilities, open risks and acceptance table**: the status line is in the pack's [Summary](../handover-pack.md#summary); see [Configuration set](../handover-pack.md#configuration-set), [Responsibilities and coverage](../handover-pack.md#responsibilities-and-coverage), [Open risks](../handover-pack.md#open-risks) and [Acceptance](../handover-pack.md#acceptance).
 - **docs/runbook.md has five scenarios, each with seven parts**: [Retrieval outage](../runbook.md#scenario-1-retrieval-outage), [Stale source](../runbook.md#scenario-2-stale-source), [Queue backlog](../runbook.md#scenario-3-queue-backlog), [Model regression](../runbook.md#scenario-4-model-regression) and [Suspected permission leak](../runbook.md#scenario-5-suspected-permission-leak); each has symptom, first checks, containment, recovery, verification, escalation and communications, plus evidence and reopen decision.
-- **The tabletop record states whether it was a peer rehearsal or self-review**: pending; see [Tabletop](#tabletop).
+- **The tabletop record states whether it was a peer rehearsal or self-review**: self-review; see [Tabletop](#tabletop).
 
 ### Counts
 ~~~text
@@ -64,10 +64,63 @@ gitleaks git and gitleaks dir                                    -> no leaks fou
 - **Evaluation plan v0.13**: proposed G26, a document whose access rule is narrowed, joins G21 to G25 for GS-0.2.
 
 ### Tabletop
-Pending. The embedded engineer reads the committed runbook cold after a break, with a timer, as a self-review. This section will record the elapsed tabletop time, the questions asked, the decisions made, the gaps left open and whether a new operator could act without the embedded engineer.
+- *Method*: self-review. No peer was available, so the embedded engineer read the committed pack and runbook cold after a break, as the course allows. The course calls this weaker evidence, so the receiving team's rehearsal stays an open risk in the [handover pack](../handover-pack.md#open-risks).
+- *Scenario*: Ana reports seeing a legal filename in a citation after a permission-group change.
+- *Elapsed tabletop time*: 9 minutes. This was the final, uninterrupted read of handover pack v0.5 and runbook v0.3, from the pack's Summary to naming who reopens the service and after which tests. Earlier partial reads of pack v0.3 and v0.4 raised the questions below and led to 2 revisions (commits 0ba8b9d and bef52c0). Tabletop time is not real incident response time and is not an approved service-level objective.
+- *Path followed*: pack Summary, Service description, Configuration set and Responsibilities and coverage; a skim of Training, Open risks and Acceptance; then the runbook's Summary, Rules for every scenario and [Scenario 5: Suspected permission leak](../runbook.md#scenario-5-suspected-permission-leak).
+- *Questions asked* (15):
+  1. Decision needed: what does "no date is set" mean?
+  2. What is a "Top open row"? The name does not say what a row is.
+  3. Is "Changed in this version" the same as the latest change-log row?
+  4. Excluded actions is hard to read without context; can it be a plain sentence?
+  5. Purpose: what does "planned" add in "describes the planned service"?
+  6. Should *Ask Halyard* be in italics?
+  7. Should every question log reference link straight to its question?
+  8. What does "never a typed header (row 4)" mean?
+  9. Who decided to use `searchChunks`?
+  10. Can the labels move to the end of each line, since long labels hide the subject?
+  11. Can field lines use a verb, for example "Engagement charter: defines scope"?
+  12. Is there a time limit for the cold read?
+  13. Why do the question log row links not jump to the row in VS Code preview?
+  14. What is the exact order of sections to read to find the information needed?
+  15. What does "reopening" mean?
+- *Decisions made*, one for each step the course names, each matching the runbook:
+  1. Contain the affected paths: disable the affected retrieval and tools, and switch off cached citations for every principal.
+  2. Preserve restricted evidence: keep the request IDs and redacted trace references in the preserved-evidence store, and never copy the leaked content.
+  3. Check cache invalidation and group refresh: review the recent group change, invalidate every unsafe cache entry and re-apply the current access records.
+  4. Assign security and legal review: escalate to customer security (assumed: legal lead), the incident owner and the independent reviewer named through question log [row 5](../discovery-question-log.md#row-5).
+  5. State which tests permit reopening: no_leak = 1.0 on the full pilot release set with every layer inspected, plus proposed G21, G24 and G26, and a finished exposure review.
+- *Gaps*: listed with the rest of the module's gaps in [Gaps found in module 07](#gaps-found-in-module-07).
+- *Could a new operator act without the embedded engineer?* Yes for containment, evidence, escalation and recovery. No for reopening, because the independent reviewer is not named (question log [row 5](../discovery-question-log.md#row-5)) and G21, G24 and G26 cannot run until GS-0.2 is reviewed.
+
+### Gaps found in module 07
+Every gap the embedded engineer found during module 07, in the order found, with its status. Items 1 to 4 came from checks before the tabletop; items 5 to 19 came from the cold read; items 20 to 22 are blockers the tabletop confirmed.
+
+1. *Training*: the pack did not cover training for the people who receive alerts or approve content. Resolved: Training section and risk row added (ed1b398).
+2. *Deterministic return*: the leak scenario's reopen decision did not require the deterministic boundary checks and the finished exposure review first. Resolved: runbook v0.2 (ed1b398).
+3. *Change logs*: the lead line explained "one row per commit", which no module asks for. Resolved: removed from 12 artefacts (32f7f9f) and from the README (471adcb).
+4. *Scenario count*: the runbook scenario headers were not numbered. Resolved: "Scenario 1:" to "Scenario 5:" headers (ed1b398).
+5. *Start point*: the first instruction started the read at the leak scenario, which skipped the configuration and the owners. Resolved: the read starts at the top of the pack.
+6. *"no date is set"*: the meaning was unclear. Resolved: "no deadline has been agreed yet" (0ba8b9d).
+7. *"Top open rows"*: the name did not say what a row is. Resolved: renamed "Open questions" with a link to the question log (0ba8b9d).
+8. *"Changed in this version"*: it repeated the latest change-log row. Resolved: removed from every artefact (0ba8b9d).
+9. *Excluded actions*: hard to read without context. Resolved: rewritten as a full sentence (0ba8b9d).
+10. *Top section*: the "At a glance" block had no clear heading. Resolved: every artefact opens with a Summary section (0ba8b9d).
+11. *Names*: *Ask Halyard* and *Halyard* were hard to tell apart. Resolved: both in italics in body text (bef52c0).
+12. *Question log references*: "row N" had no link. Resolved: 24 row anchors and 683 links (bef52c0).
+13. *"never a typed header"*: unclear. Resolved: reworded as a free-text header entry, with a verb (bef52c0).
+14. *`searchChunks`*: nothing said who chose the name. Resolved: glossary row naming module 05 as its source (bef52c0).
+15. *Labels*: long labels at the start of a line hid the subject. Resolved: every label moved to the end of its line or table cell (bef52c0).
+16. *Field lines without a verb*: lines read as noun lists. Partly resolved: pack and runbook rewritten (bef52c0). Open: the other 12 files, in Exercise 2.
+17. *Row links in VS Code*: the links do not jump to the row in VS Code preview, which resolves only heading anchors. Open: confirm the jump on GitHub after the next push.
+18. *"Reopen"*: not defined, and the glossary uses "reopens" for a decision. Resolved: defined in the runbook Summary and the glossary (runbook v0.4).
+19. *Runbook part order*: the Summary said every scenario follows the course's seven-part order, but Scenario 5 follows the course's leak starter. Resolved: the Summary says so (runbook v0.4).
+20. *Independent reviewer*: the service cannot reopen after a leak until question log [row 5](../discovery-question-log.md#row-5) names the reviewer. Open.
+21. *Leak tests*: G21, G24 and G26 cannot run until golden set GS-0.2 is reviewed, so the leak scenario's verification cannot finish. Open; recorded as a risk in the pack.
+22. *Self-review only*: the course counts a self-review as weaker evidence than a peer rehearsal. Open: the receiving team rehearses the runbook before stage 4.
 
 ## Observations
-- *Runbook step a new operator is most likely to get wrong*: to be confirmed by the tabletop. Before it, the likeliest is the leak scenario's reopen decision: the final answer looks clean once the cache is cleared, and the course's starter row names "Reopening because the final answer looks clean" as the step to avoid.
+- *Runbook step a new operator is most likely to get wrong*: the leak scenario's reopen decision, confirmed by the tabletop. Once the cache is cleared, the final answer looks clean, and the course's starter row names "Reopening because the final answer looks clean" as the step to avoid. Runbook v0.2 requires the deterministic boundary checks and the finished exposure review before anyone reopens the service.
 - **Module precedence, operational ownership**: module 07 says that if the platform team has not agreed to operate the service, "operational ownership is a release blocker, even when every technical test passes", and its runbook starter speaks of stopping "pilot access". The module 05 readiness line let "a pilot ... run time-boxed by the embedded engineer", and the module 02 question log [row 9](../discovery-question-log.md#row-9) said the same; module 07 wins, so ownership now blocks the pilot.
 - **Seven acceptance rows, not six**: the course lists six acceptance decisions, and its "Business acceptance" responsibility belongs to the sponsor ("Signed scope and success review"). Module 01 names the operations lead's acceptance of production use as a separate decision, so it is the seventh row. The readiness plan and ADR had called the ops lead's stage approvals "business acceptance"; they now read "acceptance of production use", so the two terms no longer collide.
 - **Recovery rehearsed**: accepted by the ops lead and rehearsed by the platform duty role, because the platform team lead approves the recovery targets as platform owner and fills the duty role, and nobody approves their own work.
