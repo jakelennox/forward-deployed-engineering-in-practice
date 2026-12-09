@@ -44,4 +44,4 @@ Artefact: [docs/role-boundaries.md](../role-boundaries.md).
 ## Observations
 - *Hardest to separate*: deployment. The embedded engineer prepares the release and could technically push it, customer IT makes and approves the change, the sponsor decides whether the scope is worth releasing and customer security can block it on access grounds. Writing "can stop a release but approves none" for the embedded engineer made the split clear.
 - Incident response needed two accountable roles, split by incident type, so that each incident still has exactly one.
-- *Follow-up*: confirm in discovery that customer IT, not the sponsor, approves changes at Halyard.
+- *Follow-up*: confirm in discovery that customer IT, not the sponsor, approves changes at *Halyard*.

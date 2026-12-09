@@ -120,6 +120,7 @@ Key terms defined by the course, copied verbatim from the course text saved loca
 | Recovery time objective | How quickly service returns |
 | Recovery point objective | How much data loss is acceptable |
 | Restore rehearsal | Actually restoring from backup |
+| `searchChunks` | The course's name (module 05) for the one search function, `searchChunks(principal, query, options)`, that every route and tool must use; its permission filter sits in the same SQL query as the search, so forbidden passages are never returned. The engagement did not choose the name |
 
 ## Terms with more than one meaning
 

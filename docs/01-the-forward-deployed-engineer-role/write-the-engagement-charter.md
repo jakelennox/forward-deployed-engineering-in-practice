@@ -1,7 +1,7 @@
 # Write the engagement charter
 
 ## Goal
-Turn the sponsor's vague request for Ask Halyard into a one-page, nine-line charter with a measurable outcome, exclusions, decision rights and a stop condition, where every line is labelled as an assumption or as approval pending.
+Turn the sponsor's vague request for *Ask Halyard* into a one-page, nine-line charter with a measurable outcome, exclusions, decision rights and a stop condition, where every line is labelled as an assumption or as approval pending.
 
 ## Steps taken
 1. Created the public repository with a [README](../../README.md), a [.gitignore](../../.gitignore) and the [evidence template](../evidence-template.md) copied from module 01.

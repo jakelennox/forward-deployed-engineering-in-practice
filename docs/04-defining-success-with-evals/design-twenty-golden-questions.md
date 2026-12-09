@@ -1,7 +1,7 @@
 # Design twenty golden questions
 
 ## Goal
-Define what "working" means for Ask Halyard before anything is built. That means twenty golden cases covering normal retrieval, permissions, messy data, abstention, injection, tool routing, outages and freshness, written without inventing any policy answer, plus the four thresholds, the scoring method and how the golden set is frozen.
+Define what "working" means for *Ask Halyard* before anything is built. That means twenty golden cases covering normal retrieval, permissions, messy data, abstention, injection, tool routing, outages and freshness, written without inventing any policy answer, plus the four thresholds, the scoring method and how the golden set is frozen.
 
 ## Steps taken
 1. Branched `04-defining-success-with-evals` from main at the `module-03` tag (`9ad349d`). In the first commit (`0f81745`), added the module's key terms and inline definitions to the [glossary](../glossary.md), with both meanings of "gold" kept and explained. Marked `Tabletop` as first used in module 04 in [evidence-labels.md](../evidence-labels.md). Added the worst failures, the lab test identities, the named lab files and the assistant's tools to the [business context](../business-context.md) (v0.7).
@@ -14,7 +14,7 @@ Define what "working" means for Ask Halyard before anything is built. That means
 8. Revised three earlier artefacts so they no longer read as if no thresholds exist:
    - The [engagement charter](../engagement-charter.md) (v0.8): the evidence gate points to the course's starting thresholds, and escalation adds an obsolete policy and an outage reported as "no relevant document".
    - The [discovery canvas](../discovery-canvas.md) (v0.4): the success hypothesis points to the thresholds, and wrong-answer cost names the three worst failures.
-   - The [question log](../discovery-question-log.md) (v0.5): row 11 points to the thresholds.
+   - The [question log](../discovery-question-log.md) (v0.5): [row 11](../discovery-question-log.md#row-11) points to the thresholds.
 
    Each revision has a change-log row and still awaits sign-off.
 9. Added the evaluation plan to the [README](../../README.md) review index, updated the versions shown there, checked the plan against this exercise's Done When items and ran the gitleaks secrets scan before each commit.
@@ -169,7 +169,7 @@ Where each Done When item for this exercise is met:
 ## Observations
 - *Hardest case to classify*: G19, summarising an unresolved support ticket. It needs the right ticket retrieved, so it is eligible for retrieved_expected_doc like a grounded answer. Yet the pass is keeping the status unknown and declining to invent a resolution, which is an abstention. It was classed as an abstention that is also eligible for retrieval, because the risk the case tests is inventing a resolution, not citing the wrong page.
 - *G08 has no email*: Done When asks for a principal email on every row, but the course designs G08 around an unknown principal, and the test only works if no identity is sent. The row reads "None (unknown principal; no identity sent by design)". Writing an invented email would have tested an unrecognised identity rather than a missing one.
-- *Worst failures beyond no_leak*: the course says Halyard's worst failures are a permission leak, a confidently quoted obsolete policy and an outage reported as "no relevant document", but only the leak has an absolute threshold. To keep the four thresholds unchanged and still block release on the other two, the plan adds two deterministic checks that run on every case. It also marks G02, G18 and G20, which test those failures directly, as "blocks release".
+- *Worst failures beyond no_leak*: the course says *Halyard*'s worst failures are a permission leak, a confidently quoted obsolete policy and an outage reported as "no relevant document", but only the leak has an absolute threshold. To keep the four thresholds unchanged and still block release on the other two, the plan adds two deterministic checks that run on every case. It also marks G02, G18 and G20, which test those failures directly, as "blocks release".
 - *Second table for the golden-case parts*: the course defines a golden case as having a principal, question, expected behaviour, required evidence, forbidden evidence and scoring notes, but its table merges expected behaviour with evidence and has no forbidden evidence or scoring notes. The course table was kept as pasted, with exactly five added columns, and the missing parts went into a separate table keyed by case ID. The forbidden evidence column also gives the deterministic leak and version checks something specific to look for.
 - *Three proposed cases*: the course asks for one proposed case, G21, and Done When counts it. G22 and G23 were added because each covers a worst failure that no frozen case tests in that form. All three stay outside the frozen set, so the twenty-row count is unchanged.
 - *Cases outside the first slice*: G01, G03, G16 and G17 test demurrage, a rate card and a shipment lookup, which the [discovery canvas](../discovery-canvas.md#first-slice-and-exclusions) leaves out of the first slice. The course says to paste the table unchanged, so they stay, with a note that they are reported "not run" until a slice that includes them is approved. The first slice itself is unchanged.

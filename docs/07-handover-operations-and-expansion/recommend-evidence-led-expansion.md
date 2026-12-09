@@ -33,13 +33,13 @@ Taken from expansion recommendation v0.1, handover pack v0.2 and the README revi
 - **README.md links every document and every module folder and tag**: the review index links the fourteen documents and the seven evidence folders; the module-07 tag link resolves only after the tag.
 
 ### Recommendation
-- **Rejected**: rate-card lookup, read-only CRM tools and ticket summarisation each need an access approval the files do not have (question log rows 6, 7, 15 and 16), so the course's "Assume no new access approvals" rules them out for now.
-- **Not a candidate**: shipment changes, a separate high-risk workflow (row 14).
-- **Recommended**: more approved ops policies, owned by the ops lead as source authority with one named owner per policy (row 2), gated by the pilot's four thresholds and both blocking checks, with new cases proposed for GS-0.3.
+- **Rejected**: rate-card lookup, read-only CRM tools and ticket summarisation each need an access approval the files do not have (question log rows [6](../discovery-question-log.md#row-6), [7](../discovery-question-log.md#row-7), [15](../discovery-question-log.md#row-15) and [16](../discovery-question-log.md#row-16)), so the course's "Assume no new access approvals" rules them out for now.
+- **Not a candidate**: shipment changes, a separate high-risk workflow ([row 14](../discovery-question-log.md#row-14)).
+- **Recommended**: more approved ops policies, owned by the ops lead as source authority with one named owner per policy ([row 2](../discovery-question-log.md#row-2)), gated by the pilot's four thresholds and both blocking checks, with new cases proposed for GS-0.3.
 
 ### Audit
 Pending. The embedded engineer clones the pushed branch into an empty directory, reads the fourteen documents in order and checks the first slice, the owners, the four thresholds and what is pending approval. This section will list each contradiction found and how it was resolved.
 
 ## Observations
 - **Result that would withdraw the recommendation**: the first pilot shows no improvement in matched-task outcomes against the baseline, or records any leak, superseded version cited as current or outage reported as "no relevant document". Either result means the pilot's own design is in question, so the team investigates or stops before adding sources.
-- **Comparison criteria without numbers**: no candidate has measured user value, because the baseline has not been taken (row 10). User value is therefore labelled Assumption or Interview claim, and the verdicts rest on evidence readiness and permissions.
+- **Comparison criteria without numbers**: no candidate has measured user value, because the baseline has not been taken ([row 10](../discovery-question-log.md#row-10)). User value is therefore labelled Assumption or Interview claim, and the verdicts rest on evidence readiness and permissions.

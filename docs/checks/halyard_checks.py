@@ -43,8 +43,9 @@ def slug(heading):
 
 
 def anchors(path):
-    return {slug(m.group(1)) for m in
-            re.finditer(r"(?m)^#{1,6}\s+(.*)$", strip_fences(path.read_text()))}
+    text = strip_fences(path.read_text())
+    return ({slug(m.group(1)) for m in re.finditer(r"(?m)^#{1,6}\s+(.*)$", text)}
+            | set(re.findall(r'<a id="([\w-]+)"></a>', text)))
 
 
 def main():
@@ -97,7 +98,7 @@ def main():
 
     # 3. Question-log rows and golden-case IDs referenced actually exist
     qlog = (docs / "discovery-question-log.md").read_text()
-    max_row = max(int(r) for r in re.findall(r"(?m)^\| (\d+) \|", qlog))
+    max_row = max(int(r) for r in re.findall(r'(?m)^\| <a id="row-(\d+)"></a>\d+ \|', qlog))
     evalp = docs / "eval-plan.md"
     cases = set(re.findall(r"(?m)^\| (G\d\d) \|", evalp.read_text())) if evalp.exists() else set()
     for p in all_md:
@@ -125,28 +126,28 @@ def main():
             prose = re.sub(r"https?://\S+", "", line)  # the GitHub username in URLs is exempt
             if owner and owner.lower() in prose.lower(): fail(f"{where}: repo owner named")
 
-    # 5. Labels: every label is well formed and starts its line or table cell
-    #    (module 02 line format). Whether a line is a claim is a judgement, so
+    # 5. Labels: every label is well formed and ends its line or table cell
+    #    (moved from the start of the line in module 07). Whether a line is a claim is a judgement, so
     #    unlabelled lines are a pre-tag hand check, not a script check.
     names = "|".join(map(re.escape, LABELS))
-    any_label = re.compile(r"\[\*([A-Z][a-z /]+)\* (?:\\)?\|([^\]]*)\]")
-    old_form = re.compile(r"\[\*(?:%s)\* (?:\\)?\|[^\]]*\](?: \|)?$|\(\*(?:%s)\* \|" % (names, names))
-    lead = re.compile(r"^\s*(?:- |\d+\. )?$|\| $")
+    any_label = re.compile(r"\[\*([A-Z][a-z /]+)\* (?:\\)?\|((?:[^\[\]]|\[[^\]]*\]\([^)]*\))*)\]")
+    old_form = re.compile(r"^\s*(?:- |\d+\. )?\[\*(?:%s)\* |\| \[\*(?:%s)\* |\(\*(?:%s)\* \|" % (names, names, names))
+    trail = re.compile(r"^\s*(?:\|.*)?$")
     ev = [p for p in all_md if p.parent.name[:2].isdigit()]
     for p in arts + ev:
         for i, line in enumerate(strip_fences(p.read_text()).splitlines(), 1):
             where = f"{p.relative_to(root)}:{i}"
             if old_form.search(line):
-                warn(f"{where}: label not at the start of the line in square brackets")
+                warn(f"{where}: label at the start of the line or cell; the label ends it, in square brackets")
             for m in any_label.finditer(line):
                 if m.group(1) not in LABELS:
                     warn(f"{where}: unknown label '{m.group(1)}'")
                 if "*Source*:" not in m.group(2):
                     warn(f"{where}: label without a Source")
-                if not lead.search(line[:m.start()]) and "`" not in line[:m.start()]:
-                    warn(f"{where}: text before the label; the label starts the line or cell")
+                if not trail.search(line[m.end():]) and line[:m.start()].count("`") % 2 == 0:
+                    warn(f"{where}: text after the label; the label ends the line or cell")
             if line.startswith("- ") and "*Source*: No source" in line and "[*Assumption*" not in line \
-                    and re.search(r"\d", line.split("] ", 1)[-1]):
+                    and re.search(r"\d", any_label.sub("", line)):
                 warn(f"{where}: number with 'No source' but not labelled Assumption")
             if re.search(r"\b\d+/\d+\b|\b0\.\d\d\b", line) and "[*Decision*" in line \
                     and "tabletop" in line.lower():
