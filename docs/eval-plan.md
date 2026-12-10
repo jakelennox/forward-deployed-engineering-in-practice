@@ -1,13 +1,15 @@
 # Ask Halyard evaluation plan
 
-- v0.13, Draft
+- v0.14, Draft
 
 ## Summary
-- **Purpose**: the test cases, pass rules, thresholds, budgets and fixed user-facing wording that decide whether *Ask Halyard* may be released.
+- **Purpose**: defines the test cases, pass rules, thresholds, budgets and fixed user-facing wording that decide whether *Ask Halyard* may be released.
 - **Decision needed**: the ops lead, Tom Reyes, approves the expected answers, thresholds and scoring method, and the legal lead, Lena Vogel, signs the legal boundary tests (question log rows [10](discovery-question-log.md#row-10), [11](discovery-question-log.md#row-11)); the sponsor and the platform team lead (to confirm) approve the budgets; no deadline has been agreed yet.
 - **Status**: draft; nothing approved; every case has blocked gold.
-- **Top blockers**: no named operations SME ([row 10](discovery-question-log.md#row-10)); no signed thresholds ([row 11](discovery-question-log.md#row-11)); no approved denial, empty-result or outage wording ([row 13](discovery-question-log.md#row-13)).
+- **Open questions**: [question log](discovery-question-log.md) rows [10](discovery-question-log.md#row-10) (operations SME), [11](discovery-question-log.md#row-11) (signed thresholds), [13](discovery-question-log.md#row-13) (denial, empty-result and outage wording).
 - **Handover reader**: the engineer or operating team running the next release decision.
+
+## About this plan
 
 - This plan defines what "working" means for *Ask Halyard* before anything is built: which test cases are run, what makes each one pass, who scores it, and how many passes are enough to release. An eval (evaluation) is "a repeatable set of test questions with expected behaviour, scored as pass rates"; terms are in the [glossary](glossary.md), and open questions are tracked by row number in the [question log](discovery-question-log.md).
 - Nothing in this plan is approved: no owner has confirmed any expected answer, and no threshold, budget or release rule has been signed off (question log [row 11](discovery-question-log.md#row-11)). [*Approval pending* | *Approver*: Ops lead; legal lead for the legal boundary tests | *Source*: HF-INT-01 Q11]
@@ -31,9 +33,9 @@
 ## Golden cases
 - The first five columns are the course's twenty case designs, pasted unchanged except that each principal's name is replaced by their lab test email (the team is kept). The last five columns are the embedded engineer's additions:
   - **Evidence locator or "blocked gold"**: a source locator (document plus page, or sheet plus cell) once an owner approves one; until then "blocked gold" and the owner who must supply it.
-  - **Owner**: the *Halyard* role that confirms the gold (approved expected answer); "(to confirm)" marks a role the course has not named.
-  - **Eligible metrics**: which of the four thresholds apply; "n/a" for the others.
-  - **Pass type**: grounded answer, abstention, no-leak or tool use, as defined in [Scoring](#scoring).
+  - **Owner**: names the *Halyard* role that confirms the gold (approved expected answer); "(to confirm)" marks a role the course has not named.
+  - **Eligible metrics**: lists which of the four thresholds apply and marks the others "n/a".
+  - **Pass type**: is grounded answer, abstention, no-leak or tool use, as defined in [Scoring](#scoring).
   - **Severity**: "blocks release" (one failure stops release) or "counts towards a threshold".
 - Every case is blocked gold: no approved document exists in this course, and the owners marked "(to confirm)" are not yet named (question log rows [2](discovery-question-log.md#row-2), [6](discovery-question-log.md#row-6), [7](discovery-question-log.md#row-7), [15](discovery-question-log.md#row-15), [16](discovery-question-log.md#row-16), [17](discovery-question-log.md#row-17)). [*Requires customer validation* | *Owner*: Each case's owner, via the sponsor | *Source*: Module 04, HF-INT-01 Q3]
 - The emails are lab test identities; typing one into a request is not a company login. G08 has no email because its principal is unknown by design: the test sends no identity, so no email can be shown. [*Supplied fact* | *Source*: Module 04]
@@ -224,7 +226,7 @@
 
 - A metric that does not fit a case is marked "n/a" for it, and a missing value is never counted as a pass. [*Supplied fact* | *Source*: Module 04]
 - Within the [pilot release set](#pilot-release-set), blocked and unrun cases stay in the denominator as not passed, so a threshold cannot be met by leaving hard cases unscored; cases outside the slice are reported as "not run, outside slice" and left out. [*Decision* | *Source*: Module 04]
-- A 5-case retrieval gate is weak: one miss gives 0.8, two misses fail it, and five cases say little about new questions. Proposed cases G21 to G24 widen the permission and freshness coverage in GS-0.2, not this gate: G21, G23, G24 and G26 are no-leak cases with retrieval n/a, and G22 needs a support ticket, which is outside the slice; G25, a slow-search case, also has retrieval n/a. Widening the gate needs more in-slice retrieval cases written for GS-0.2. [*Decision* | *Source*: Module 04]
+- A 5-case retrieval gate is weak: one miss gives 0.8, two misses fail it, and five cases say little about new questions. Proposed cases G21 to G26 widen the permission and freshness coverage in GS-0.2, not this gate: G21, G23, G24 and G26 are no-leak cases with retrieval n/a, and G22 needs a support ticket, which is outside the slice; G25, a slow-search case, also has retrieval n/a. Widening the gate needs more in-slice retrieval cases written for GS-0.2. [*Decision* | *Source*: Module 04]
 - One leak blocks release whatever the other averages say. [*Supplied fact* | *Source*: Module 04]
 - *Halyard* has not signed off these values (question log [row 11](discovery-question-log.md#row-11)). [*Approval pending* | *Approver*: Ops lead; legal lead for no_leak | *Source*: HF-INT-01 Q11]
 
@@ -266,7 +268,7 @@
 - **Decision**: Do not release; the tabletop result is blocked. [*Decision* | *Source*: Module 04]
 - **Reason**: no_leak is 0.95 against a required 1.0; a legal title shown to someone who may not see it is a disclosure, and one leak blocks release whatever the averages say, so passing routing (0.95), retrieval (0.85) and correctness (0.80) cannot offset it. [*Tabletop* | *Source*: Module 04, HF-INT-01 Q4, Q11]
 - **Investigation owner**: the embedded engineer (responsible: pauses the release, keeps redacted traces, finds which layer and which principal leaked); the legal lead, Lena Vogel, as assumed customer security (accountable: assesses the scope of exposure and signs off the fix; question log [row 5](discovery-question-log.md#row-5)). [*Decision* | *Source*: Module 01, HF-INT-01 Q4]
-- **What must be re-tested**: the full frozen set on the fixed version with every layer inspected and every version recorded; the five negative permission cases (G04, G05, G07, G08, G09) reviewed by the legal lead; a new regression case for the path that leaked; then the held-out acceptance set. [*Decision* | *Source*: Module 04, Module 05]
+- **What must be re-tested**: the team re-runs the full frozen set on the fixed version with every layer inspected and every version recorded; the five negative permission cases (G04, G05, G07, G08, G09) reviewed by the legal lead; a new regression case for the path that leaked; then the held-out acceptance set. [*Decision* | *Source*: Module 04, Module 05]
 
 ## Baseline design
 - A one-week measurement of today's process on matched tasks, so the pilot can later be compared with it; the method follows the [discovery canvas](discovery-canvas.md#current-workflow-and-baseline) and needs the ops lead's approval (question log [row 10](discovery-question-log.md#row-10)). [*Approval pending* | *Approver*: Ops lead | *Source*: Module 02, Module 04, HF-INT-01 Q8]
@@ -280,16 +282,16 @@
 - A good answer score is not a measured business saving; any time saving is claimed only from the pilot compared against this baseline. [*Supplied fact* | *Source*: Module 04]
 
 ## Proposed budgets
-- **Latency**: p50 (typical response time) at most 3 seconds and p95 (the time the slowest 5% exceed) at most 5 seconds, measured from the request arriving to a complete cited answer or abstention; approval pending. [*Approval pending* | *Approver*: Sponsor; platform team lead (to confirm) | *Source*: HF-INT-01 Q8]
+- **Latency**: p50 (typical response time) stays at most 3 seconds and p95 (the time the slowest 5% exceed) at most 5 seconds, measured from the request arriving to a complete cited answer or abstention; approval pending. [*Approval pending* | *Approver*: Sponsor; platform team lead (to confirm) | *Source*: HF-INT-01 Q8]
 - The only input is Priya's "A few seconds would feel good", given with the warning that no number can be approved for everybody; it is read as the typical case (p50), with a little headroom for the slowest requests. [*Assumption* | *Owner*: Sponsor | *Source*: HF-INT-01 Q8]
-- **Cost per request**: at most 8,000 tokens per request (question, retrieved passages and answer together), with an alert at 80%, and a placeholder of at most £0.01 per request for hosting compute; approval pending. [*Approval pending* | *Approver*: Sponsor; platform team lead (to confirm) | *Source*: Module 04]
+- **Cost per request**: each request uses at most 8,000 tokens (question, retrieved passages and answer together), with an alert at 80%, and a placeholder of at most £0.01 per request for hosting compute; approval pending. [*Approval pending* | *Approver*: Sponsor; platform team lead (to confirm) | *Source*: Module 04]
 - No input supports a cost figure: no budget is approved and this course uses no paid model API. The figures are placeholders to be recalculated from the token use measured in the spike and the hosting cost the platform team states; a hosted model would first need the legal lead's data-flow approval (question log [row 8](discovery-question-log.md#row-8)). [*Assumption* | *Owner*: Sponsor | *Source*: HF-BRIEF-01]
 
 - **Alert thresholds** for the other system measures, each a trigger for the response rule in the readiness plan's Observability and privacy row; approval pending: [*Approval pending* | *Approver*: Sponsor; platform team lead (to confirm) | *Source*: Module 05]
-  - **Error rate**: above 2% of requests over one hour.
+  - **Error rate**: alerts when errors exceed 2% of requests over one hour.
   - **Degraded responses**: any degraded response opens a check of the search store; 15 minutes degraded in a row escalates.
   - **Source age**: an approved source older than the maximum delay agreed in question log [row 3](discovery-question-log.md#row-3); until that is agreed, 7 days, matching the weekly re-confirmation in [row 3](discovery-question-log.md#row-3).
-  - **Queue depth**: any approved file not indexed within one refresh, or any item in the dead-letter queue (reviewed each working day).
+  - **Queue depth**: alerts when any approved file is not indexed within one refresh, or when any item sits in the dead-letter queue (reviewed each working day).
 - No input supports these four figures; they are the embedded engineer's starting proposals, to be replaced by the platform team's figures and the volumes from question log [row 21](discovery-question-log.md#row-21). [*Assumption* | *Owner*: Sponsor | *Source*: No source]
 
 ## Fixed wording
@@ -316,3 +318,4 @@
 | 0.11 | 2026-12-04 | 06 | Proposed G25: a search that responds only after the request time limit gets the degraded message, never an empty result; the degraded-service check and worst failure cover a timeout as well as an outage; degraded-service placeholder shortened to "...right now. Please try again later or contact:" followed by the team contact | Module 06 rehearsal self-review (platform operator question); readiness plan debt register (Missing rate limits) and Request limits | Pending |
 | 0.12 | 2026-12-04 | 06 | "Operations SME" follows the owner vocabulary in role boundaries; the degraded-service placeholder's label cites Module 06 | Pre-tag independent reviews | Pending |
 | 0.13 | 2026-12-07 | 07 | Proposed G26: a document whose access rule is narrowed leaves the index and every cache, so the asker gets the no accessible evidence reply; it joins G21 to G25 for GS-0.2 | Module 07 (legal-filename tabletop); readiness plan Freshness row | Pending |
+| 0.14 | 2026-12-10 | 07 | Weak-gate line names proposed cases G21 to G26; Open questions replace Top blockers; Purpose and eight field lines given a verb; description lines moved below the Summary; also records the Summary section opening (commit 0ba8b9d) and the end-of-line labels, question log links and italics (commit bef52c0), which had no change-log row | Module 07 fresh-clone audit (Exercise 2 step 4); review pass | Pending |

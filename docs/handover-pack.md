@@ -1,6 +1,6 @@
 # Ask Halyard handover pack
 
-- v0.5, Draft
+- v0.6, Draft
 
 ## Summary
 - **Purpose**: describes the planned service, its configuration set, the owners and coverage of each responsibility, the open risks and the acceptance decisions, so a receiving team can operate it without the embedded engineer.
@@ -8,6 +8,9 @@
 - **Status**: Planned service, tabletop evidence only
 - **Open questions**: [question log](discovery-question-log.md) rows [1](discovery-question-log.md#row-1) (pilot SOP approver), [5](discovery-question-log.md#row-5) (who approves source access and checks the legal lead independently), [9](discovery-question-log.md#row-9) (operating team), [19](discovery-question-log.md#row-19) (recovery targets), [22](discovery-question-log.md#row-22) (secrets).
 - **Handover reader**: the operating team that would run *Ask Halyard*, and the sponsor deciding what to accept.
+
+## About this pack
+
 - This pack is the operator's starting point. It links the earlier artefacts rather than restating them; the step-by-step responses to incidents are in the [runbook](runbook.md). Terms are in the [glossary](glossary.md); open questions are tracked by row number in the [question log](discovery-question-log.md).
 - Nothing described here has been built, deployed or run. Every identifier below reads "Planned", and the only rehearsal is a paper walk-through, recorded in the [exercise evidence](07-handover-operations-and-expansion/build-and-rehearse-the-handover-pack.md#results). [*Planned / not verified* | *Source*: Module 07]
 - No responsibility, coverage proposal or acceptance decision below has been agreed with *Halyard*. A pending signature stays pending. [*Approval pending* | *Approver*: Accountable role named in each row | *Source*: Module 07]
@@ -102,7 +105,7 @@
 | Pilot thresholds not signed ([row 11](discovery-question-log.md#row-11)) | High | Ops lead; legal lead for the boundary tests | Before stage 2 | Course starting thresholds used unchanged | No stage past stage 1 passes its gate |
 | Sponsor's name and authority not confirmed ([row 12](discovery-question-log.md#row-12)) | Medium | Sponsor | Before stage 2 | Approvals recorded only once [row 12](discovery-question-log.md#row-12) is answered | No approval can be recorded |
 | User-facing wording not approved ([row 13](discovery-question-log.md#row-13)) | High | Legal lead (denial wording); ops lead (team contacts and outage wording) | Before stage 3 | Placeholders in the evaluation plan's fixed wording | No pilot, because users would see unapproved wording |
-| Recovery targets not approved and restore not rehearsed ([row 19](discovery-question-log.md#row-19)) | High | Platform team lead (to confirm) | Before stage 4 | Proposals in the readiness plan | No broader release |
+| Recovery targets not approved and restore not rehearsed ([row 19](discovery-question-log.md#row-19)) | High | Sponsor, via the platform team lead (to confirm) | Before stage 4 | Proposals in the readiness plan | No broader release |
 | No team confirmed to make production changes ([row 20](discovery-question-log.md#row-20)) | High | Sponsor | Before stage 2 | No change made outside the lab | No stage past stage 1 starts |
 | Secrets storage and rotation not confirmed ([row 22](discovery-question-log.md#row-22)) | High | Customer IT (assumed: platform team), with customer security for source credentials | Before stage 2 | No real credential issued | No stage past stage 1 starts |
 | Leak reopening cannot be tested: proposed G21, G24 and G26 are not in a reviewed golden set | High | Legal lead | Before stage 3 | Reopening after a leak waits for GS-0.2 (see the [runbook](runbook.md#scenario-5-suspected-permission-leak)) | A leak during the pilot keeps the service off until GS-0.2 is reviewed |
@@ -123,7 +126,7 @@
 | Operations ownership acknowledged | Platform duty role | Runbook rehearsal, which the ops lead asked for before accepting handover (HF-INT-01 Q10), and escalation acknowledgement | Approval pending | Schedule rehearsal once the platform team agrees to operate ([row 9](discovery-question-log.md#row-9)) |
 | Recovery rehearsed | Ops lead accepts; the platform duty role rehearses | Approved recovery targets and a restore rehearsal with synthetic data, source replay and a reconciliation report ([row 19](discovery-question-log.md#row-19)); the rollback rehearsal from the last approved eval manifest | Approval pending | Platform team lead (to confirm) books the restore rehearsal ([row 19](discovery-question-log.md#row-19)) |
 | Known limitations understood | Sponsor | Sign-off of the [limitations statement](limitations-statement.md), whose ten rows are the terms of the pilot | Approval pending | Sponsor reviews the limitations statement |
-| Production use accepted | Ops lead | Written pilot acceptance against the signed thresholds and the baseline (rows [10](discovery-question-log.md#row-10), [11](discovery-question-log.md#row-11)); stage 4 entry conditions met | Approval pending | Wait for stage 3 exit |
+| Production use accepted | Ops lead | Written pilot acceptance against the signed thresholds and the baseline (rows [10](discovery-question-log.md#row-10), [11](discovery-question-log.md#row-11)); stage 3 exit evidence met ([staged release](production-readiness-plan.md#staged-release)) | Approval pending | Wait for stage 3 exit |
 
 - Recovery rehearsed is accepted by the ops lead, not the platform team lead, because the platform team lead approves the recovery targets as platform owner ([row 19](discovery-question-log.md#row-19)) and fills the duty role that rehearses, and nobody approves their own work. [*Decision* | *Source*: Module 01, Module 05, Module 07]
 
@@ -136,3 +139,4 @@
 | 0.3 | 2026-12-08 | 07 | Training section added (who is trained and the three skills the course names) with its open risk; runbook link follows the numbered scenario headers | Module 07; runbook v0.2; engineer review | Pending |
 | 0.4 | 2026-12-08 | 07 | Excluded actions written as a full sentence; source coverage line reworded; `searchChunks` back in code format | Module 07; engineer review | Pending |
 | 0.5 | 2026-12-09 | 07 | Field lines rewritten to start with a verb, including every Linked artefacts line; trust boundaries reworded; labels moved to the end of each line; question log references linked to their rows | Module 07; engineer cold-read review | Pending |
+| 0.6 | 2026-12-10 | 07 | Production use accepted needs the stage 3 exit evidence, since stage 4 entry itself needs that acceptance; row 19 risk owner follows the question log; description lines moved below the Summary | Module 07 fresh-clone audit (Exercise 2 step 4); review pass | Pending |

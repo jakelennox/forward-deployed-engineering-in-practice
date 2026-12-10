@@ -1,15 +1,17 @@
 # Ask Halyard data inventory
 
-- v0.7, Draft
+- v0.8, Draft
 
 ## Summary
-- **Purpose**: one row per data source, saying what is known, what is unchecked and who can close each gap.
+- **Purpose**: gives one row per data source, saying what is known, what is unchecked and who can close each gap.
 - **Decision needed**: the ops lead, Tom Reyes, approves the pilot SOP in writing (question log [row 1](discovery-question-log.md#row-1)); the legal lead, Lena Vogel, approves the data flow before any real document is indexed ([row 8](discovery-question-log.md#row-8)); no deadline has been agreed yet.
 - **Status**: draft; nothing profiled or observed.
 - **Open questions**: [question log](discovery-question-log.md) rows [1](discovery-question-log.md#row-1) (pilot SOP approver), [3](discovery-question-log.md#row-3) (how old versions are retired), [8](discovery-question-log.md#row-8) (data flow), [17](discovery-question-log.md#row-17) (shared-drive volumes and formats).
 - **Handover reader**: the engineer who first profiles *Halyard*'s real files.
 
-- This inventory lists every data source *Ask Halyard* might use, one row per source or part of a source, so that a reader can see what is known about each before anything is built. The pilot it supports is the one chosen in the [discovery canvas](discovery-canvas.md): a read-only lookup of approved ops policy, starting with the temperature-sensitive handling SOP. [*Decision* | *Source*: Module 03]
+## About this inventory
+
+- This inventory lists every data source *Ask Halyard* might use, one row per source or part of a source, so that a reader can see what is known about each before anything is built. The pilot it supports is the one chosen in the [discovery canvas](discovery-canvas.md): a read-only lookup of the temperature-sensitive handling SOP only; other ops policies are a later slice ([expansion recommendation](expansion-recommendation.md#recommendation)). [*Decision* | *Source*: Module 03, Module 07]
 - The embedded engineer does not have *Halyard*'s files. Every count below is the client's own description of its data, and the lab paths (`lab/shared-drive/`, `lab/tickets.jsonl`, `./lakehouse`) belong to later technical courses, so no file has been opened, parsed or counted. [*Supplied fact* | *Source*: Module 03]
 - Nothing in this inventory is observed. Every check is labelled `Planned / not verified` (designed but not run) and every gap only *Halyard* can close is labelled `Requires customer validation`, with the [question log](discovery-question-log.md) row that tracks it. [*Decision* | *Source*: Module 03]
 
@@ -18,10 +20,10 @@
 - Each source is one small two-column table (the course allows this vertical layout when thirteen columns are unreadable). Every value starts with its evidence label and source, in the format set by [evidence-labels.md](evidence-labels.md).
 - "Unknown; owner: X" means role X is asked to resolve the gap; it is a complete answer, not an empty cell. Roles marked "(to confirm)" are not named in any course source.
 - Terms used below: [*Supplied fact* | *Source*: Module 03]
-  - **Ingestion**: copying source data into the assistant's own store.
-  - **Index**: the store of short passages cut from documents, which the search reads instead of the original files.
-  - **Principal**: the identity making a request, a person or a program.
-  - **ACL**: access control list, the record of who may read what.
+  - **Ingestion**: means copying source data into the assistant's own store.
+  - **Index**: is the store of short passages cut from documents, which the search reads instead of the original files.
+  - **Principal**: is the identity making a request, a person or a program.
+  - **ACL**: stands for access control list, the record of who may read what.
   - **Fail closed**: when unsure who is asking, return nothing.
 - Different sources are the authority for different things: a shipment status comes from the CRM, a policy from an approved document, and support tickets are never authority for policy or operational instructions. [*Supplied fact* | *Source*: Module 03]
 
@@ -268,7 +270,7 @@ Rows:
 
 1. **Ops SOPs ([row 4](#4-ops-sops-shared-drive-ops))**: the only source with a named owner is one document. [*Decision* | *Source*: HF-INT-01 Q3, HF-BRIEF-01]
    - **What was noticed**: the ops lead can vouch for the temperature-sensitive handling SOP and nothing else, and rejects both automatic version signals (a "v2" filename and the modification date); the brief warns of superseded versions and duplicate files.
-   - **Decision it changes**: the pilot indexes that one owner-approved SOP, not the `ops/` folder. Indexing the folder would also index superseded copies, with no rule to keep them out. Other SOPs join only as the owner list grows (question log rows [1](discovery-question-log.md#row-1), [2](discovery-question-log.md#row-2)).
+   - **Decision it changes**: the pilot indexes that one owner-approved SOP, not the `ops/` folder. Indexing the folder would also index superseded copies, with no rule to keep them out. Other SOPs join only through the [expansion slice](expansion-recommendation.md#recommendation), after the pilot exits stage 3 and each has a named owner (question log rows [1](discovery-question-log.md#row-1), [2](discovery-question-log.md#row-2)).
 2. **Shared-drive access rules ([row 9](#9-shared-drive-access-rules-acljson))**: the lab rules are clear, but production identity is unknown and the person who sets the rules is assumed to approve them too. [*Decision* | *Source*: Module 03, HF-BRIEF-01, HF-INT-01 Q4]
    - **What was noticed**: `acl.json` grants folders to teams, not to people or documents, so a copied file silently takes on a more open folder's rule. How a real user's teams reach the search is unconfirmed, and the legal lead both sets the rules and is assumed to be customer security (question log rows [4](discovery-question-log.md#row-4), [5](discovery-question-log.md#row-5)).
    - **Decision it changes**: permission tests run on generated lab principals only, and the feasibility decision cannot pass on parsing quality alone. Production identity is a blocker for any pilot with real users, not a risk.
@@ -306,3 +308,4 @@ Rows:
 | 0.5 | 2026-12-02 | 05 | At a glance block added; the search index row lists the generated duplicate SOP copy, oversized archive and unsupported `.dbf` file that golden cases G11, G14 and G15 need, each with its recorded processing state | Module 03 sample selection; Module 04 G11, G14, G15; review pass | Pending |
 | 0.6 | 2026-12-03 | 06 | Evidence labels moved to the end of each line in square brackets; labels removed from the version line, the At a glance block, the change log's lead line and lines that only describe this file | Module 06 engineer review; evidence labels rules (placement, which lines carry a label) | Pending |
 | 0.7 | 2026-12-03 | 06 | Evidence labels moved to the start of each line or table cell in square brackets, following module 02's line format | Module 06 engineer review; module 02 line format; evidence labels rules (placement) | Pending |
+| 0.8 | 2026-12-10 | 07 | First slice is the handling SOP only; other SOPs join through the expansion slice after stage 3; Purpose and term definitions given a verb; description lines moved below the Summary; also records the Summary section opening (commit 0ba8b9d) and the end-of-line labels, question log links and italics (commit bef52c0), which had no change-log row | Module 07 fresh-clone audit (Exercise 2 step 4); review pass | Pending |

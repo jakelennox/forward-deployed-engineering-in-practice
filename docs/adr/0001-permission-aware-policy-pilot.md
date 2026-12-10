@@ -1,13 +1,16 @@
 # 0001: Permission-aware policy pilot
 
-- v0.8, Draft
+- v0.9, Draft
 
 ## Summary
 - **Purpose**: records why the pilot recommends the local PostgreSQL-first slice with hybrid search, and the observable triggers that would reopen the choice.
 - **Decision needed**: the sponsor approves the scope, the legal lead, Lena Vogel, the data flow, and the platform team lead (to confirm) the operation (question log rows [8](../discovery-question-log.md#row-8), [9](../discovery-question-log.md#row-9), [12](../discovery-question-log.md#row-12)); no deadline has been agreed yet.
 - **Status**: proposed; approval pending.
-- **Top blockers**: no company login connected ([row 4](../discovery-question-log.md#row-4)); data flow not approved ([row 8](../discovery-question-log.md#row-8)); no team has agreed to operate the service ([row 9](../discovery-question-log.md#row-9)).
+- **Open questions**: [question log](../discovery-question-log.md) rows [4](../discovery-question-log.md#row-4) (company login), [8](../discovery-question-log.md#row-8) (data flow), [9](../discovery-question-log.md#row-9) (operating team).
 - **Handover reader**: the next engineer or operating team deciding whether to change the search method or the deployment.
+
+## About this record
+
 - Status: Proposed; approval pending (question log rows [8](../discovery-question-log.md#row-8), [9](../discovery-question-log.md#row-9), [12](../discovery-question-log.md#row-12)). [*Approval pending* | *Approver*: Sponsor for scope; legal lead for the data flow; platform team lead (to confirm) for operation | *Source*: Module 05, HF-INT-01 Q5, Q10]
 - An architecture decision record (ADR) is a short note of one decision, its alternatives and when to revisit it. This one is written for a reader who was not in the room: the next engineer or operating team, who needs to know why the pilot is built this way and what would reopen the choice. Terms are in the [glossary](../glossary.md); open questions are tracked by row in the [question log](../discovery-question-log.md).
 
@@ -54,11 +57,11 @@
 
 ## Revisit triggers
 - Each trigger is observable, and any one reopens this decision: [*Decision* | *Source*: Module 04, Module 05]
-  - **Latency budget missed**: p95 above the proposed 5 seconds over any pilot week.
-  - **Retrieval below threshold**: retrieved_expected_doc below 0.8 on the retrieval probe set after the hybrid and reranking comparison.
+  - **Latency budget missed**: p95 stays above the proposed 5 seconds over any pilot week.
+  - **Retrieval below threshold**: retrieved_expected_doc stays below 0.8 on the retrieval probe set after the hybrid and reranking comparison.
   - **Indexing limit**: a full re-index cannot finish within the maximum delay the ops lead agrees for retiring an old policy version ([row 3](../discovery-question-log.md#row-3)).
   - **Deployment constraint changed**: the legal lead approves a hosted data flow ([row 8](../discovery-question-log.md#row-8)), or the platform team declines to operate the service ([row 9](../discovery-question-log.md#row-9)).
-  - **Cache crosses a boundary**: any cached citation served to a principal other than the one it was saved for, in a test or in use.
+  - **Cache crosses a boundary**: the cache serves any cached citation to a principal other than the one it was saved for, in a test or in use.
 
 ## Change log
 
@@ -72,3 +75,4 @@
 | 0.6 | 2026-12-03 | 06 | Evidence labels moved to the start of each line or table cell in square brackets, following module 02's line format | Module 06 engineer review; module 02 line format; evidence labels rules (placement) | Pending |
 | 0.7 | 2026-12-03 | 06 | Exact-word cases line: the probe set's title, version and section lookups are the slice's lexical cases; code lookups such as an account number (G03) wait for rate cards | Pull request review; Module 06 | Pending |
 | 0.8 | 2026-12-07 | 07 | The platform team's agreement ([row 9](../discovery-question-log.md#row-9)) is on the path to the pilot and any broader release; stage approvals read "acceptance of production use", because the course's "Business acceptance" is the sponsor's scope decision | Module 07 ("operational ownership is a release blocker"); Module 01 | Pending |
+| 0.9 | 2026-12-10 | 07 | Open questions replace Top blockers; status and description lines moved below the Summary; three revisit triggers given a verb; also records the Summary section opening (commit 0ba8b9d) and the end-of-line labels, question log links and italics (commit bef52c0), which had no change-log row | Module 07 fresh-clone audit (Exercise 2 step 4); review pass | Pending |

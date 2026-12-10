@@ -8,7 +8,9 @@ Compare candidate slices for the work after the first policy pilot, assuming no 
 2. Recommended more approved ops policies, with the hypothesis, source owner, timebox, acceptance gates, file-level access check, security line and stop rule, and linked the recommendation to the original user problem and the pilot's current blockers.
 3. Added the expansion recommendation to the README review index, so the index links all fourteen documents, and added a link to each module's evidence folder.
 4. Linked the recommendation from the [handover pack](../handover-pack.md#linked-artefacts) (v0.2).
-5. The fresh-clone audit follows this commit, once the branch is pushed (see [Audit](#audit)).
+5. Cloned the pushed branch at e4d0034 into an empty directory (`~/Dev/fdeip-review-clone`) and read the fourteen documents in review-index order, checking the first slice, the owners, the four thresholds and what is still pending approval, including who approves reopening after an incident.
+6. Checked the same fourteen documents and the business context against the current CLAUDE.md writing rules: a verb in every field line, labels at the end of the line or cell, question log links, names in italics and the Summary section layout.
+7. Fixed each contradiction in the document that was wrong, using the module precedence rule and the fact-home rule, and fixed the rule breaches; each changed artefact has a change-log row (see [Audit](#audit)).
 
 ## Commands
 ~~~bash
@@ -23,10 +25,15 @@ for f in docs/[0-9][0-9]-*/*.md; do
 done
 gitleaks git --redact -v .
 gitleaks dir --redact .
+# fresh-clone audit (run in the clone)
+git -C ../fdeip-review-clone log --oneline -1
+grep -cF -- "stage 4 entry conditions met" docs/handover-pack.md
+grep -cF -- "the ops lead's written pilot acceptance" docs/production-readiness-plan.md
+git log --format='%h %s' module-06..HEAD -- docs/engagement-charter.md
 ~~~
 
 ## Results
-Taken from expansion recommendation v0.1, handover pack v0.2 and the README review index.
+Taken from expansion recommendation v0.1, handover pack v0.2 and the README review index; the audit was taken from the clone at e4d0034, and its fixes produced the versions listed under [Audit](#audit).
 
 ### Done When items this exercise covers
 - **docs/expansion-recommendation.md compares at least three slices and recommends one with a stop rule**: five slices in [Comparison](../expansion-recommendation.md#comparison); the stop rule is in [Recommendation](../expansion-recommendation.md#recommendation).
@@ -38,8 +45,21 @@ Taken from expansion recommendation v0.1, handover pack v0.2 and the README revi
 - **Recommended**: more approved ops policies, owned by the ops lead as source authority with one named owner per policy ([row 2](../discovery-question-log.md#row-2)), gated by the pilot's four thresholds and both blocking checks, with new cases proposed for GS-0.3.
 
 ### Audit
-Pending. The embedded engineer clones the pushed branch into an empty directory, reads the fourteen documents in order and checks the first slice, the owners, the four thresholds and what is pending approval. This section will list each contradiction found and how it was resolved.
+- Fresh clone at e4d0034, fourteen documents read in review-index order; nine contradictions found and fixed. Each quoted phrase was checked to occur once in its file with `grep -cF`. [*Decision* | *Source*: Module 07]
+- **C1, no-answer reply**: the [decomposition memo](../decomposition-memo.md) said "ask the ops lead" and "cannot answer, ask the owner", while the [evaluation plan](../eval-plan.md#fixed-wording) ends every abstention with the asker's team contact; the memo was wrong (the evaluation plan is the home for fixed wording) and now links the fixed wording (memo v0.9). [*Decision* | *Source*: Module 06, Module 07]
+- **C2, legal-question reply**: the [limitations statement](../limitations-statement.md) said "The reply points to the legal team", a referral the evaluation plan forbids for G04 and G05; it now names the user's team contact (limitations v0.7). [*Decision* | *Source*: Module 06, Module 07]
+- **C3, first slice**: the handover pack, limitations statement and expansion recommendation keep the pilot to the handling SOP, while the data inventory, canvas and question log [row 2](../discovery-question-log.md#row-2) let other SOPs join the pilot as owners are named; module 07 lists more approved ops policies as an expansion candidate, so the inventory (the home for slice scope), the canvas and row 2 now say other policies are a later slice (inventory v0.8, canvas v0.12, question log v0.16). [*Decision* | *Source*: Module 07]
+- **C4, reopening after a leak**: the [runbook](../runbook.md#scenario-5-suspected-permission-leak) needs the incident owner and the independent reviewer named through [row 5](../discovery-question-log.md#row-5) together, while the charter and the readiness plan's tabletop let customer security, or the legal lead, sign off alone; the role boundaries Incident response row now records both approvers, and the charter and tabletop follow it (role boundaries v0.14, charter v0.14, readiness plan v0.12). [*Decision* | *Source*: Module 01, Module 07]
+- **C5, which leaks wait for GS-0.2**: the runbook's Verification runs proposed G21, G24 and G26 for every leak, but the next line blocked reopening only after a group or access-rule change, and the handover pack blocks it after any leak; the runbook line now says any leak (runbook v0.5). [*Decision* | *Source*: Module 07]
+- **C6, service incidents**: the role boundaries made the ops lead accountable for service incidents, while the runbook lets the platform duty role reopen after an outage or backlog; the Incident response row now names the ops lead until the platform team agrees to operate ([row 9](../discovery-question-log.md#row-9)), then the platform duty role (role boundaries v0.14). [*Decision* | *Source*: Module 01, Module 07]
+- **C7, circular gate**: the handover pack's Production use accepted row needed "stage 4 entry conditions met", and stage 4 entry needs that acceptance, so no system could pass; the row now needs the stage 3 exit evidence (handover pack v0.6). [*Decision* | *Source*: Module 05, Module 07]
+- **C8, owner strings**: the canvas, memo and readiness plan named the legal lead as owner of [row 4](../discovery-question-log.md#row-4), whose owner is customer security (assumed: legal lead); the canvas named the sponsor for rows [2](../discovery-question-log.md#row-2) and [6](../discovery-question-log.md#row-6); the handover pack named the platform team lead for [row 19](../discovery-question-log.md#row-19), which the sponsor owns; each now follows the question log row. [*Decision* | *Source*: Module 05, Module 07]
+- **C9, proposed cases**: the evaluation plan's weak-gate line said "G21 to G24" while the plan proposes G21 to G26; it now says G21 to G26 (evaluation plan v0.14). [*Decision* | *Source*: Module 07]
+- **Thresholds**: no contradiction; the four values match in the charter, canvas, evaluation plan, ADR and expansion recommendation, and the pilot release set denominators (16, 5, 16 and 9) match the readiness plan's stage 1 exit. [*Decision* | *Source*: Module 04, Module 05]
+- **Rule compliance fixes**: Summary sections now hold only their five bullets, with other lines under a heading below (fourteen artefacts); Open questions replace Top blockers in five artefacts; 35 field lines and 6 Purpose lines given a verb (the release-set list in the evaluation plan stays a list, because the check script reads it); 11 plain row numbers in the question log linked; the runbook's "7 days" no longer links to question log row 7. CLAUDE.md now lets the limitations statement's Label column keep its labels without square brackets, and lets the Summary's Status, Open questions and Handover reader lines stay phrases. [*Decision* | *Source*: Module 07]
+- **Change logs**: commits 0ba8b9d and bef52c0 changed earlier artefacts and the business context without a change-log row; each file's row for this commit records those changes, because a row cannot be added later to an earlier commit. [*Decision* | *Source*: Module 07]
 
 ## Observations
 - **Result that would withdraw the recommendation**: the first pilot shows no improvement in matched-task outcomes against the baseline, or records any leak, superseded version cited as current or outage reported as "no relevant document". Either result means the pilot's own design is in question, so the team investigates or stops before adding sources.
+- *Module precedence in the audit*: C3 applies module 07's expansion candidates over module 02 and module 03 wording that let more SOPs join the pilot; C4 applies module 07's "Named incident owner and security approval" over the module 01 charter and module 05 tabletop; C6 applies module 07's "Service operation | Platform duty role" over the module 01 incident row.
 - **Comparison criteria without numbers**: no candidate has measured user value, because the baseline has not been taken ([row 10](../discovery-question-log.md#row-10)). User value is therefore labelled Assumption or Interview claim, and the verdicts rest on evidence readiness and permissions.

@@ -1,6 +1,6 @@
 # Ask Halyard engagement charter
 
-- v0.13, Draft
+- v0.14, Draft
 
 ## Summary
 - **Purpose**: Bounds the *Ask Halyard* engagement: sponsor, outcome, exclusions, decision rights and the evidence a release needs.
@@ -8,9 +8,12 @@
 - **Status**: Draft; nothing approved.
 - **Open questions**: [question log](discovery-question-log.md) rows [5](discovery-question-log.md#row-5) (who checks the legal lead's access boundary independently), [10](discovery-question-log.md#row-10) (baseline), [11](discovery-question-log.md#row-11) (pass thresholds), [12](discovery-question-log.md#row-12) (who the sponsor is).
 - **Handover reader**: The sponsor, and the next engineer joining the engagement.
+
+## Engagement terms
+
 - **Context**: *Halyard Freight* is a fictional freight forwarder with about 600 staff and offices in Rotterdam, Felixstowe and Singapore. Its guidance is spread across a shared drive, the customer records system (CRM) and old support tickets, and the sponsor has asked for *Ask Halyard*, an assistant that answers staff questions. [*Supplied fact* | *Source*: Module 01, HF-BRIEF-01]
 - **How to read this charter**: Each claim starts with an evidence label and its source, in square brackets ([evidence-labels.md](evidence-labels.md)); terms are in the [glossary](glossary.md), and open questions are tracked by row number in the [question log](discovery-question-log.md).
-- **Sponsor**: The person at *Halyard* who requested *Ask Halyard* and approves its scope. [*Supplied fact* | *Source*: Module 01, Module 02]
+- **Sponsor**: Requested *Ask Halyard* and approves its scope. [*Supplied fact* | *Source*: Module 01, Module 02]
   - The working title "Halyard head of operations" is a placeholder; the sponsor is not yet named, and whether they also hold budget and release authority is unconfirmed (question log [row 12](discovery-question-log.md#row-12)). [*Requires customer validation* | *Owner*: Sponsor | *Source*: Module 02, HF-BRIEF-01]
 - **Engineer**: The embedded engineer does the work and produces the evidence, but approves nothing on *Halyard*'s behalf. [*Approval pending* | *Approver*: Sponsor | *Source*: Module 01]
   - Owns discovery, design and the release evidence. [*Approval pending* | *Approver*: Sponsor | *Source*: Module 01]
@@ -21,7 +24,7 @@
   - The only figure today, "perhaps fifteen minutes" for one lookup, was not timed, so it is neither a baseline nor a saving. [*Interview claim* | *Source*: HF-INT-01 Q1 | *Speaker*: Priya]
   - Also counted: interruptions to colleagues asking which policy version is current. [*Assumption* | *Owner*: Ops lead | *Source*: Module 01]
   - Target: approved by the ops lead as part of pilot acceptance, and set with the sponsor once the baseline exists; no number is set before then (question log rows [10](discovery-question-log.md#row-10), [11](discovery-question-log.md#row-11)). [*Approval pending* | *Approver*: Ops lead | *Source*: HF-BRIEF-01, Module 01]
-- **First users**: Sales and operations staff who today interrupt a colleague to find out which version of a policy is current. [*Approval pending* | *Approver*: Sponsor | *Source*: Module 01]
+- **First users**: Are the sales and operations staff who today interrupt a colleague to find out which version of a policy is current. [*Approval pending* | *Approver*: Sponsor | *Source*: Module 01]
   - Ops policies can be visible to sales, so both groups can use a pilot built on ops policies. [*Interview claim* | *Source*: HF-INT-01 Q4 | *Speaker*: Lena]
 - **Not in scope**: The first release answers questions and changes nothing. [*Supplied fact* | *Source*: Module 01]
   - Any action on shipments or change to *Halyard* systems; the assistant is read-only. [*Approval pending* | *Approver*: Sponsor | *Source*: Module 01, HF-INT-01 Q9]
@@ -46,7 +49,7 @@
 - **Escalation**: An access-control failure pauses the release immediately (stop condition). [*Approval pending* | *Approver*: Customer security | *Source*: Module 01]
   - An unapproved data transfer outside *Halyard*, or an answer presented as contractual authority without a source, also pauses the release. [*Interview claim* | *Source*: HF-INT-01 Q11 | *Speaker*: Lena]
   - Confidently quoting an obsolete policy, or reporting a search outage as "no relevant document", also pauses the release; with a permission leak, these are the course's three worst failures for *Halyard*, and the [evaluation plan](eval-plan.md#what-failure-matters-most) tests each one. [*Approval pending* | *Approver*: Ops lead | *Source*: Module 04]
-  - Customer security signs off an access-control fix before the release resumes. [*Approval pending* | *Approver*: Customer security | *Source*: No source]
+  - Customer security and the independent reviewer named through question log [row 5](discovery-question-log.md#row-5) sign off an access-control fix together before the release resumes, because customer security also owns the incident ([role boundaries](role-boundaries.md), Incident response row). [*Approval pending* | *Approver*: Customer security, with the independent reviewer | *Source*: Module 01, Module 07]
   - Scope conflicts go to the sponsor. [*Approval pending* | *Approver*: Sponsor | *Source*: No source]
 - **Open assumption**: Every current policy has a named owner who can say which version is approved; a policy without one stays out of the pilot. [*Assumption* | *Owner*: Ops lead | *Source*: Module 01]
   - Confirmed for 1 document only: the ops lead can name the current handling SOP for the first pilot. [*Interview claim* | *Source*: HF-INT-01 Q3 | *Speaker*: Tom]
@@ -69,3 +72,4 @@
 | 0.11 | 2026-12-02 | 05 | At a glance block added; the legal boundary review line is labelled Approval pending (a release condition the legal lead has said they will meet), not an interview claim; the abstention line links the fixed wording; change-log row 0.9 reworded so it no longer reads as an approval | HF-INT-01 Q11; evaluation plan v0.7; review pass | Pending |
 | 0.12 | 2026-12-03 | 06 | Evidence labels moved to the end of each line in square brackets; labels removed from the version line, the At a glance block, the change log's lead line and lines that only describe this file | Module 06 engineer review; evidence labels rules (placement, which lines carry a label) | Pending |
 | 0.13 | 2026-12-03 | 06 | Evidence labels moved to the start of each line or table cell in square brackets, following module 02's line format | Module 06 engineer review; module 02 line format; evidence labels rules (placement) | Pending |
+| 0.14 | 2026-12-10 | 07 | Summary section followed by an Engagement terms heading, so only the five Summary bullets sit in the Summary; sponsor and first-users lines given a verb; an access-control fix is signed off by customer security together with the independent reviewer before the release resumes; also records the Summary section opening (commit 0ba8b9d) and the end-of-line labels, question log links and italics (commit bef52c0), which had no change-log row | Module 07 fresh-clone audit (Exercise 2 step 4); review pass | Pending |

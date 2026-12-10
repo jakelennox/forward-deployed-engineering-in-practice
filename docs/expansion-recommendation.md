@@ -1,6 +1,6 @@
 # Ask Halyard expansion recommendation
 
-- v0.1, Draft
+- v0.2, Draft
 
 ## Summary
 - **Purpose**: compares five candidate slices on user value, evidence readiness, permission complexity, operating cost and reversibility, and recommends one bounded experiment.
@@ -8,6 +8,9 @@
 - **Status**: Recommendation only; nothing is built, and the first pilot has not run.
 - **Open questions**: [question log](discovery-question-log.md) rows [2](discovery-question-log.md#row-2) (owner per policy), [10](discovery-question-log.md#row-10) (baseline), [11](discovery-question-log.md#row-11) (pass thresholds), [17](discovery-question-log.md#row-17) (files more restricted than their folder); the pilot's own blockers come first (see [Links to the problem and blockers](#links-to-the-problem-and-blockers)).
 - **Handover reader**: the sponsor deciding what comes after the pilot, and the ops lead as source authority.
+
+## About this recommendation
+
 - Terms are in the [glossary](glossary.md); open questions are tracked by row number in the [question log](discovery-question-log.md).
 - Expansion does not mean ingesting every folder or switching on write actions. If the first pilot did not improve matched-task outcomes, the team investigates or stops before scaling. [*Supplied fact* | *Source*: Module 07]
 - **Assume no new access approvals**: the comparison counts as ready only what the approvals already planned for the pilot allow. A candidate that needs a new access approval is not recommended now. [*Decision* | *Source*: Module 07]
@@ -32,7 +35,7 @@
 
 - **Slice**: add more approved ops policies to the pilot's service, for the same users, through the same `searchChunks` permission check. [*Decision* | *Source*: Module 07]
 - **Hypothesis**: staff answer more matched-task questions with the approved, cited answer, with no additional leak, superseded version cited or outage reported as "no relevant document". [*Assumption* | *Owner*: Ops lead | *Source*: Module 02, Module 07]
-- **Source owner**: the ops lead as source authority, with one named owner for each added policy, recorded with file, version, approver and approval date (question log [row 2](discovery-question-log.md#row-2)). [*Requires customer validation* | *Owner*: Ops lead | *Source*: Module 02, Module 07]
+- **Source owner**: the ops lead owns the slice as source authority, with one named owner for each added policy, recorded with file, version, approver and approval date (question log [row 2](discovery-question-log.md#row-2)). [*Requires customer validation* | *Owner*: Ops lead | *Source*: Module 02, Module 07]
 - **Timebox**: two weeks, starting after the first pilot exits stage 3. No source gives a length; the sponsor sets it. [*Assumption* | *Owner*: Sponsor | *Source*: No source]
 - **Acceptance gates**: the same four thresholds and both blocking checks as the pilot, from the [evaluation plan](eval-plan.md#thresholds), on the pilot release set plus the new cases below. [*Decision* | *Source*: Module 04, Module 07]
 - **New cases**: each added policy gets cases for a grounded answer, its superseded copy and a user who may not see it. They are proposed for golden set GS-0.3 and run only after review. [*Decision* | *Source*: Module 04]
@@ -56,3 +59,4 @@
 | Version | Date | Module | Change | Based on | Approval |
 |---|---|---|---|---|---|
 | 0.1 | 2026-12-07 | 07 | First version: five candidate slices compared; more approved ops policies recommended with hypothesis, source owner, timebox, gates, file-level access check, security line and stop rule | Module 07; question log rows [2](discovery-question-log.md#row-2), [6](discovery-question-log.md#row-6), [7](discovery-question-log.md#row-7), [14](discovery-question-log.md#row-14) to [17](discovery-question-log.md#row-17); evaluation plan v0.13; handover pack v0.1 | Pending |
+| 0.2 | 2026-12-10 | 07 | Source owner line given a verb; description lines moved below the Summary; also records the Summary section opening (commit 0ba8b9d) and the end-of-line labels, question log links and italics (commit bef52c0), which had no change-log row | Module 07 fresh-clone audit (Exercise 2 step 4); review pass | Pending |

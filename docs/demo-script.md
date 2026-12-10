@@ -1,12 +1,12 @@
 # Ask Halyard demo script
 
-- v0.11, Draft
+- v0.12, Draft
 
 ## Summary
-- **Audience**: the sponsor (the operations sponsor, not yet named; question log [row 12](discovery-question-log.md#row-12)).
-- **Decision requested**: approve the timeboxed feasibility spike in the [decomposition memo](decomposition-memo.md#decision-requested); no deadline has been agreed yet.
+- **Purpose**: runs a ten-minute storyboard demo for the sponsor (the operations sponsor, not yet named; question log [row 12](discovery-question-log.md#row-12)) that asks for one decision.
+- **Decision needed**: the sponsor approves the timeboxed feasibility spike in the [decomposition memo](decomposition-memo.md#decision-requested); no deadline has been agreed yet.
 - **Status**: storyboard; nothing is built or running, so every screen, reply and timing below is a mock-up.
-- **Top blockers**: approval of the pilot SOP version ([row 1](discovery-question-log.md#row-1)); who approves source access and checks the legal lead independently ([row 5](discovery-question-log.md#row-5)); the legal lead's signed access matrix (WP3 in the [memo](decomposition-memo.md#dependencies-and-owners)); the full list is in the [readiness plan](production-readiness-plan.md#staged-release).
+- **Open questions**: [question log](discovery-question-log.md) rows [1](discovery-question-log.md#row-1) (pilot SOP version), [4](discovery-question-log.md#row-4) (signed access matrix, WP3 in the [memo](decomposition-memo.md#dependencies-and-owners)), [5](discovery-question-log.md#row-5) (who approves source access and checks the legal lead independently); the full list is in the [readiness plan](production-readiness-plan.md#staged-release).
 - **Handover reader**: the next engineer presenting the demo, or a reviewer checking that no mock-up is presented as live.
 
 ## How this script is used
@@ -15,7 +15,7 @@
 - **What it is for**: one decision. The sponsor is asked to approve the timeboxed feasibility spike in the [memo](decomposition-memo.md#decision-requested), the first step towards a limited policy pilot that runs only after source and security approval. Approving the spike approves no pilot. [*Approval pending* | *Approver*: Sponsor | *Source*: Module 03, Module 06]
 - **Why a storyboard**: *Ask Halyard* is not built, so every screen is a mock-up on fictional data. A clearly labelled mock-up is better evidence than a made-up live result. [*Supplied fact* | *Source*: Module 06]
 - **How to run it**: read each segment's presenter words aloud, show the screen its input and expected output describe, and ask its question. Write the sponsor's answers and the decision in the meeting record straight afterwards; the script itself does not change during the meeting. Only the presenter script and the question for the audience are said aloud, always in quotation marks; everything else is for the presenter only.
-- **What it shows**: the three paths the course asks for: a normal answer (segment 2), a permission boundary (segment 3) and a degraded service (segment 4, second reply), between the opening and the evidence, trade-off and decision segments.
+- **What it shows**: it shows the three paths the course asks for: a normal answer (segment 2), a permission boundary (segment 3) and a degraded service (segment 4, second reply), between the opening and the evidence, trade-off and decision segments.
 - **Segment fields**: each segment opens with its purpose line, which carries the segment's evidence label, then the fields of the course's starter in the starter's order, except that the question for the audience follows the presenter script, so the words said aloud sit together. The fields are not labelled one by one: every field under a segment heading shares the label on its purpose line. The principal is the test user identity the request runs as; the evidence is the plan or test that would prove the expected output once something is built.
 
 ## Before you start
@@ -124,3 +124,4 @@
 | 0.9 | 2026-12-03 | 06 | Spoken fields renamed Presenter script and Question for audience, and the question moved to follow the presenter script in every segment | Engineer's review | Pending |
 | 0.10 | 2026-12-03 | 06 | Segment fields made top-level bullets under each heading, sharing the purpose line's label; What it shows line names the three paths (normal answer, permission boundary, degraded service) | Engineer's review; Module 06; evidence labels rules (segment fields) | Pending |
 | 0.11 | 2026-12-04 | 06 | After the rehearsal self-review: segment 3 evidence adds log and cache checks (question 2); segment 4 names the platform duty role for the alert and adds a slow-search answer citing proposed G25 (question 3); segment 7 answers a request to widen the scope with option 1 (question 1); segment 4's presenter script describes the shorter degraded-service message (question 3) | Rehearsal self-review questions 1 to 3; readiness plan; evaluation plan v0.11; scope response | Pending |
+| 0.12 | 2026-12-10 | 07 | Summary uses the standard Purpose, Decision needed and Open questions bullets; What it shows line given a verb; also records the Summary section opening (commit 0ba8b9d) and the end-of-line labels, question log links and italics (commit bef52c0), which had no change-log row | Module 07 fresh-clone audit (Exercise 2 step 4); review pass | Pending |

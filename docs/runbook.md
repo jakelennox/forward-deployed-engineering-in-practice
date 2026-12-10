@@ -1,6 +1,6 @@
 # Ask Halyard operational runbook
 
-- v0.4, Draft
+- v0.5, Draft
 
 ## Summary
 - **Purpose**: gives five symptom-based scenarios, each with the same parts in the same order, so an operator who did not write this file can contain harm first and restore service safely.
@@ -8,6 +8,9 @@
 - **Status**: Proposed; tabletop only
 - **Open questions**: [question log](discovery-question-log.md) rows [5](discovery-question-log.md#row-5) (independent reviewer for leak reopening), [9](discovery-question-log.md#row-9) (operating team and duty role), [13](discovery-question-log.md#row-13) (user-facing wording), [19](discovery-question-log.md#row-19) (recovery targets).
 - **Handover reader**: the platform duty role and its backup, on call for *Ask Halyard*.
+
+## About this runbook
+
 - Each scenario has seven parts in the course's order (symptom, first checks, containment, recovery, verification, escalation, communications), then the course starter's two further parts, evidence and reopen decision. Scenario 5 keeps the order of the course's own leak starter instead, which puts evidence and escalation before recovery. Reopening means letting the service answer users again after it was switched off to contain an incident. Owners, coverage and response expectations are in the [handover pack](handover-pack.md#responsibilities-and-coverage); fixed user-facing messages are in the [evaluation plan](eval-plan.md#fixed-wording); terms are in the [glossary](glossary.md).
 - Nothing in this runbook has been run against a live service. The only rehearsal is a paper walk-through of the suspected permission leak, recorded in the [exercise evidence](07-handover-operations-and-expansion/build-and-rehearse-the-handover-pack.md#results); simulated steps there are labelled Tabletop and kept apart from any executed check. [*Planned / not verified* | *Source*: Module 07]
 
@@ -34,7 +37,7 @@
 
 ## Scenario 2: Stale source
 
-- **Symptom**: the source-age alert fires (an approved source older than the maximum delay agreed in question log [row 3](discovery-question-log.md#row-3), [7](discovery-question-log.md#row-7) days until then); a superseded version is cited; or a source owner reports that an approved change does not appear. [*Decision* | *Source*: Module 07]
+- **Symptom**: the source-age alert fires (an approved source older than the maximum delay agreed in question log [row 3](discovery-question-log.md#row-3), 7 days until then); a superseded version is cited; or a source owner reports that an approved change does not appear. [*Decision* | *Source*: Module 07]
 - **First checks**: check the connector checkpoints, failed jobs, the dead-letter queue and the reconciliation report. [*Decision* | *Source*: Module 07]
 - **Containment**: stop answers from the affected source first; users asking about it get the degraded-service message and their team contact, because a superseded version presented as current is one of the three worst failures. [*Decision* | *Source*: Module 04, Module 07]
 - **Recovery**: replay a bounded range of the source only once the readiness plan's Ingestion and replay row is verified, because replay is safe only when a restarted worker is shown to create no duplicate indexed facts; until then, answers from the source stay stopped and the ops lead re-confirms the approved-version list. [*Decision* | *Source*: Module 05, Module 07]
@@ -77,7 +80,7 @@
 - **Escalation**: the course's "platform incident lead" is the platform duty role, who notifies the incident owner, customer security (assumed: legal lead, Lena Vogel) for an access-control incident, and the independent reviewer named through question log [row 5](discovery-question-log.md#row-5). [*Decision* | *Source*: Module 01, Module 07]
 - **Recovery**: fix the boundary; revoke access where needed; remove index entries that carry an old access rule; invalidate every unsafe cache entry, not only the one seen leaking; quarantine suspect source or index data; re-apply current access records. [*Decision* | *Source*: Module 05, Module 07]
 - **Verification**: confirm no_leak = 1.0 on the full pilot release set with every layer inspected, plus proposed G21, G24 and G26; complete an owner-approved review of the exposure. [*Decision* | *Source*: Module 04, Module 07]
-- G21, G24 and G26 are proposed, not in a reviewed golden set, so they cannot run until GS-0.2 is reviewed; until then, the service cannot reopen after a leak caused by a group or access-rule change. [*Requires customer validation* | *Owner*: Legal lead | *Source*: Module 04]
+- G21, G24 and G26 are proposed, not in a reviewed golden set, so they cannot run until GS-0.2 is reviewed; until then, the service cannot reopen after any leak, because Verification runs all three for every leak. [*Requires customer validation* | *Owner*: Legal lead | *Source*: Module 04]
 - **Communications**: tell the affected users' team contacts and the sponsor the impact, the containment and the time of the next update; never repeat the leaked content. [*Decision* | *Source*: Module 07]
 - **Reopen decision**: only after the [deterministic](eval-plan.md#scoring) boundary checks in Verification pass and the exposure review is finished, the incident owner and the independent reviewer named through question log [row 5](discovery-question-log.md#row-5) approve together, never an automatic restart and never because the final answer looks clean; customer security both owns access-control incidents and gives the security approval, so a second person is needed, because nobody approves their own work. [*Decision* | *Source*: Module 01, Module 07]
 - Until question log [row 5](discovery-question-log.md#row-5) names that reviewer, the service cannot reopen after a leak. [*Requires customer validation* | *Owner*: Sponsor | *Source*: Module 01]
@@ -90,3 +93,4 @@
 | 0.2 | 2026-12-08 | 07 | Scenario headers numbered 1 to 5; the leak scenario's reopen decision requires the deterministic boundary checks and the finished exposure review first | Module 07; engineer review | Pending |
 | 0.3 | 2026-12-09 | 07 | First checks, escalation, evidence and verification steps rewritten as instructions with a verb; labels moved to the end of each line; question log references linked to their rows | Module 07; engineer cold-read review | Pending |
 | 0.4 | 2026-12-09 | 07 | Summary says Scenario 5 follows the course's leak starter order and defines reopening | Module 07; engineer tabletop | Pending |
+| 0.5 | 2026-12-10 | 07 | The service cannot reopen after any leak until GS-0.2 is reviewed, matching Verification and the handover pack; the 7-day source age is no longer linked to question log row 7; description lines moved below the Summary; also records the Summary section opening (commit 0ba8b9d), which had no change-log row | Module 07 fresh-clone audit (Exercise 2 step 4); review pass | Pending |
