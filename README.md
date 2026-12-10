@@ -29,6 +29,20 @@ The fourteen engagement documents, in reading order, and the evidence file for e
 
 Reference documents, updated each module: [Business context](docs/business-context.md) (v0.12), [glossary](docs/glossary.md), [evidence labels](docs/evidence-labels.md); [evidence template](docs/evidence-template.md). Check script, run before every tag: [halyard_checks.py](docs/checks/halyard_checks.py) (read-only consistency checks for versions, links, citations, labels, writing rules and eval-plan denominators).
 
+## Modules and tags
+
+Each module's evidence folder and the tag that marks its finished work; the module-07 tag link resolves once module 07 is tagged.
+
+| Module | Evidence folder | Tag |
+|---|---|---|
+| 01 | [docs/01-the-forward-deployed-engineer-role/](docs/01-the-forward-deployed-engineer-role/) | [module-01](https://github.com/jakelennox/forward-deployed-engineering-in-practice/tree/module-01) |
+| 02 | [docs/02-discovery-for-ai-engagements/](docs/02-discovery-for-ai-engagements/) | [module-02](https://github.com/jakelennox/forward-deployed-engineering-in-practice/tree/module-02) |
+| 03 | [docs/03-data-and-feasibility-assessment/](docs/03-data-and-feasibility-assessment/) | [module-03](https://github.com/jakelennox/forward-deployed-engineering-in-practice/tree/module-03) |
+| 04 | [docs/04-defining-success-with-evals/](docs/04-defining-success-with-evals/) | [module-04](https://github.com/jakelennox/forward-deployed-engineering-in-practice/tree/module-04) |
+| 05 | [docs/05-from-prototype-to-production/](docs/05-from-prototype-to-production/) | [module-05](https://github.com/jakelennox/forward-deployed-engineering-in-practice/tree/module-05) |
+| 06 | [docs/06-demos-trade-offs-and-expectations/](docs/06-demos-trade-offs-and-expectations/) | [module-06](https://github.com/jakelennox/forward-deployed-engineering-in-practice/tree/module-06) |
+| 07 | [docs/07-handover-operations-and-expansion/](docs/07-handover-operations-and-expansion/) | [module-07](https://github.com/jakelennox/forward-deployed-engineering-in-practice/tree/module-07) |
+
 ## Repository conventions
 
 - **Evidence for each exercise**: `docs/NN-module-name/exercise-name.md`, started from [docs/evidence-template.md](docs/evidence-template.md) (Goal, Steps taken, Commands, Results, Observations).
@@ -47,7 +61,26 @@ git tag --list 'module-*'
 git checkout module-01
 ```
 
-Read the Markdown in any editor with preview, or on GitHub. Requirements: Git and a Markdown viewer; no npm, GPU, cloud subscription or paid model API.
+Read the Markdown in any editor with preview, or on GitHub.
+
+**Prerequisites**: Git and a Markdown viewer; gitleaks (`brew install gitleaks`) for the secrets check. No npm, GPU, cloud subscription or paid model API.
+
+**Submission checks**, run from the repository root:
+
+```bash
+# every module tag is on GitHub (expect module-01 to module-07)
+git ls-remote --tags origin 'module-*'
+
+# every evidence file has the five headings (prints nothing when all are present)
+for f in docs/[0-9][0-9]-*/*.md; do
+  for h in "## Goal" "## Steps taken" "## Commands" "## Results" "## Observations"; do
+    grep -q "^$h" "$f" || echo "$f is missing: $h"
+  done
+done
+
+# no secrets anywhere in the history
+gitleaks git .
+```
 
 ## Sources
 

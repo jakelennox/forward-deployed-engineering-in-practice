@@ -6,6 +6,16 @@
 *.key
 secrets/
 
+# Build output, dependencies and tool caches (this docs-only repo has none; kept out if a tool creates them)
+build/
+dist/
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ruff_cache/
+
 # Editors and OS
 .vscode/*
 !.vscode/extensions.json
