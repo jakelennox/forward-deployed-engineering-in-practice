@@ -1,6 +1,6 @@
 # Ask Halyard expansion recommendation
 
-- v0.2, Draft
+- v0.3, Draft
 
 ## Summary
 - **Purpose**: compares five candidate slices on user value, evidence readiness, permission complexity, operating cost and reversibility, and recommends one bounded experiment.
@@ -14,6 +14,15 @@
 - Terms are in the [glossary](glossary.md); open questions are tracked by row number in the [question log](discovery-question-log.md).
 - Expansion does not mean ingesting every folder or switching on write actions. If the first pilot did not improve matched-task outcomes, the team investigates or stops before scaling. [*Supplied fact* | *Source*: Module 07]
 - **Assume no new access approvals**: the comparison counts as ready only what the approvals already planned for the pilot allow. A candidate that needs a new access approval is not recommended now. [*Decision* | *Source*: Module 07]
+
+## Candidate slices in brief
+
+- A candidate slice is one possible next piece of work after the first slice: a small addition to *Ask Halyard* that is built, tested and then kept or removed on its own.
+- **More approved ops policies**: lets staff ask about other ops policies, not only the handling SOP; recommended once each policy has a named owner. [*Decision* | *Source*: Module 07]
+- **Account-specific rate-card lookup**: would tell sales which rate card applies to a customer account; not now, because nobody owns the rate cards and it needs new access approvals. [*Decision* | *Source*: Module 07]
+- **Read-only CRM tools**: would show account and shipment status next to the policy answer; not now, because the CRM has no named data owner and it needs a new access approval. [*Decision* | *Source*: Module 07]
+- **Ticket summarisation**: would summarise past support cases; not now, because tickets hold personal data, have no owner or retention rule, and are not approved policy. [*Decision* | *Source*: Module 07]
+- **Shipment changes**: would let staff change a live shipment from an answer; not a candidate, because changing shipments is a separate high-risk workflow. [*Decision* | *Source*: Module 07]
 
 ## Comparison
 
@@ -60,3 +69,4 @@
 |---|---|---|---|---|---|
 | 0.1 | 2026-12-07 | 07 | First version: five candidate slices compared; more approved ops policies recommended with hypothesis, source owner, timebox, gates, file-level access check, security line and stop rule | Module 07; question log rows [2](discovery-question-log.md#row-2), [6](discovery-question-log.md#row-6), [7](discovery-question-log.md#row-7), [14](discovery-question-log.md#row-14) to [17](discovery-question-log.md#row-17); evaluation plan v0.13; handover pack v0.1 | Pending |
 | 0.2 | 2026-12-10 | 07 | Source owner line given a verb; description lines moved below the Summary; also records the Summary section opening (commit 0ba8b9d) and the end-of-line labels, question log links and italics (commit bef52c0), which had no change-log row | Module 07 fresh-clone audit (Exercise 2 step 4); review pass | Pending |
+| 0.3 | 2026-12-10 | 07 | Candidate slices in brief added above the comparison: one plain line per candidate with what it would let staff do, its verdict and the main reason | Module 07 fresh-clone read (Exercise 3 step 4) | Pending |

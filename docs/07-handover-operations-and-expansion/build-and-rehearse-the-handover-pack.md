@@ -34,7 +34,7 @@ gitleaks dir --redact .
 ~~~
 
 ## Results
-Taken from handover pack v0.5, runbook v0.4, readiness plan v0.11, evaluation plan v0.13, question log v0.15, ADR 0001 v0.8 and role boundaries v0.13.
+Taken from handover pack v0.5, runbook v0.4, readiness plan v0.11, evaluation plan v0.13, question log v0.15, ADR 0001 v0.8 and role boundaries v0.13; the counts were re-run before the tag on handover pack v0.6 and runbook v0.5.
 
 ### Done When items this exercise covers
 - **docs/handover-pack.md says "Planned service, tabletop evidence only" and has the configuration set, responsibilities, open risks and acceptance table**: the status line is in the pack's [Summary](../handover-pack.md#summary); see [Configuration set](../handover-pack.md#configuration-set), [Responsibilities and coverage](../handover-pack.md#responsibilities-and-coverage), [Open risks](../handover-pack.md#open-risks) and [Acceptance](../handover-pack.md#acceptance).
@@ -43,7 +43,7 @@ Taken from handover pack v0.5, runbook v0.4, readiness plan v0.11, evaluation pl
 
 ### Counts
 ~~~text
-grep -c '^## ' docs/runbook.md                                  -> 8 (summary, rules, five scenarios, change log)
+grep -c '^## ' docs/runbook.md                                  -> 9 (summary, about this runbook, rules, five scenarios, change log)
 grep -c '\*\*Symptom\*\*' docs/runbook.md                       -> 5
 grep -c 'Planned service, tabletop evidence only' docs/handover-pack.md -> 1
 check script --module 7                                          -> 0 fail, 0 warn
@@ -111,8 +111,8 @@ Every gap the embedded engineer found during module 07, in the order found, with
 13. *"never a typed header"*: unclear. Resolved: reworded as a free-text header entry, with a verb (bef52c0).
 14. *`searchChunks`*: nothing said who chose the name. Resolved: glossary row naming module 05 as its source (bef52c0).
 15. *Labels*: long labels at the start of a line hid the subject. Resolved: every label moved to the end of its line or table cell (bef52c0).
-16. *Field lines without a verb*: lines read as noun lists. Partly resolved: pack and runbook rewritten (bef52c0). Open: the other 12 files, in Exercise 2.
-17. *Row links in VS Code*: the links do not jump to the row in VS Code preview, which resolves only heading anchors. Open: confirm the jump on GitHub after the next push.
+16. *Field lines without a verb*: lines read as noun lists. Resolved: pack and runbook rewritten (bef52c0); field lines in the other files given a verb in the Exercise 2 audit (214512a).
+17. *Row links in VS Code*: the links do not jump to the row in VS Code preview, which resolves only heading anchors. Resolved: on GitHub every question log row link jumps to its row (Exercise 3 fresh-clone read).
 18. *"Reopen"*: not defined, and the glossary uses "reopens" for a decision. Resolved: defined in the runbook Summary and the glossary (runbook v0.4).
 19. *Runbook part order*: the Summary said every scenario follows the course's seven-part order, but Scenario 5 follows the course's leak starter. Resolved: the Summary says so (runbook v0.4).
 20. *Independent reviewer*: the service cannot reopen after a leak until question log [row 5](../discovery-question-log.md#row-5) names the reviewer. Open.

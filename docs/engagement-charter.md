@@ -1,6 +1,6 @@
 # Ask Halyard engagement charter
 
-- v0.14, Draft
+- v0.15, Draft
 
 ## Summary
 - **Purpose**: Bounds the *Ask Halyard* engagement: sponsor, outcome, exclusions, decision rights and the evidence a release needs.
@@ -51,7 +51,7 @@
   - Confidently quoting an obsolete policy, or reporting a search outage as "no relevant document", also pauses the release; with a permission leak, these are the course's three worst failures for *Halyard*, and the [evaluation plan](eval-plan.md#what-failure-matters-most) tests each one. [*Approval pending* | *Approver*: Ops lead | *Source*: Module 04]
   - Customer security and the independent reviewer named through question log [row 5](discovery-question-log.md#row-5) sign off an access-control fix together before the release resumes, because customer security also owns the incident ([role boundaries](role-boundaries.md), Incident response row). [*Approval pending* | *Approver*: Customer security, with the independent reviewer | *Source*: Module 01, Module 07]
   - Scope conflicts go to the sponsor. [*Approval pending* | *Approver*: Sponsor | *Source*: No source]
-- **Open assumption**: Every current policy has a named owner who can say which version is approved; a policy without one stays out of the pilot. [*Assumption* | *Owner*: Ops lead | *Source*: Module 01]
+- **Open assumption**: Every current policy has a named owner who can say which version is approved; the pilot covers only the handling SOP, and any other policy joins a later slice only once its owner is named. [*Assumption* | *Owner*: Ops lead | *Source*: Module 01, Module 07]
   - Confirmed for 1 document only: the ops lead can name the current handling SOP for the first pilot. [*Interview claim* | *Source*: HF-INT-01 Q3 | *Speaker*: Tom]
   - Not confirmed for any other policy; filenames and modification dates prove nothing, because teams sometimes copy old files into new folders (question log [row 2](discovery-question-log.md#row-2)). [*Interview claim* | *Source*: HF-INT-01 Q3 | *Speaker*: Tom]
 
@@ -73,3 +73,4 @@
 | 0.12 | 2026-12-03 | 06 | Evidence labels moved to the end of each line in square brackets; labels removed from the version line, the At a glance block, the change log's lead line and lines that only describe this file | Module 06 engineer review; evidence labels rules (placement, which lines carry a label) | Pending |
 | 0.13 | 2026-12-03 | 06 | Evidence labels moved to the start of each line or table cell in square brackets, following module 02's line format | Module 06 engineer review; module 02 line format; evidence labels rules (placement) | Pending |
 | 0.14 | 2026-12-10 | 07 | Summary section followed by an Engagement terms heading, so only the five Summary bullets sit in the Summary; sponsor and first-users lines given a verb; an access-control fix is signed off by customer security together with the independent reviewer before the release resumes; also records the Summary section opening (commit 0ba8b9d) and the end-of-line labels, question log links and italics (commit bef52c0), which had no change-log row | Module 07 fresh-clone audit (Exercise 2 step 4); review pass | Pending |
+| 0.15 | 2026-12-10 | 07 | Open assumption ties the pilot to the handling SOP only, so another policy joins only a later slice once its owner is named | Review pass (first slice, C3 in the module 07 audit) | Pending |
