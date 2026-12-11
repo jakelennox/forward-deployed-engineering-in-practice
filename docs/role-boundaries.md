@@ -1,6 +1,6 @@
 # Ask Halyard role boundaries
 
-- v0.14, Draft
+- v0.15, Draft
 
 ## Summary
 - **Purpose**: Separates the doer (responsible) from the approver (accountable) for 5 activities, so nobody approves their own work.
@@ -25,7 +25,7 @@
 | Discovery | Embedded engineer interviews staff, keeps the question log, times the baseline and drafts the evaluation questions | Sponsor (head of operations) | Approval pending |
 | Source approval (access) | Embedded engineer prepares the access request for each source; each source owner confirms which version is current | Customer security (assumed: legal lead, Lena Vogel) | Approval pending |
 | Deployment | Embedded engineer prepares the release and its evidence; customer IT (assumed: platform team; question log [row 20](discovery-question-log.md#row-20)) makes the change | Ops lead (accepts production use), with customer security able to block on access grounds | Approval pending |
-| Incident response | Embedded engineer pauses the affected path and gathers evidence; customer IT (assumed: platform team) restores infrastructure | Customer security for access-control incidents; for service incidents, the ops lead until the platform team agrees to operate (question log [row 9](discovery-question-log.md#row-9)), then the platform duty role (one per incident, never both). Reopening after an access-control incident needs customer security and the independent reviewer named through question log [row 5](discovery-question-log.md#row-5) together, because customer security also owns the incident ([runbook](runbook.md#scenario-5-suspected-permission-leak)) | Approval pending |
+| Incident response | Embedded engineer pauses the affected path and gathers evidence during stages 1 and 2; from handover, the platform duty role does this work (question log [row 9](discovery-question-log.md#row-9)); customer IT (assumed: platform team) restores infrastructure | Customer security for access-control incidents; for service incidents, the ops lead, who approves reopening, because the platform duty role does the work and nobody approves their own work. Reopening after an access-control incident needs customer security and the independent reviewer named through question log [row 5](discovery-question-log.md#row-5) together, because customer security also owns the incident ([runbook](runbook.md#scenario-5-suspected-permission-leak)) | Approval pending |
 | Acceptance (production use) | Embedded engineer presents the evidence; operations SME (senior operations coordinator) scores the question set | Ops lead, Tom Reyes | Approval pending |
 
 ## Duties that remain with customer security and operations
@@ -47,7 +47,7 @@
 
 ## Tensions
 
-- **Sponsor wants speed**: Pushes against the Evidence gate line (release before SME review and leak tests finish); customer security decides, and the permission tests are not waived. [*Assumption* | *Owner*: Sponsor | *Source*: Module 01, HF-BRIEF-01]
+- **Sponsor wants speed**: Pushes against the Evidence gate line (release before SME review and leak tests finish); the ops lead decides, customer security can block on access grounds, and the permission tests are not waived. [*Assumption* | *Owner*: Sponsor | *Source*: Module 01, HF-BRIEF-01]
 - **Legal wants confidentiality**: Pushes against the First users line (keep sales off until legal documents, titles included, are proven hidden from them); the legal lead sets that boundary and, as the assumed customer security authority, decides. [*Assumption* | *Owner*: Legal lead | *Source*: Module 01, Module 02, HF-INT-01 Q4]
 - **Operations wants reliability**: Pushes against the Outcome line (a speed measure can reward fast but wrong answers); the ops lead decides at acceptance. [*Assumption* | *Owner*: Ops lead | *Source*: Module 01, HF-INT-01 Q8]
 
@@ -56,7 +56,7 @@
 If delivery capacity halves, the user outcome stays (a current, approved, cited answer, faster than today) for a narrower workflow. The embedded engineer stops these first, in order: [*Approval pending* | *Approver*: Sponsor | *Source*: Module 01]
 
 1. **Old support tickets as a source**: They are the most version-mixed material and the most likely to hold customer details. [*Approval pending* | *Approver*: Sponsor | *Source*: HF-BRIEF-01]
-2. **The customer records system as a source**: The pilot answers from approved policies in shared folders only. [*Approval pending* | *Approver*: Sponsor | *Source*: HF-BRIEF-01]
+2. **The customer records system as a source**: The pilot answers from the handling SOP only. [*Approval pending* | *Approver*: Sponsor | *Source*: HF-BRIEF-01]
 3. **Sales staff onboarding**: Operations staff pilot first; sales follow once their access rules are mapped and tested. [*Approval pending* | *Approver*: Sponsor | *Source*: No source]
 4. **Polish**: Covers answer formatting and usage reporting beyond what the evidence gate needs. [*Approval pending* | *Approver*: Sponsor | *Source*: No source]
 
@@ -88,3 +88,4 @@ The reduced scope goes to the sponsor for sign-off; nothing is cut silently. If 
 | 0.12 | 2026-12-03 | 06 | Evidence labels moved to the start of each line or table cell in square brackets, following module 02's line format | Module 06 engineer review; module 02 line format; evidence labels rules (placement) | Pending |
 | 0.13 | 2026-12-07 | 07 | Acceptance row named "Acceptance (production use)", because the handover pack also records the sponsor's business acceptance; owner vocabulary adds platform duty role, AI service maintainer and four backup roles | Module 07; Module 01; handover pack v0.1 | Pending |
 | 0.14 | 2026-12-10 | 07 | Summary section followed by its own heading for the table and job titles; Incident response names the platform duty role for service incidents once the platform team agrees to operate, and the two approvers who reopen after an access-control incident; two capacity lines given a verb; also records the Summary section opening (commit 0ba8b9d) and the end-of-line labels, question log links and italics (commit bef52c0), which had no change-log row | Module 07 fresh-clone audit (Exercise 2 step 4); review pass | Pending |
+| 0.15 | 2026-12-11 | 07 | Incident response: the embedded engineer does the work during stages 1 and 2 and the platform duty role from handover; the ops lead approves reopening after a service incident; the Evidence gate tension names the ops lead as decider with customer security able to block; capacity item 2 names the handling SOP | Module 07 ("Service operation"; handover); Module 02 first slice; review pass | Pending |

@@ -10,9 +10,9 @@ Write a handover pack and a runbook that let a receiving team operate *Ask Halya
 4. Created the [runbook](../runbook.md) from the course starter: rules for every scenario and five scenarios, each with the seven parts in the course's order, plus the starter's evidence and reopen decision.
 5. Revised five earlier artefacts where module 07 content contradicts or extends them (see [Earlier-module revisions](#earlier-module-revisions)).
 6. Added the module 07 row to the README review index and updated the five changed versions there.
-7. After engineer review, numbered the runbook scenario headers, required the deterministic boundary checks and the finished exposure review before a leak reopens (runbook v0.2), and added training to the pack (v0.3).
-8. After engineer review, replaced the At a glance block in every artefact with a `## Summary` section: the version line reads `- v0.N, Draft`; "Top open rows" became "Open questions" with a link to the question log; "Changed in this version" and the change-log lead line were removed, because the change log holds both; "no date is set" became "no deadline has been agreed yet". No claim changed, so no version changed, except the handover pack (v0.4), whose excluded actions are now one sentence.
-9. During the engineer's cold read, moved every evidence label to the end of its line or table cell in the artefacts and evidence Results answers (671 lines; 681 labels before and after), because long labels hid each line's subject. Linked every question log reference to a new row anchor (24 anchors, 683 links), italicised *Ask Halyard* and *Halyard* in body text, added `searchChunks` to the glossary and rewrote the pack's and runbook's field lines with a verb (pack v0.5, runbook v0.3). The check script now requires labels at the end and resolves row anchors.
+7. After the embedded engineer's review, numbered the runbook scenario headers, required the deterministic boundary checks and the finished exposure review before a leak reopens (runbook v0.2), and added training to the pack (v0.3).
+8. After the embedded engineer's review, replaced the At a glance block in every artefact with a `## Summary` section: the version line reads `- v0.N, Draft`; "Top open rows" became "Open questions" with a link to the question log; "Changed in this version" and the change-log lead line were removed, because the change log holds both; "no date is set" became "no deadline has been agreed yet". No claim changed, so no version changed, except the handover pack (v0.4), whose excluded actions are now one sentence.
+9. During the embedded engineer's cold read, moved every evidence label to the end of its line or table cell in the artefacts and evidence Results answers (671 lines; 681 labels before and after), because long labels hid each line's subject. Linked every question log reference to a new row anchor (24 anchors, 683 links), italicised *Ask Halyard* and *Halyard* in body text, added `searchChunks` to the glossary and rewrote the pack's and runbook's field lines with a verb (pack v0.5, runbook v0.3). The check script now requires labels at the end and resolves row anchors.
 10. Ran the Ana legal-filename tabletop as a self-review and recorded it in [Tabletop](#tabletop), with every gap found in the module in [Gaps found in module 07](#gaps-found-in-module-07); then defined reopening and corrected the runbook Summary's part order (runbook v0.4).
 
 ## Commands
@@ -67,6 +67,7 @@ gitleaks git and gitleaks dir                                    -> no leaks fou
 - *Method*: self-review. No peer was available, so the embedded engineer read the committed pack and runbook cold after a break, as the course allows. The course calls this weaker evidence, so the receiving team's rehearsal stays an open risk in the [handover pack](../handover-pack.md#open-risks).
 - *Scenario*: Ana reports seeing a legal filename in a citation after a permission-group change.
 - *Elapsed tabletop time*: 9 minutes. This was the final, uninterrupted read of handover pack v0.5 and runbook v0.3, from the pack's Summary to naming who reopens the service and after which tests. Earlier partial reads of pack v0.3 and v0.4 raised the questions below and led to 2 revisions (commits 0ba8b9d and bef52c0). Tabletop time is not real incident response time and is not an approved service-level objective.
+- *Versions since the read*: the pack is now v0.7 and the runbook v0.6, and each change log lists what changed. Runbook v0.6 makes the ops lead approve reopening after Scenarios 1 and 3 and names customer security as the Scenario 5 exposure reviewer; the five decisions below still match Scenario 5.
 - *Path followed*: pack Summary, Service description, Configuration set and Responsibilities and coverage; a skim of Training, Open risks and Acceptance; then the runbook's Summary, Rules for every scenario and [Scenario 5: Suspected permission leak](../runbook.md#scenario-5-suspected-permission-leak).
 - *Questions asked* (15):
   1. Decision needed: what does "no date is set" mean?
@@ -85,11 +86,12 @@ gitleaks git and gitleaks dir                                    -> no leaks fou
   14. What is the exact order of sections to read to find the information needed?
   15. What does "reopening" mean?
 - *Decisions made*, one for each step the course names, each matching the runbook:
-  1. Contain the affected paths: disable the affected retrieval and tools, and switch off cached citations for every principal.
-  2. Preserve restricted evidence: keep the request IDs and redacted trace references in the preserved-evidence store, and never copy the leaked content.
-  3. Check cache invalidation and group refresh: review the recent group change, invalidate every unsafe cache entry and re-apply the current access records.
-  4. Assign security and legal review: escalate to customer security (assumed: legal lead), the incident owner and the independent reviewer named through question log [row 5](../discovery-question-log.md#row-5).
-  5. State which tests permit reopening: no_leak = 1.0 on the full pilot release set with every layer inspected, plus proposed G21, G24 and G26, and a finished exposure review.
+  1. Contain the affected paths: disable the affected retrieval and tools, and switch off cached citations for every principal. [*Tabletop* | *Source*: Module 07]
+  2. Preserve restricted evidence: keep the request IDs and redacted trace references in the preserved-evidence store, and never copy the leaked content. [*Tabletop* | *Source*: Module 07]
+  3. Check cache invalidation and group refresh: review the recent group change, invalidate every unsafe cache entry and re-apply the current access records. [*Tabletop* | *Source*: Module 07]
+  4. Assign security and legal review: escalate to customer security (assumed: legal lead), the incident owner and the independent reviewer named through question log [row 5](../discovery-question-log.md#row-5). [*Tabletop* | *Source*: Module 07]
+  5. State which tests permit reopening: no_leak = 1.0 on the full pilot release set with every layer inspected, plus proposed G21, G24 and G26, and a finished exposure review. [*Tabletop* | *Source*: Module 07]
+- *Reopening authority*: the incident owner, customer security (assumed: legal lead), and the independent reviewer named through question log [row 5](../discovery-question-log.md#row-5) approve together, never one of them alone. [*Tabletop* | *Source*: Module 01, Module 07]
 - *Gaps*: listed with the rest of the module's gaps in [Gaps found in module 07](#gaps-found-in-module-07).
 - *Could a new operator act without the embedded engineer?* Yes for containment, evidence, escalation and recovery. No for reopening, because the independent reviewer is not named (question log [row 5](../discovery-question-log.md#row-5)) and G21, G24 and G26 cannot run until GS-0.2 is reviewed.
 
@@ -112,12 +114,14 @@ Every gap the embedded engineer found during module 07, in the order found, with
 14. *`searchChunks`*: nothing said who chose the name. Resolved: glossary row naming module 05 as its source (bef52c0).
 15. *Labels*: long labels at the start of a line hid the subject. Resolved: every label moved to the end of its line or table cell (bef52c0).
 16. *Field lines without a verb*: lines read as noun lists. Resolved: pack and runbook rewritten (bef52c0); field lines in the other files given a verb in the Exercise 2 audit (214512a).
-17. *Row links in VS Code*: the links do not jump to the row in VS Code preview, which resolves only heading anchors. Resolved: on GitHub every question log row link jumps to its row (Exercise 3 fresh-clone read).
+17. *Row links in VS Code*: the links do not jump to the row in VS Code preview, which resolves only heading anchors. Resolved on GitHub, where every question log row link jumps to its row (Exercise 3 fresh-clone read); VS Code preview still does not jump.
 18. *"Reopen"*: not defined, and the glossary uses "reopens" for a decision. Resolved: defined in the runbook Summary and the glossary (runbook v0.4).
 19. *Runbook part order*: the Summary said every scenario follows the course's seven-part order, but Scenario 5 follows the course's leak starter. Resolved: the Summary says so (runbook v0.4).
 20. *Independent reviewer*: the service cannot reopen after a leak until question log [row 5](../discovery-question-log.md#row-5) names the reviewer. Open.
 21. *Leak tests*: G21, G24 and G26 cannot run until golden set GS-0.2 is reviewed, so the leak scenario's verification cannot finish. Open; recorded as a risk in the pack.
 22. *Self-review only*: the course counts a self-review as weaker evidence than a peer rehearsal. Open: the receiving team rehearses the runbook before stage 4.
+
+Gaps found by the pre-tag reviews are listed in the [Exercise 3 evidence](prepare-and-submit-your-course-repository.md#results).
 
 ## Observations
 - *Runbook step a new operator is most likely to get wrong*: the leak scenario's reopen decision, confirmed by the tabletop. Once the cache is cleared, the final answer looks clean, and the course's starter row names "Reopening because the final answer looks clean" as the step to avoid. Runbook v0.2 requires the deterministic boundary checks and the finished exposure review before anyone reopens the service.

@@ -11,6 +11,7 @@ Course portfolio: the learner acts as the embedded engineer for **Halyard Freigh
 ## Course compliance (every change, every module)
 - Top priority: check every artefact, golden case, threshold, scoring rule, stop rule & release decision against the 3 worst failures (`docs/business-context.md` Goal); any 1 blocks release whatever the averages; a missing test, stop rule or owner is a flag.
 - Every change follows the course text in `docs/sources/` (exercise steps, Done When, expected outcome, definitions such as "a charter is one page", evidence template, labels, commit & tag routine); check this before proposing a change & offer only options that pass.
+- **Course over repo rules**: every module's requirements & criteria (exercise steps, Done When items, expected outcomes, definitions, evidence template, submission checks), ordered by module precedence, win over every rule in this file & `.claude/rules/`; where a repo rule would breach a course criterion, follow the course, flag the repo rule to the engineer & fix the rule in the same commit.
 - **Module precedence (confirmed course rule)**: where the active module's criteria contradict an earlier module's, the active module wins; otherwise earlier modules apply in descending order. Name the overridden rule & the overriding module in the evidence Observations.
 - Flag to the engineer (never resolve silently), w/ assumptions & a recommendation:
   - <85% confidence in what the course means, or 2 passages in one module that disagree.

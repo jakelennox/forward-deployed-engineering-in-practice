@@ -1,6 +1,6 @@
 # Ask Halyard decomposition memo
 
-- v0.9, Draft
+- v0.10, Draft
 
 ## Summary
 - **Purpose**: splits the sponsor's large request into small work packages and asks for one approval now.
@@ -45,7 +45,7 @@
 - Read-only policy lookup with source page and safe abstention: [*Decision* | *Source*: HF-INT-01 Q2, Q3, Q7, Q9]
   - A sales or ops coordinator asks a temperature-sensitive handling question.
   - The reply is either the policy with document, version, page and owner approval date, or the [no accessible evidence](eval-plan.md#fixed-wording) reply, ending with the policy contact for the asker's team.
-  - The only source is the one SOP the ops lead approves in writing; generated legal and finance documents sit in the lab index only to prove the permission filter.
+  - The only source is the one SOP the ops lead approves in writing, and its superseded version, labelled history; generated legal and finance documents sit in the lab index only to prove the permission filter.
 - Not in the slice: other SOPs, incident reports, rate cards, CRM records, tickets, the lakehouse, the HTTP API, the MCP server and any write action ([inventory findings](data-inventory.md#what-the-inventory-tells-us)). [*Decision* | *Source*: HF-BRIEF-01, HF-INT-01 Q2, Q9]
 - This is the same first slice as the [discovery canvas](discovery-canvas.md#first-slice-and-exclusions), so the canvas is unchanged. [*Decision* | *Source*: HF-INT-01 Q3, Q6, Q9]
 
@@ -151,3 +151,4 @@ flowchart LR
 | 0.7 | 2026-12-03 | 06 | Evidence labels moved to the start of each line or table cell in square brackets, following module 02's line format | Module 06 engineer review; module 02 line format; evidence labels rules (placement) | Pending |
 | 0.8 | 2026-12-03 | 06 | Friday demo storyboard: the abstention names the policy contact for the asker's team | Pull request review; evaluation plan v0.10 (human fallback) | Pending |
 | 0.9 | 2026-12-10 | 07 | No-answer reply follows the evaluation plan's fixed wording and team contact, not the ops lead or owner; Open questions replace Top blockers; row 4 owner reads customer security (assumed: legal lead); four field lines given a verb; description lines moved below the Summary; also records the Summary section opening (commit 0ba8b9d) and the end-of-line labels, question log links and italics (commit bef52c0), which had no change-log row | Module 07 fresh-clone audit (Exercise 2 step 4); review pass | Pending |
+| 0.10 | 2026-12-11 | 07 | The thin slice's only source also includes the SOP's superseded version, labelled history, matching data inventory row 11 | Data inventory row 11; review pass | Pending |

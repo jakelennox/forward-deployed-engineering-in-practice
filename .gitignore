@@ -27,8 +27,6 @@ Thumbs.db
 # Course source text (local reference only; not published)
 docs/sources/
 
-# Local decision logs (private working notes; never published)
+# Local assistant files (not part of the portfolio)
 .claude/decisions/
-
-# Local Claude rules (private chat workflow and module status; never published)
 .claude/rules/

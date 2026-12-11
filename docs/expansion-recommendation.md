@@ -1,6 +1,6 @@
 # Ask Halyard expansion recommendation
 
-- v0.3, Draft
+- v0.4, Draft
 
 ## Summary
 - **Purpose**: compares five candidate slices on user value, evidence readiness, permission complexity, operating cost and reversibility, and recommends one bounded experiment.
@@ -46,14 +46,12 @@
 - **Hypothesis**: staff answer more matched-task questions with the approved, cited answer, with no additional leak, superseded version cited or outage reported as "no relevant document". [*Assumption* | *Owner*: Ops lead | *Source*: Module 02, Module 07]
 - **Source owner**: the ops lead owns the slice as source authority, with one named owner for each added policy, recorded with file, version, approver and approval date (question log [row 2](discovery-question-log.md#row-2)). [*Requires customer validation* | *Owner*: Ops lead | *Source*: Module 02, Module 07]
 - **Timebox**: two weeks, starting after the first pilot exits stage 3. No source gives a length; the sponsor sets it. [*Assumption* | *Owner*: Sponsor | *Source*: No source]
-- **Acceptance gates**: the same four thresholds and both blocking checks as the pilot, from the [evaluation plan](eval-plan.md#thresholds), on the pilot release set plus the new cases below. [*Decision* | *Source*: Module 04, Module 07]
+- **Acceptance gates**: the same four thresholds and both blocking checks as the pilot, from the [evaluation plan](eval-plan.md#thresholds), on the pilot release set plus the new cases below; the ops lead approves the results and the legal lead signs the no_leak results. [*Decision* | *Source*: Module 04, Module 07]
 - **New cases**: each added policy gets cases for a grounded answer, its superseded copy and a user who may not see it. They are proposed for golden set GS-0.3 and run only after review. [*Decision* | *Source*: Module 04]
 - **File-level access check**: a file can be more restricted than its folder (question log [row 17](discovery-question-log.md#row-17)). Each file's access is checked before indexing, and a narrower file is left out, because no new access approval is assumed. [*Decision* | *Source*: Module 03, Module 07]
 - **Security line for each added policy file**: each file is a new input source. Its text is data, never instructions; it stays inside *Halyard*'s approved environment; only principals its access rule allows can retrieve it; retention follows question log [row 8](discovery-question-log.md#row-8). [*Decision* | *Source*: Module 05, Module 07]
-- **Stop rule**: stop the experiment if any of these happens: [*Decision* | *Source*: Module 07]
-  - matched-task outcomes do not improve against the [baseline](eval-plan.md#baseline-design);
-  - any leak, any superseded version cited as current, or any outage reported as "no relevant document";
-  - no owner is named for each added policy within the timebox.
+- **Start conditions**: the experiment starts only if the first pilot improved matched-task outcomes against the [baseline](eval-plan.md#baseline-design), and only once each added policy has a named owner (question log [row 2](discovery-question-log.md#row-2)); otherwise the team investigates or stops before scaling. [*Decision* | *Source*: Module 07]
+- **Stop rule**: stop the experiment if any leak, any superseded version cited as current, or any outage reported as "no relevant document" happens during the timebox. [*Decision* | *Source*: Module 04, Module 07]
 - **Removal**: stopping removes the added files from the approved-version list, re-indexes, invalidates caches and runs the full pilot release set again. [*Decision* | *Source*: Module 07]
 
 ## Links to the problem and blockers
@@ -70,3 +68,4 @@
 | 0.1 | 2026-12-07 | 07 | First version: five candidate slices compared; more approved ops policies recommended with hypothesis, source owner, timebox, gates, file-level access check, security line and stop rule | Module 07; question log rows [2](discovery-question-log.md#row-2), [6](discovery-question-log.md#row-6), [7](discovery-question-log.md#row-7), [14](discovery-question-log.md#row-14) to [17](discovery-question-log.md#row-17); evaluation plan v0.13; handover pack v0.1 | Pending |
 | 0.2 | 2026-12-10 | 07 | Source owner line given a verb; description lines moved below the Summary; also records the Summary section opening (commit 0ba8b9d) and the end-of-line labels, question log links and italics (commit bef52c0), which had no change-log row | Module 07 fresh-clone audit (Exercise 2 step 4); review pass | Pending |
 | 0.3 | 2026-12-10 | 07 | Candidate slices in brief added above the comparison: one plain line per candidate with what it would let staff do, its verdict and the main reason | Module 07 fresh-clone read (Exercise 3 step 4) | Pending |
+| 0.4 | 2026-12-11 | 07 | The pilot's matched-task result and a named owner for each added policy become start conditions, so the stop rule keeps only conditions a result during the timebox can trigger; the acceptance gates name who approves the results | Module 07 ("If the first pilot did not improve matched-task outcomes, investigate or stop before scaling"); review pass | Pending |
