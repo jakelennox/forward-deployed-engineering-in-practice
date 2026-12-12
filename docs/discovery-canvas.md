@@ -1,15 +1,16 @@
 # Ask Halyard discovery canvas
 
-- v0.12, Draft
+- v0.13, Draft
 
-## Summary
+**Summary**
+
 - **Purpose**: records on one page what discovery found about *Halyard*'s problem, how each point is known, and the first slice it recommends.
 - **Decision needed**: the sponsor approves the first slice in [First slice and exclusions](#first-slice-and-exclusions); the ops lead, Tom Reyes, approves the baseline method (question log [row 10](discovery-question-log.md#row-10)); no deadline has been agreed yet.
 - **Status**: draft; sponsor approval pending.
 - **Open questions**: [question log](discovery-question-log.md) rows [1](discovery-question-log.md#row-1) (pilot SOP approver), [5](discovery-question-log.md#row-5) (source access approver), [7](discovery-question-log.md#row-7) (how accounts link to rate cards and contracts), [10](discovery-question-log.md#row-10) (baseline).
 - **Handover reader**: the sponsor, and the next engineer picking up discovery.
 
-## About this canvas
+**About this canvas**
 
 - This canvas gathers, on one page, what discovery found about *Halyard*'s problem and how each point is known. Every claim starts with an evidence label and its source ([evidence-labels.md](evidence-labels.md)); "Conflict" lines show where two sources disagree and are kept visible on purpose. Terms are in the [glossary](glossary.md), and open questions are tracked by row number in the [question log](discovery-question-log.md).
 
@@ -107,3 +108,4 @@
 | 0.10 | 2026-12-03 | 06 | Scope recommendation: the abstention names the policy contact for the coordinator's team | Pull request review; evaluation plan v0.10 (human fallback) | Pending |
 | 0.11 | 2026-12-04 | 06 | Scope recommendation's label cites Module 06 and the team-contact citation adds HF-INT-01 Q4 | Pre-tag independent reviews | Pending |
 | 0.12 | 2026-12-10 | 07 | First slice is the handling SOP only, with other ops policies a later slice (module 07 expansion candidates); owners follow question log rows 2, 4, 5 and 6; Purpose given a verb; description line moved below the Summary; also records the Summary section opening (commit 0ba8b9d) and the end-of-line labels, question log links and italics (commit bef52c0), which had no change-log row | Module 07 fresh-clone audit (Exercise 2 step 4); review pass | Pending |
+| 0.13 | 2026-12-11 | 07 | Summary and About this canvas become bold label lines instead of headings, so the canvas again has the eight sections the module 02 Done When item names, plus the change log | Module 02 Done When; review pass | Pending |

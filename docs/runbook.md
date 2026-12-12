@@ -1,6 +1,6 @@
 # Ask Halyard operational runbook
 
-- v0.6, Draft
+- v0.7, Draft
 
 ## Summary
 - **Purpose**: gives five symptom-based scenarios, each with the same parts in the same order, so an operator who did not write this file can contain harm first and restore service safely.
@@ -21,7 +21,11 @@
 - **Contain first**: containment comes before diagnosis; outside coverage hours, the platform duty role or the embedded engineer may switch the service off, and it stays off until the next coverage hours ([handover pack](handover-pack.md#responsibilities-and-coverage)). [*Decision* | *Source*: Module 07]
 - **Preserved-evidence store**: request IDs, configuration versions and redacted trace references kept for an incident sit in one store inside *Halyard*'s approved environment; access to it is checked against the incident owner and the duty roles named in the handover pack, never through the assistant's search; nothing leaves the approved environment; retention follows the data-flow and retention policy (question log [row 8](discovery-question-log.md#row-8), not yet approved); its text is data, never instructions. [*Decision* | *Source*: Module 05, Module 07]
 - **Escalation channels**: carry request IDs, configuration versions and redacted trace references only; their security line is in the [handover pack](handover-pack.md#responsibilities-and-coverage). [*Decision* | *Source*: Module 07]
+- **User reports**: a pilot user's report reaches the platform incident channel through their team's policy contact as a request ID, as the [handover pack](handover-pack.md#responsibilities-and-coverage) describes; the response times run from that post. [*Decision* | *Source*: Module 07]
+- **Who sends communications**: the platform duty role sends every Communications step, except in Scenario 5, where the incident owner sends them. [*Decision* | *Source*: Module 07]
 - **Full configuration rollback**: wherever a scenario rolls back, it uses the rollback set under the [configuration set](handover-pack.md#configuration-set), then re-applies current access records, the deletion list and the approved-version list, invalidates caches and runs the full [pilot release set](eval-plan.md#pilot-release-set) again. [*Decision* | *Source*: Module 05, Module 07]
+- **Reopening waits for scoring**: wherever reopening needs the full pilot release set, it waits for every check in that set, including the operations SME's hand scoring of answer_correct; until then the service stays off and users see the degraded-service message with their team contact. [*Decision* | *Source*: Module 04, Module 07]
+- Who scores answer_correct when the operations SME is absent during coverage hours is not confirmed; until then an SME absence keeps the service off (question log [row 10](discovery-question-log.md#row-10)). [*Requires customer validation* | *Owner*: Ops lead | *Source*: Module 07]
 
 ## Scenario 1: Retrieval outage
 
@@ -95,3 +99,4 @@
 | 0.4 | 2026-12-09 | 07 | Summary says Scenario 5 follows the course's leak starter order and defines reopening | Module 07; engineer tabletop | Pending |
 | 0.5 | 2026-12-10 | 07 | The service cannot reopen after any leak until GS-0.2 is reviewed, matching Verification and the handover pack; the 7-day source age is no longer linked to question log row 7; description lines moved below the Summary; also records the Summary section opening (commit 0ba8b9d), which had no change-log row | Module 07 fresh-clone audit (Exercise 2 step 4); review pass | Pending |
 | 0.6 | 2026-12-11 | 07 | The ops lead approves reopening after Scenarios 1 and 3 and approves a returning change's release-set results, with the legal lead signing the no_leak results; Scenario 5 names customer security as the exposure reviewer, checked by the row 5 reviewer, and marks that reviewer's coverage hours and backup as to confirm; the 7-day source age links to the proposed budgets; switching off names the platform duty role | Module 01 (nobody approves their own work); Module 07; review pass | Pending |
+| 0.7 | 2026-12-11 | 07 | Rules for every scenario add the user reporting route, the sender of every Communications step, and that reopening waits for the operations SME's answer_correct scoring, with SME cover to confirm through question log row 10 | Module 07; handover pack v0.8; review pass | Pending |

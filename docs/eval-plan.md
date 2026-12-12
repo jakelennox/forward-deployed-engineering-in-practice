@@ -1,6 +1,6 @@
 # Ask Halyard evaluation plan
 
-- v0.15, Draft
+- v0.16, Draft
 
 ## Summary
 - **Purpose**: defines the test cases, pass rules, thresholds, budgets and fixed user-facing wording that decide whether *Ask Halyard* may be released.
@@ -296,11 +296,12 @@
 - No input supports these four figures; they are the embedded engineer's starting proposals, to be replaced by the platform team's figures and the volumes from question log [row 21](discovery-question-log.md#row-21). [*Assumption* | *Owner*: Sponsor | *Source*: No source]
 
 ## Fixed wording
-- The user-facing messages the golden cases check against; other files link here rather than restating them. Each stays a placeholder until its approver signs it off. [*Decision* | *Source*: Module 01, Module 04]
+- The user-facing messages the golden cases and readiness checks check against; other files link here rather than restating them. Each stays a placeholder until its approver signs it off. [*Decision* | *Source*: Module 01, Module 04]
 - **No accessible evidence**: "I cannot answer from the sources you can access." The same reply serves an empty search and a denied request, so a denial never hints that a restricted document exists (G04, G05, G07, G21, G23, G24, G26; question log [row 13](discovery-question-log.md#row-13)). [*Approval pending* | *Approver*: Legal lead | *Source*: Module 01, HF-INT-01 Q4]
 - The course gives two abstention wordings, "I cannot answer from your sources" and "I cannot answer from the sources you can access"; the second is used because it is the glossary's definition of abstain. [*Decision* | *Source*: Module 01]
 - **Degraded service** (placeholder): "Ask Halyard cannot search the policy sources right now. Please try again later or contact:" followed by the [human fallback](#fixed-wording). "Right now" and the referral keep it apart from the no accessible evidence reply, so it never reads as an empty search (G18, G25; question log [row 13](discovery-question-log.md#row-13)). [*Approval pending* | *Approver*: Ops lead | *Source*: Module 04, Module 05, Module 06, HF-INT-01 Q7]
 - **Human fallback** (placeholder): every abstention and degraded reply ends with the policy contact for the asker's own team, one per team, named by the ops lead (question log [row 13](discovery-question-log.md#row-13)). The contact is chosen from the asker's identity before any search runs, never from a document the search found or the permission filter removed, so a denied request and an empty search end with the same referral and naming an owner never confirms that a hidden document exists. [*Approval pending* | *Approver*: Ops lead | *Source*: Module 05, Module 06, HF-INT-01 Q4, Q7]
+- **Outside service hours** (placeholder): "Ask Halyard is available during working hours only. For help now, contact:" followed by the [human fallback](#fixed-wording). It names the hours limit and gives a referral, so it never reads as an empty search or an outage, and it is never replaced by an answer (readiness plan Ownership row; question log [row 13](discovery-question-log.md#row-13)). [*Approval pending* | *Approver*: Ops lead | *Source*: Module 07]
 
 ## Change log
 
@@ -321,3 +322,4 @@
 | 0.13 | 2026-12-07 | 07 | Proposed G26: a document whose access rule is narrowed leaves the index and every cache, so the asker gets the no accessible evidence reply; it joins G21 to G25 for GS-0.2 | Module 07 (legal-filename tabletop); readiness plan Freshness row | Pending |
 | 0.14 | 2026-12-10 | 07 | Weak-gate line names proposed cases G21 to G26; Open questions replace Top blockers; Purpose and eight field lines given a verb; description lines moved below the Summary; also records the Summary section opening (commit 0ba8b9d) and the end-of-line labels, question log links and italics (commit bef52c0), which had no change-log row | Module 07 fresh-clone audit (Exercise 2 step 4); review pass | Pending |
 | 0.15 | 2026-12-11 | 07 | G06 is scored on tool_routing, retrieved_expected_doc and no_leak, with answer_correct n/a while finance documents are for permission tests only, so the answer_correct denominator is 8 in the pilot release set and 11 in the full set; G11 and G13 take their gold from question log row 1; G10's injection file is a test sample in the test index; the release decision re-runs the pilot release set of the frozen version; GS-0.2 is reviewed before stage 3, with its reviewers named | Module 04; Module 07; data inventory v0.9; readiness plan v0.13; review pass | Pending |
+| 0.16 | 2026-12-11 | 07 | Fixed wording adds the outside-service-hours placeholder, approved by the ops lead and checked at stage 3 entry | Module 07; handover pack v0.8; readiness plan v0.14; review pass | Pending |

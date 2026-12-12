@@ -107,7 +107,7 @@ Every gap the embedded engineer found during module 07, in the order found, with
 7. *"Top open rows"*: the name did not say what a row is. Resolved: renamed "Open questions" with a link to the question log (0ba8b9d).
 8. *"Changed in this version"*: it repeated the latest change-log row. Resolved: removed from every artefact (0ba8b9d).
 9. *Excluded actions*: hard to read without context. Resolved: rewritten as a full sentence (0ba8b9d).
-10. *Top section*: the "At a glance" block had no clear heading. Resolved: every artefact opens with a Summary section (0ba8b9d).
+10. *Top section*: the "At a glance" block had no clear heading. Resolved: every artefact opens with a Summary section (0ba8b9d); the canvas uses a bold Summary line instead, because module 02 asks for eight sections (canvas v0.13).
 11. *Names*: *Ask Halyard* and *Halyard* were hard to tell apart. Resolved: both in italics in body text (bef52c0).
 12. *Question log references*: "row N" had no link. Resolved: 24 row anchors and 683 links (bef52c0).
 13. *"never a typed header"*: unclear. Resolved: reworded as a free-text header entry, with a verb (bef52c0).
