@@ -1,6 +1,6 @@
 # Ask Halyard decomposition memo
 
-- v0.10, Draft
+- v0.11, Draft
 
 ## Summary
 - **Purpose**: splits the sponsor's large request into small work packages and asks for one approval now.
@@ -73,6 +73,7 @@ flowchart LR
 
 ## Dependencies and owners
 - Capability is not approval: the pipeline being able to read a file does not authorise its use. Each package names who does the work and one accountable owner who approves it; the embedded engineer does the engineering in WP4 and WP5 but approves nothing. Every approval below is still pending. [*Approval pending* | *Approver*: Accountable owner in each row | *Source*: Module 03]
+- In WP1, WP2, WP7, WP8 and FD the work is the accountable owner's own approval, acknowledgement or decision, so the same role fills both columns and no second approval applies; the independent check of the legal lead's access rules in WP3 is asked in question log [row 5](discovery-question-log.md#row-5). [*Decision* | *Source*: Module 01, Module 03]
 
 | WP | Work package | Does the work | Approves (accountable) | Exit criterion |
 |---|---|---|---|---|
@@ -152,3 +153,4 @@ flowchart LR
 | 0.8 | 2026-12-03 | 06 | Friday demo storyboard: the abstention names the policy contact for the asker's team | Pull request review; evaluation plan v0.10 (human fallback) | Pending |
 | 0.9 | 2026-12-10 | 07 | No-answer reply follows the evaluation plan's fixed wording and team contact, not the ops lead or owner; Open questions replace Top blockers; row 4 owner reads customer security (assumed: legal lead); four field lines given a verb; description lines moved below the Summary; also records the Summary section opening (commit 0ba8b9d) and the end-of-line labels, question log links and italics (commit bef52c0), which had no change-log row | Module 07 fresh-clone audit (Exercise 2 step 4); review pass | Pending |
 | 0.10 | 2026-12-11 | 07 | The thin slice's only source also includes the SOP's superseded version, labelled history, matching data inventory row 11 | Data inventory row 11; review pass | Pending |
+| 0.11 | 2026-12-13 | 07 | A line under the work package lead says why WP1, WP2, WP7, WP8 and FD name the same role as doer and approver | Module 01 (nobody approves their own work); review pass | Pending |

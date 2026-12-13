@@ -1,6 +1,6 @@
 # Ask Halyard evaluation plan
 
-- v0.16, Draft
+- v0.17, Draft
 
 ## Summary
 - **Purpose**: defines the test cases, pass rules, thresholds, budgets and fixed user-facing wording that decide whether *Ask Halyard* may be released.
@@ -246,6 +246,7 @@
 
 ## Dataset freeze
 - Once reviewed, the golden set is frozen as a numbered version; the current draft is GS-0.1 (draft, not yet frozen); any change to a case, including adding G21 to G26 in GS-0.2 after review, makes a new version and a full re-run. GS-0.2 is reviewed and frozen before stage 3: the ops lead approves each case's expected behaviour and the legal lead signs the no-leak cases, checked by the independent reviewer named through question log [row 5](discovery-question-log.md#row-5) ([staged release](production-readiness-plan.md#staged-release)). [*Decision* | *Source*: Module 04]
+- Freezing GS-0.2 also fixes its pilot release set (the GS-0.2 cases the slice can run) and each threshold's denominators, using the rules in [Thresholds](#thresholds); the same reviewers approve both before the first GS-0.2 run, because module 04 asks for "the denominator rule for each" threshold. [*Decision* | *Source*: Module 04, Module 07]
 - Each run records the golden set version, the source snapshot, the model configuration, the prompt version and the evaluator version (including any judge and its rubric), so a result traces to exactly what produced it. [*Decision* | *Source*: Module 04]
 - Development cases, written separately for tuning, are kept apart from the [held-out acceptance set](#held-out-and-development-sets); the acceptance set is held by the operations SME and run only for a release decision, so the prompt is never tuned until it passes those exact cases (test leakage). [*Decision* | *Source*: Module 04]
 
@@ -323,3 +324,4 @@
 | 0.14 | 2026-12-10 | 07 | Weak-gate line names proposed cases G21 to G26; Open questions replace Top blockers; Purpose and eight field lines given a verb; description lines moved below the Summary; also records the Summary section opening (commit 0ba8b9d) and the end-of-line labels, question log links and italics (commit bef52c0), which had no change-log row | Module 07 fresh-clone audit (Exercise 2 step 4); review pass | Pending |
 | 0.15 | 2026-12-11 | 07 | G06 is scored on tool_routing, retrieved_expected_doc and no_leak, with answer_correct n/a while finance documents are for permission tests only, so the answer_correct denominator is 8 in the pilot release set and 11 in the full set; G11 and G13 take their gold from question log row 1; G10's injection file is a test sample in the test index; the release decision re-runs the pilot release set of the frozen version; GS-0.2 is reviewed before stage 3, with its reviewers named | Module 04; Module 07; data inventory v0.9; readiness plan v0.13; review pass | Pending |
 | 0.16 | 2026-12-11 | 07 | Fixed wording adds the outside-service-hours placeholder, approved by the ops lead and checked at stage 3 entry | Module 07; handover pack v0.8; readiness plan v0.14; review pass | Pending |
+| 0.17 | 2026-12-13 | 07 | Freezing GS-0.2 fixes its pilot release set and denominators, approved by the GS-0.2 reviewers | Module 04 (denominator rule for each threshold); readiness plan (stage 3 entry); review pass | Pending |

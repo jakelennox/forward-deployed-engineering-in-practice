@@ -14,7 +14,9 @@ Make the repository reviewable from a fresh clone: a README that says what it co
 8. Ran the module's two independent pre-tag reviews, one with the course text and one with only the README, the evidence and the commit history, and a planning review that walked every gate, stop rule and owner against the three worst failures. Applied the confirmed findings as earlier-module revisions, each with a change-log row (see [Pre-tag review fixes](#pre-tag-review-fixes)).
 9. Added the third module 07 row to the README review index, the check script command with its owner-name option and a link to CLAUDE.md; reworded the `.gitignore` comment for local assistant files; added a CLAUDE.md rule that the course's requirements and criteria win over the repository's own rules.
 10. Ran the pre-tag checklist at 9fb40a6: compared every module 07 commit with the change logs it should have added a row to, checked each version line against its last change-log row, searched `docs/` for stale denominators and golden-case ranges, re-ran the three submission checks and checked the repository's visibility (see [Results](#results)).
-11. Pending: open pull request #7 from this branch into `main`, merge and tag with the commands recorded under [Commands](#commands), re-run the tag check, confirm the repository is public in a private browser window and submit its URL on the course page.
+11. Opened pull request #7 from this branch and fast-forwarded `main` to its head, c141670, which closed it as merged on 2026-12-13; the tag waited for the final review in step 12.
+12. Ran a final pre-tag review of the whole repository against every module's Done When items and expected outcomes, and applied its confirmed findings on a new branch, `07-handover-operations-and-expansion-fixes` (see [Final review fixes](#final-review-fixes)); then re-ran the counts and the three submission checks.
+13. Pending: open pull request #8 from the fixes branch into `main`, fast-forward `main` and tag with the commands recorded under [Commands](#commands), re-run the tag check, confirm the repository is public in a private browser window and submit its URL on the course page.
 
 ## Commands
 ~~~bash
@@ -36,19 +38,27 @@ gh pr view 6 --json state,mergedAt,headRefOid
 # Pre-tag checklist (step 10)
 gh repo view --json visibility,defaultBranchRef
 git rev-list --reverse module-06..HEAD   # each commit's artefact diffs checked for one added change-log row
-# Recorded before they run (step 11)
+# Pull request #7 (step 11)
 gh pr create --base main --head 07-handover-operations-and-expansion --title "07-handover-operations-and-expansion: pre-tag review fixes and submission" --body-file -
 git switch main
 git merge --ff-only 07-handover-operations-and-expansion
+git push origin main
+gh pr view 7 --json state,mergedAt
+# Final review fixes (step 12)
+git switch -c 07-handover-operations-and-expansion-fixes
+# Recorded before they run (step 13)
+gh pr create --base main --head 07-handover-operations-and-expansion-fixes --title "07-handover-operations-and-expansion: final review fixes" --body-file -
+git switch main
+git merge --ff-only 07-handover-operations-and-expansion-fixes
 git tag module-07
 git push origin main
 git push origin module-07
-gh pr view 7 --json state
+gh pr view 8 --json state
 git ls-remote --tags origin
 ~~~
 
 ## Results
-Taken from the branch `07-handover-operations-and-expansion` at commit 9fb40a6, the last commit before this evidence update; the tag check is re-run after the tag.
+Re-run on the branch `07-handover-operations-and-expansion-fixes` on the working tree of the final review fix commit, whose parent is c141670; the gitleaks history scan ran before that commit, so it covers the 99 commits up to c141670. The pre-tag checklist was taken at 9fb40a6 and its version check re-run here. The tag check is re-run after the tag.
 
 - **Tracked files matching the new ignore entries**: none (the `git ls-files` filter prints nothing).
 - **Tag listing**: six tags, `module-01` to `module-06`; `module-07` is added at the end of this exercise, and the check is re-run then.
@@ -66,8 +76,8 @@ b46b5c29f3caba1f98daeafab0c5913834d5b0b3	refs/tags/module-04
 - **gitleaks**: no leaks found.
 
 ~~~
-INF 98 commits scanned.
-INF scanned ~2054219 bytes (2.05 MB) in 453ms
+INF 99 commits scanned.
+INF scanned ~2056166 bytes (2.06 MB) in 361ms
 INF no leaks found
 ~~~
 
@@ -79,6 +89,12 @@ INF no leaks found
 ~~~
 
 - **Pre-tag checklist**: every version line equals its last change-log row. Every module 07 commit that changed an artefact added one row, except three commits: 32f7f9f changed only the change-log lead lines, which is not a version, and later rows record 0ba8b9d (Summary sections) and bef52c0 (label placement). The search for stale denominators and golden-case ranges found none.
+- **Pull request #7**: merged by the fast-forward push of `main`.
+
+~~~
+{"mergedAt":"2026-12-13T08:54:38Z","state":"MERGED"}
+~~~
+
 - **Exercise 2 clone**: on `main` at db23226, the same commit as `origin/main`, with a clean working tree.
 
 ~~~
@@ -107,6 +123,15 @@ Each fix changed an earlier artefact; the versions are those after the fix.
 - **Outside coverage hours**: the handover pack limited use to coverage hours with no owner, message or test. The platform duty role sets the hours, the evaluation plan adds an outside-service-hours placeholder, and the readiness plan's Ownership row adds a test request sent outside the hours (evaluation plan v0.16, readiness plan v0.14, question log [row 13](../discovery-question-log.md#row-13)).
 - **Canvas sections**: the module 02 Done When says the canvas "has eight sections", but the Summary and About headings had raised it to ten plus the change log. Both are now bold label lines ([discovery canvas](../discovery-canvas.md) v0.13).
 
+### Final review fixes
+A final pre-tag review read every module's Done When items against the repository at c141670. Its confirmed findings changed these files; the versions are those after the fix.
+- **Row 10 let the pilot run without it**: question log row 10 said the pilot would report correctness and abstention only, while the readiness plan's stage 2 entry needs the operations SME named there; row 10 now says stage 2 does not start. Row 13 now says no pilot, matching the handover pack ([question log](../discovery-question-log.md#row-10) v0.18).
+- **Ops lead backup**: the handover pack's row 23 risk said only that approvals wait when the ops lead is away; it now says stage 2 does not start, matching the readiness plan ([handover pack](../handover-pack.md#open-risks) v0.9).
+- **GS-0.2 denominators**: the pilot release set and its denominators were defined for GS-0.1 only, while stage 3 needs GS-0.2; freezing GS-0.2 now fixes both, approved by its reviewers ([evaluation plan](../eval-plan.md#dataset-freeze) v0.17).
+- **Same doer and approver**: five work packages named one role in both columns without saying why; a line now says the work in each is that owner's own approval or decision ([decomposition memo](../decomposition-memo.md#dependencies-and-owners) v0.11).
+- **Evidence**: the Exercise 1 version mentions and counts, the Exercise 2 re-run line, two Exercise 1 Observations on items met differently from the course wording, and the README status of this exercise, which no longer says "pending" at the tagged commit.
+- **CLAUDE.md**: the `.claude/rules/` folder it names is described as local assistant rules, not part of the portfolio, because a reviewer cannot open it, and "the learner" now reads "the embedded engineer, played by the course participant".
+
 ### Done When items this exercise covers
 - **README.md links every document and every module folder and tag**: the [review index](../../README.md#review-index) links the fourteen documents, and [Modules and tags](../../README.md#modules-and-tags) links each evidence folder and tag; the `module-07` link resolves after the tag.
 - **All three evidence files exist in docs/07-handover-operations-and-expansion/**: this file, [build-and-rehearse-the-handover-pack.md](build-and-rehearse-the-handover-pack.md) and [recommend-evidence-led-expansion.md](recommend-evidence-led-expansion.md).
@@ -114,7 +139,9 @@ Each fix changed an earlier artefact; the versions are those after the fix.
 
 ## Observations
 - *Hardest thing for a reviewer to follow*: the candidate slices in the expansion recommendation. The document opened straight into a seven-column table whose cells each hold several facts, never said what a candidate slice is, and left each verdict in the last column. The fix adds a short section above the table that defines the term and gives each candidate, its verdict and the main reason in one line; the table, which follows the course starter, is unchanged.
-- **Main merged before this exercise finished**: on 2026-12-10, before the fresh-clone read, main was fast-forwarded from 3b46741 to db23226 and pull request #6 closed as merged, so that the README on GitHub's default branch showed what a reviewer sees. The course asks only to commit, push and tag, so no course step changed; the repository's routine merges only together with the tag. The rest of this exercise goes through a second pull request, and `module-07` goes on its head once main is fast-forwarded to it.
+- **Main merged before this exercise finished**: on 2026-12-10, before the fresh-clone read, main was fast-forwarded from 3b46741 to db23226 and pull request #6 closed as merged, so that the README on GitHub's default branch showed what a reviewer sees. The course asks only to commit, push and tag, so no course step changed; the repository's routine merges only together with the tag. The rest of this exercise went through pull request #7 and then pull request #8 for the final review fixes, and `module-07` goes on the head of #8 once main is fast-forwarded to it.
 - **G06 without an answer score**: module 03 keeps finance documents for the one-way permission test ("legal may read finance"), so G06 cannot be scored on an answer the pilot never gives. Dropping the case instead would remove a permission test, which a scope cut never does; it stays in the release set on its routing, retrieval and no_leak checks.
 - **Course over repository rules**: CLAUDE.md now says every module's requirements and criteria win over the repository's own rules. One artefact changed under it: the repository rule that every artefact opens with a Summary heading gave the canvas more than the module 02 Done When item's "eight sections", so module 02 wins, the canvas uses bold Summary and About lines, and CLAUDE.md records the exception.
+- **"Label every line" read as every claim line**: modules 02 to 07 say "Label every line", and module 01 says "every line you write says how you know it". The [evidence labels](../evidence-labels.md) rule narrowed in module 06 leaves lines that only describe the document unlabelled, such as Summary bullets and how-to-read lines. Under the course-over-repository rule this narrowing was checked again and kept: a label says how a claim is known, and a line about the document's own layout states no claim, so a label there would carry no information.
+- **Eight lines in one canvas section**: module 02 asks for "three to six labelled lines" per canvas section but also places the "two-paragraph scope recommendation" under First slice and exclusions, so that section holds six labelled lines plus the two labelled paragraphs, eight in all. The two instructions cannot both be met word for word; the canvas follows the more specific one.
 - **Tag check before the tag**: the course expects seven tags, but `module-07` can only exist after this exercise's last commit, so the tag listing above shows six and is re-run after the tag. The listing after the tag and the URL submission are recorded in the module's pull request description, not in a new commit, because a commit after the tag would leave `module-07` off the module's last commit; any reviewer can repeat the listing with the README's tag check.

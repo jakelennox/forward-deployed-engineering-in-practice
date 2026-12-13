@@ -34,7 +34,7 @@ git log --format='%h %s' module-06..HEAD -- docs/engagement-charter.md
 ~~~
 
 ## Results
-Taken from expansion recommendation v0.1, handover pack v0.2 and the README review index; the audit was taken from the clone at e4d0034, and its fixes produced the versions listed under [Audit](#audit). Step 8 produced expansion recommendation v0.4. The command output below was re-run on 2026-12-11, on expansion recommendation v0.4 and handover pack v0.7.
+Taken from expansion recommendation v0.1, handover pack v0.2 and the README review index; the audit was taken from the clone at e4d0034, and its fixes produced the versions listed under [Audit](#audit). Step 8 produced expansion recommendation v0.4. The command output below was re-run on 2026-12-13, on expansion recommendation v0.4 and handover pack v0.9.
 
 ### Command output
 ~~~text

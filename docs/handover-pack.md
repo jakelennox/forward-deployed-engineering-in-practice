@@ -1,6 +1,6 @@
 # Ask Halyard handover pack
 
-- v0.8, Draft
+- v0.9, Draft
 
 ## Summary
 - **Purpose**: describes the planned service, its configuration set, the owners and coverage of each responsibility, the open risks and the acceptance decisions, so a receiving team can operate it without the embedded engineer.
@@ -115,7 +115,7 @@
 | Leak reopening cannot be tested: proposed G21, G24 and G26 are not in a reviewed golden set | High | Ops lead for expected behaviour; legal lead for the no-leak cases | Before stage 3 | Reopening after a leak waits for GS-0.2 (see the [runbook](runbook.md#scenario-5-suspected-permission-leak)) | Stage 3 does not start, because its entry needs GS-0.2 reviewed and frozen ([staged release](production-readiness-plan.md#staged-release)) |
 | Alert receivers, content approvers and policy contacts not trained | High | Platform team lead (to confirm) for alert receivers; ops lead for content approvers and policy contacts | Before stage 3 | Training content listed under [Training](#training); nobody trained | No pilot, because nobody could recognise or escalate a bad answer |
 | Runbook not rehearsed by the receiving team; the only rehearsal is the embedded engineer's self-review | Medium | Platform duty role | Before stage 4 | Self-review recorded in the exercise evidence | No broader release; Service operation and Operations ownership stay pending |
-| Ops lead carries more than four areas with no backup ([row 23](discovery-question-log.md#row-23)) | Medium | Sponsor | Before stage 2 | Concentration line in the readiness plan | Stage approvals and source changes wait whenever the ops lead is away |
+| Ops lead carries more than four areas with no backup ([row 23](discovery-question-log.md#row-23)) | Medium | Sponsor | Before stage 2 | Concentration line in the readiness plan | Stage 2 does not start; after it starts, stage approvals and source changes wait whenever the ops lead is away |
 | Platform team lead would carry more than four areas ([row 24](discovery-question-log.md#row-24)) | Medium | Sponsor, via the platform team lead (to confirm) | Before stage 3 | Concentration line in the readiness plan | No pilot, because the duty role has no backup |
 
 ## Acceptance
@@ -146,3 +146,4 @@
 | 0.6 | 2026-12-10 | 07 | Production use accepted needs the stage 3 exit evidence, since stage 4 entry itself needs that acceptance; row 19 risk owner follows the question log; description lines moved below the Summary | Module 07 fresh-clone audit (Exercise 2 step 4); review pass | Pending |
 | 0.7 | 2026-12-11 | 07 | Eval manifests are kept in each run's release run record, with its security line; the duty role before the pilot is qualified and switching off names the platform duty role; row 10 is due before stage 2; the row 19 owner matches the question log; the leak-reopening risk names its owners and blocks stage 3 | Readiness plan v0.13; question log; review pass | Pending |
 | 0.8 | 2026-12-11 | 07 | Pilot users report a problem to their team's policy contact with the request ID, and the policy contact posts it in the platform incident channel; policy contacts may post there but not read it, and join the training | Module 07; runbook v0.7; review pass | Pending |
+| 0.9 | 2026-12-13 | 07 | The ops lead backup risk ([row 23](discovery-question-log.md#row-23)) stops stage 2 if overdue, matching the readiness plan's stage 2 entry | Readiness plan (staged release); review pass | Pending |
