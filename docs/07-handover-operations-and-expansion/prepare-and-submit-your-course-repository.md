@@ -13,7 +13,8 @@ Make the repository reviewable from a fresh clone: a README that says what it co
 7. Brought the other evidence up to date before the tag: the Exercise 1 runbook heading count (9) and gaps 16 and 17, now resolved, and the Exercise 2 Observations prefix; the [charter](../engagement-charter.md) (v0.15) now ties the pilot to the handling SOP only, as the Exercise 2 audit decided (C3).
 8. Ran the module's two independent pre-tag reviews, one with the course text and one with only the README, the evidence and the commit history, and a planning review that walked every gate, stop rule and owner against the three worst failures. Applied the confirmed findings as earlier-module revisions, each with a change-log row (see [Pre-tag review fixes](#pre-tag-review-fixes)).
 9. Added the third module 07 row to the README review index, the check script command with its owner-name option and a link to CLAUDE.md; reworded the `.gitignore` comment for local assistant files; added a CLAUDE.md rule that the course's requirements and criteria win over the repository's own rules.
-10. Pending: tag `module-07`, push the tag, re-run the tag check, confirm the repository is public in a private browser window and submit its URL on the course page.
+10. Ran the pre-tag checklist at 9fb40a6: compared every module 07 commit with the change logs it should have added a row to, checked each version line against its last change-log row, searched `docs/` for stale denominators and golden-case ranges, re-ran the three submission checks and checked the repository's visibility (see [Results](#results)).
+11. Pending: open pull request #7 from this branch into `main`, merge and tag with the commands recorded under [Commands](#commands), re-run the tag check, confirm the repository is public in a private browser window and submit its URL on the course page.
 
 ## Commands
 ~~~bash
@@ -32,10 +33,22 @@ git -C ../fdeip-review-clone switch main
 git -C ../fdeip-review-clone pull
 git -C ../fdeip-review-clone reflog -3 --date=iso
 gh pr view 6 --json state,mergedAt,headRefOid
+# Pre-tag checklist (step 10)
+gh repo view --json visibility,defaultBranchRef
+git rev-list --reverse module-06..HEAD   # each commit's artefact diffs checked for one added change-log row
+# Recorded before they run (step 11)
+gh pr create --base main --head 07-handover-operations-and-expansion --title "07-handover-operations-and-expansion: pre-tag review fixes and submission" --body-file -
+git switch main
+git merge --ff-only 07-handover-operations-and-expansion
+git tag module-07
+git push origin main
+git push origin module-07
+gh pr view 7 --json state
+git ls-remote --tags origin
 ~~~
 
 ## Results
-Taken from the branch `07-handover-operations-and-expansion` at commit 07f4130, with the pre-tag review fixes uncommitted (step 8); the checks are re-run on the final commit before the tag.
+Taken from the branch `07-handover-operations-and-expansion` at commit 9fb40a6, the last commit before this evidence update; the tag check is re-run after the tag.
 
 - **Tracked files matching the new ignore entries**: none (the `git ls-files` filter prints nothing).
 - **Tag listing**: six tags, `module-01` to `module-06`; `module-07` is added at the end of this exercise, and the check is re-run then.
@@ -53,12 +66,19 @@ b46b5c29f3caba1f98daeafab0c5913834d5b0b3	refs/tags/module-04
 - **gitleaks**: no leaks found.
 
 ~~~
-INF 96 commits scanned.
-INF scanned ~1994249 bytes (1.99 MB) in 85.9ms
+INF 98 commits scanned.
+INF scanned ~2054219 bytes (2.05 MB) in 453ms
 INF no leaks found
 ~~~
 
 - **Check script**: 0 fail, 0 warn.
+- **Repository visibility**: public, with `main` as the default branch.
+
+~~~
+{"defaultBranchRef":{"name":"main"},"visibility":"PUBLIC"}
+~~~
+
+- **Pre-tag checklist**: every version line equals its last change-log row. Every module 07 commit that changed an artefact added one row, except three commits: 32f7f9f changed only the change-log lead lines, which is not a version, and later rows record 0ba8b9d (Summary sections) and bef52c0 (label placement). The search for stale denominators and golden-case ranges found none.
 - **Exercise 2 clone**: on `main` at db23226, the same commit as `origin/main`, with a clean working tree.
 
 ~~~
